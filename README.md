@@ -1,6 +1,6 @@
 # Grand Slam Field
 
-Juego de concursos de atletismo: ocho pruebas, decatlón y heptatlón, en tres niveles.
+Juego de concursos de atletismo: ocho pruebas, decatlón y heptatlón, en tres niveles y con modo carrera.
 
 - `www/`: el juego. Se abre `www/index.html` en cualquier navegador.
 - `ios/`: proyecto de iPhone, hecho con Capacitor 8.
@@ -29,3 +29,9 @@ Después de cambiar algo en `www/`, repite `npm run ios:sync`.
 - **Subir:** Product > Archive > Distribute App.
 
 GitHub Actions compila la app para el simulador en cada cambio y guarda una captura. No firma ni sube nada a Apple.
+
+## Modo carrera
+
+Diez semanas por temporada para entrenar, descansar o competir en un control y lograr la mínima.
+Los dos primeros del Nacional pasan al Europeo y los tres primeros del Europeo, al Mundial.
+Los ajustes están en `www/index.html`: `minOf` (mínimas), `gain` (mejora por sesión) y `kTop` (techo del atleta).
