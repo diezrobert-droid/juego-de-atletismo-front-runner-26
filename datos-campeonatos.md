@@ -1,7 +1,7 @@
 # Marcas de referencia por nivel
 
 Oro, plata, bronce y octavo puesto. La «e» indica una estimación; lo demás son resultados reales.
-En el juego están en la constante `REF` de `index.html`. Los rivales son ficticios.
+En el juego están en la constante `REF` de `index.html`. Los nombres del podio son adaptaciones (constante `STARS`) y el resto son inventados.
 
 ## Nacional: Campeonato de España, Málaga 2026
 

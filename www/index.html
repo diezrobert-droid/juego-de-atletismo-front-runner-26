@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Grand Slam Field</title>
-<meta name="claude:search" content="Juego de atletismo en español sobre los concursos: pértiga, altura, longitud, triple, peso, martillo, jabalina y disco, más decatlón y heptatlón completos. Se juega con dos botones, marcando el ritmo de las zancadas y soltando con el ángulo justo, contra rivales ficticios. Estadio ilustrado de día con atletas animados. Track and field, field events, decathlon game.">
+<meta name="claude:search" content="Juego de atletismo en español sobre los concursos: pértiga, altura, longitud, triple, peso, martillo, jabalina y disco, más decatlón y heptatlón completos. Se juega con dos botones, marcando el ritmo de las zancadas y soltando con el ángulo justo, contra rivales con nombres adaptados. Estadio ilustrado de día con atletas animados. Track and field, field events, decathlon game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:Saira;font-weight:400;font-display:swap;src:url(fuentes/saira-latin-400-normal.woff2) format('woff2')}
@@ -113,7 +113,7 @@ const CMB=[{n:'Decatlón',l:['r100','long','shot','high','r400','h110','disc','p
 const pts=(cat,ev,m)=>{if(m==null)return 0;const [a,b,c]=CMB[cat].p[ev],k=EV[ev].k,v=k=='race'?b-m:(k=='jump'||k=='vert'?Math.round(m*100):m)-b;return v>0?Math.floor(a*v**c):0};
 const LV=['Nacional','Europeo','Mundial'],CH=['Málaga 2026','Birmingham 2026','Tokio 2025'],WIN=[.175,.145,.115];
 // Marcas de referencia de los últimos campeonatos: oro, plata, bronce y octavo puesto, [hombres, mujeres].
-// La «e» señala una estimación; el resto son resultados reales. Los rivales son ficticios y se generan alrededor de estas marcas.
+// La «e» señala una estimación; el resto son resultados reales. Los rivales se generan alrededor de estas marcas.
 const REF=[
  {pole:['5.45 5.40e 5.35e 5.10e','4.16 4.11 4.06e 3.80e'],high:['2.13 2.13 2.10 2.01e','1.84 1.81 1.81 1.70e'],long:['8.14 8.05e 8.02e 7.50e','6.70 6.68 6.62 6.15e'],triple:['16.50 16.34 16.28 15.20e','13.49 13.46 13.19 12.60e'],
   shot:['18.58 18.50 18.20e 16.50e','16.67 16.15 15.54 13.80e'],disc:['63.85 60.50e 60.11 52.50e','59.28 54.84 54.80 47.00e'],hammer:['73.00e 70.00e 68.00e 60.00e','66.10 65.88 60.55 55.00e'],jav:['76.41 73.00e 70.00e 62.00e','59.78 48.15 47.50e 42.00e'],comb:['7774 7600e 7400e 6700e','6174 5900e 5775 5100e']},
@@ -125,8 +125,17 @@ const ref=(lv,ev,cat)=>REF[lv][ev][cat].split(' ').map(parseFloat),real=(lv,ev,c
 const NAMES=[[['Iker Solana','Hugo Barrachina','Dani Quintela','Aitor Zubeldi','Marcos Vilariño','Pau Ferrándiz','Rubén Azcona','Joel Mantecón','Sergi Palomer'],['Nerea Solana','Lucía Barrachina','Carla Quintela','Ainhoa Zubeldi','Uxía Vilariño','Marta Ferrándiz','Paula Azcona','Irene Mantecón','Laia Palomer']],
  [['Marek Dvoran CZE','Lars Hedmark SWE','Luca Bertani ITA','Pawel Grodz POL','Iker Solana ESP','Jonas Wieland GER','Theo Marchais FRA','Nikos Vardalis GRE','Callum Ashdown GBR'],['Jana Dvorana CZE','Elsa Hedmark SWE','Giulia Bertani ITA','Ola Grodza POL','Nerea Solana ESP','Lena Wieland GER','Chloé Marchais FRA','Eleni Vardali GRE','Holly Ashdown GBR']],
  [['Andre Wilcott USA','Tomás Quiroga ARG','Kofi Asantey GHA','Yuto Hanamori JPN','Marek Dvoran CZE','Lars Hedmark SWE','Dwayne Pellington JAM','Luca Bertani ITA','Noah Tremaine AUS'],['Tasha Wilcott USA','Camila Quiroga ARG','Ama Asantey GHA','Rin Hanamori JPN','Jana Dvorana CZE','Elsa Hedmark SWE','Shanice Pellington JAM','Giulia Bertani ITA','Ruby Tremaine AUS']]];
+// Podio de cada final con nombres adaptados: 'oro|plata|bronce'. Un hueco vacío lo ocupa un nombre inventado de NAMES.
+const STARS=[
+ {pole:['Fabián Marcos|Arturo Colls|','Nayara Peris|Anne Castilla|Mónika Clemens'],high:['Martín Cisset|Rubén Anaya|Edgard Clement','|Una Estanzev|Celia Riofterra'],long:['Jaume Guerrero|Eusebi Cázares|Lesther Lescano','Fátima Dianne|Carmina Rosal|Tessa Ebosel'],triple:['Eneko Carrasco|Ramón Adália|Marc Ruizo','Elda Romeral|Ana Estela León|'],
+  shot:['Fabrizzio Scontrani||Andreu Mulero','Belén Toimal|Fiona Villarrubia|'],disc:['Diego Cásez||Yassel Sotelo','Inés Lopera|Neka Ezenba|Andrea Njimba'],hammer:['Kevyn Arriaga||','Andrea Salas|Laura Rotondo|Natalia Sanchís'],jav:['Manu Quijano|Nico Quijano|Hailo Estampes','Yulenis Aguilera|Paula Rotondo|Enia Carretera'],comb:['Pol Ferrar|Pablo Ruelas|Jordi Oreña','María Vicens|Sofía Coscolla|Andrea Medinas']},
+ {pole:['Armando Duplanti SWE|Manolis Karelis GRE|Batiste Thierry FRA','Angélica Mosser SUI|Vilma Heltala FIN|Marie-Jo Bonnet FRA'],high:['Gimbo Tambieri ITA|Oleg Doroshuk UKR|Mateo Siolli ITA','Yara Mahuchik UKR|Mara Zodzick POL|Marina Vukovich MNE'],long:['Miltos Tentoglu GRE|Simo Ehamer SUI|Bojan Saraboyov BUL','Larisa Iapicino ITA||'],triple:['Andi Díez Hernán ITA|Pedro Picardo POR|Andrea Dallavale ITA','Daria Derkash ITA|Salia Guise BEL|Alexa Nachova BUL'],
+  shot:['Leo Fabri ITA|Zane Wier ITA|Viktor Peterson SWE','Jessica Skilder NED|Jorina van Klinker NED|'],disc:['Kristian Chej SLO|Mikolas Alekno LTU|Henrik Jansen GER','Jorina van Klinker NED||'],hammer:['Bence Halas HUN|Merlín Humel GER|Mijailo Kokan UKR','Silia Kosonnen FIN|Sara Fantina ITA|Rosa Logan FRA'],jav:['Julián Veber GER||','Sara Kolac CRO||'],comb:['Leo Neugebaur GER|Niklas Kaull GER|Sander Skothem NOR','Kate O’Conner IRL|Emma Osterwegel NED|Sofi Dokker NED']},
+ {pole:['Armando Duplanti SWE|Manolis Karelis GRE|Curtis Marshal AUS','Katy Moone USA|Sandy Morrison USA|Tina Shutey SLO'],high:['Hamish Ker NZL|Sanyok Wu KOR|Jan Stefella CZE','Nicola Olislager AUS|Mara Zodzick POL|Angelina Topik SRB'],long:['Mattia Furlán ITA|Tajai Gail JAM|Yuhao Shih CHN','Tara Davis-Woodall USA|Malaica Mihamba GER|Natalia Liñares COL'],triple:['Pedro Picardo POR|Andrea Dallavale ITA|Lázaro Martins CUB','Leyani Peres CUB|Tea Lafont DMA|Yulima Rozas VEN'],
+  shot:['Ryan Krauser USA|Uziel Muñiz MEX|Leo Fabri ITA','Jessica Skilder NED|Chase Jaxon USA|Maddi Wesch NZL'],disc:['Daniel Stohl SWE|Mikolas Alekno LTU|Álex Ross SAM','Valery Alman USA|Jorina van Klinker NED|Silinda Moral CUB'],hammer:['Ethan Katzburg CAN|Merlín Humel GER|Bence Halas HUN','Camrin Rodgers CAN|Jie Zao CHN|Jiale Zang CHN'],jav:['Kesorn Walcot TTO|Andersson Pieters GRN|Curtis Thomson USA','Yuleisi Ángulo ECU|Aneta Sietna LAT|Mackenzie Littel AUS'],comb:['Leo Neugebaur GER|Ayden Owen-Delerm PUR|Kyle Garlan USA','Ana Hale USA|Kate O’Conner IRL|Kat Johnston-Thomson GBR']}];
 const mixed=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 // nivel de cada rival según el puesto que ocupa: podio real y, detrás, escala hasta el octavo
+const cast=(lv,ev,cat)=>{const s=STARS[lv][ev][cat].split('|'),f=mixed(NAMES[lv][cat]);return f.map((n,i)=>s[i]||n)};
 const slot=(q,i)=>i<3?q[i]:mix(q[2],q[3],(i-2)/5);
 const fmt=(ev,m)=>{if(m==null)return'Nulo';if(EV[ev].k!='race')return m.toFixed(2).replace('.',',')+'\u00a0m';const s=Math.floor(m/60),r=(m-s*60).toFixed(2);return(s?s+':'+r.padStart(5,'0'):r).replace('.',',')};
 const wnd=w=>(w>=0?'+':'−')+Math.abs(w).toFixed(1).replace('.',',')+' m/s';
@@ -371,11 +380,11 @@ function bars(ev,cat,lv,comb){const w=EV[ev].wr[cat],hi=ev=='high',o=[],[,,b,e8]
  if(!comb){o.push(r2(w+.01));o.sort((a,b)=>a-b)}return[...new Set(o)]}
 function setEv(ev){G.ev=ev;G.att=[];G.hs=null;G.wind=newWind();if(EV[ev].k=='vert'){G.hs=bars(ev,G.cat,G.lv,G.m=='comb');G.hx=0;G.fails=0;G.tot=0;G.clr=null;G.lastF=0;G.log=[]}}
 function rivals(){const e=EV[G.ev],q=ref(G.lv,G.ev,G.cat),sd=e.k=='vert'?.007:e.k=='jump'?.008:.014;
- return mixed(NAMES[G.lv][G.cat]).map((n,i)=>{const t=slot(q,i)*(1+g0()*sd);if(e.k=='vert'){const l=G.hs.filter(h=>h<=t+.006);return{n,a:l.length?l[l.length-1]:null,f:Math.random()*3|0}}
+ return cast(G.lv,G.ev,G.cat).map((n,i)=>{const t=slot(q,i)*(1+g0()*sd);if(e.k=='vert'){const l=G.hs.filter(h=>h<=t+.006);return{n,a:l.length?l[l.length-1]:null,f:Math.random()*3|0}}
   const k=Math.random()*6|0;return{n,l:Array.from({length:6},(_,j)=>j==k?r2(t):Math.random()<.24?null:r2(t*(1-rnd(.004,e.k=='jump'?.045:.07))))}})}
 // reparto habitual de puntos por prueba en decatlón y heptatlón
 const SHARE=[[.108,.113,.095,.096,.107,.114,.095,.11,.085,.077],[.165,.155,.13,.145,.15,.125,.13]];
-const combRivals=()=>{const q=ref(G.lv,'comb',G.cat);return mixed(NAMES[G.lv][G.cat]).slice(0,7).map((n,i)=>{const t=slot(q,i)*(1+g0()*.008);return{n,l:SHARE[G.cat].map(v=>Math.round(t*v+g0()*25))}})};
+const combRivals=()=>{const q=ref(G.lv,'comb',G.cat);return cast(G.lv,'comb',G.cat).slice(0,7).map((n,i)=>{const t=slot(q,i)*(1+g0()*.008);return{n,l:SHARE[G.cat].map(v=>Math.round(t*v+g0()*25))}})};
 function start(m,ev){wake();G={m,cat:S.cat,lv:S.lv,ci:0,pts:[],mk:[]};if(m=='comb'){setEv(CMB[G.cat].l[0]);G.riv=combRivals()}
  else{setEv(ev);G.riv=m=='comp'?rivals():[]}open()}
 function open(){$('menu').hidden=true;$('game').hidden=false;size();pre()}
@@ -465,6 +474,6 @@ function loop(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=performance.now(
  else if(A){size();if(mode=='play')step(dt);if(A){camGoal(1-Math.exp(-dt*(A.e.k=='spin'||A.e.k=='jav'?16:7)));draw()}}
  requestAnimationFrame(loop)}
 menu();requestAnimationFrame(loop);restore();
-self.__t={ref,top,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
+self.__t={STARS,NAMES,ref,top,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
 }
 </script></body></html>
