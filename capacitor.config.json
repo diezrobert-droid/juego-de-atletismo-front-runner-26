@@ -1,0 +1,7 @@
+{
+  "appId": "app.grandslamfield.game",
+  "appName": "Grand Slam Field",
+  "webDir": "www",
+  "backgroundColor": "#6cc6d8",
+  "ios": { "contentInset": "never", "scrollEnabled": false }
+}

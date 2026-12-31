@@ -3,8 +3,11 @@
 <title>Grand Slam Field</title>
 <meta name="claude:search" content="Juego de atletismo en español sobre los concursos: pértiga, altura, longitud, triple, peso, martillo, jabalina y disco, más decatlón y heptatlón completos. Se juega con dos botones, marcando el ritmo de las zancadas y soltando con el ángulo justo, contra rivales ficticios. Estadio ilustrado de día con atletas animados. Track and field, field events, decathlon game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap">
 <style>
+@font-face{font-family:Saira;font-weight:400;font-display:swap;src:url(fuentes/saira-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Saira;font-weight:600;font-display:swap;src:url(fuentes/saira-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:"Saira Condensed";font-weight:600;font-display:swap;src:url(fuentes/saira-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:"Saira Condensed";font-weight:800;font-display:swap;src:url(fuentes/saira-condensed-latin-800-normal.woff2) format('woff2')}
 :root{color-scheme:light;--ink:#0b2e36;--track:#d9482f;--sky:#a5dfe8;--sun:#ffd92e;--paper:#fff;--soft:#e4f4f6}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -56,6 +59,7 @@ main h2{font-size:28px;margin:24px 0 10px}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 td{padding:4px 6px;font-variant-numeric:tabular-nums}td:last-child{text-align:right;font-weight:600}td:first-child{width:2em}
 tr.me{background:var(--sun)}tr.cut{opacity:.55}
+@media(hover:none){#pads small{display:none}}
 @media(max-height:520px){#pads button{height:66px;font-size:21px}#pads small{display:none}#sheet{max-height:84%}}
 </style></head><body>
 <div id="menu">
@@ -129,7 +133,11 @@ const wnd=w=>(w>=0?'+':'−')+Math.abs(w).toFixed(1).replace('.',',')+' m/s';
 /* ---------- guardado ---------- */
 let S={cat:0,lv:0,md:0,snd:1,pb:{},cur:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('fdp1')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('fdp1',JSON.stringify(S))}catch(e){}};
+// En la app de iPhone el progreso va además a UserDefaults: iOS puede vaciar localStorage.
+const NAT=self.Capacitor?.isNativePlatform?.()?self.Capacitor.Plugins:null;
+const save=()=>{const v=JSON.stringify(S);try{localStorage.setItem('fdp1',v)}catch(e){}NAT?.Preferences?.set({key:'fdp1',value:v}).catch(()=>{})};
+const restore=async()=>{try{const v=(await NAT?.Preferences?.get({key:'fdp1'}))?.value;if(v&&mode=='menu'){Object.assign(S,JSON.parse(v));menu()}}catch(e){}};
+const buzz=(style,note)=>{(note?NAT?.Haptics?.notification({type:style}):NAT?.Haptics?.impact({style}))?.catch(()=>{})};
 /* ---------- sonido ---------- */
 let ac;
 const wake=()=>{if(!S.snd)return;try{ac=ac||new AudioContext;if(ac.state=='suspended')ac.resume().catch(()=>{})}catch(e){}};
@@ -220,7 +228,7 @@ function newAtt(){
 const say=(m,q=1)=>{A.msg=m;A.mt=0;A.mq=q};
 const phase=(t=A.t)=>{const b=A.b;if(t<0)return t<-.5?0:0;for(let i=1;i<b.length;i++)if(t<b[i].t)return i-1+(t-b[i-1].t)/(b[i].t-b[i-1].t);return b.length-1+(t-A.last)/A.e.i[1]};
 const rq=(upto=1e9)=>{let a=0,w=0;A.b.forEach((b,i)=>{if((b.y=='s'||A.e.k=='race')&&b.t<=upto){const k=1+i/A.b.length;w+=k;a+=k*(b.h||0)}});return w?cl(a/w-A.stray*.05):.6};
-const rate=(b,e,w)=>{b.h=judge(e,w);say(b.h>0&&b.h<.55?(e<0?'Pronto':'Tarde'):word(b.h),b.h);tone(b.h>=.9?880:b.h>.5?620:240,.09)};
+const rate=(b,e,w)=>{b.h=judge(e,w);say(b.h>0&&b.h<.55?(e<0?'Pronto':'Tarde'):word(b.h),b.h);tone(b.h>=.9?880:b.h>.5?620:240,.09);if(b.h>=.55)buzz(b.h>=.9?'MEDIUM':'LIGHT')};
 function hitIn(list,t,y){let g=null;list.forEach((b,i)=>{if(b.h==null&&b.y==y){const e=t-b.t;if(Math.abs(e)<.24&&(!g||Math.abs(e)<Math.abs(g.e)))g={b,e}}});return g}
 let lastT=0;const lag=()=>Math.min(.03,(performance.now()-lastT)/1000);
 function stride(){if(!A||mode!='play'||A.ph!='run'||A.t<-.3)return;const g=hitIn(A.b,A.t+lag(),'s');if(g)rate(g.b,g.e,WIN[G.lv]);else{A.stray++;say('Fuera de ritmo',0)}}
@@ -234,7 +242,7 @@ function act(){
  A.pq=b.h=judge(e,w*1.3);A.gap=Math.max(0,(.05-e)*3.4);
  if((k=='jump'||k=='jav')&&e>.05)return foul(k=='jump'?'Nulo: has pisado la plastilina':'Nulo: has pisado el arco');
  if(k=='spin'&&Math.abs(e)>.15)return foul('Nulo: fuera del sector');
- A.ph='aim';A.aim=0;A.xa=k=='spin'?0:(phase()-A.b.length+1)*A.e.stride+A.e.end;tone(330,.12)
+ A.ph='aim';A.aim=0;A.xa=k=='spin'?0:(phase()-A.b.length+1)*A.e.stride+A.e.end;tone(330,.12);buzz('HEAVY')
 }
 // marca con técnica perfecta: acorde a cada campeonato, algo por encima del oro real
 const top=(ev,cat,lv,comb)=>{const h=EV[ev].hi[cat];return comb?h*[.83,.91,.95][lv]:lv==2?h:Math.min(h,ref(lv,ev,cat)[0]*[1.08,1.05][lv])};
@@ -253,8 +261,8 @@ function rel(){
  if(e.k=='spin'){A.mark=m(P0*(.86+.14*A.pq)*1)+(G.ev=='disc'?-A.wind*.4:0);A.T=1.5+A.mark/45}
  if(e.k=='jav'){A.mark=m(P0)-A.gap+A.wind*.25;A.T=1.5+A.mark/45}
 }
-function foul(why){A.ph='done';A.why=why;A.mark=null;A.done=0;A.fx=A.e.k=='spin'?0:(phase()-A.b.length+1)*A.e.stride+A.e.end;tone(130,.5,.15,'sawtooth')}
-function land(m){A.ph='done';A.done=0;if(m!=null&&A.e.k!='race')m=Math.floor(m*100+1e-6)/100;A.mark=m;const o=m!=null;tone(o?523:150,.25);if(o){const g=A.e.k=='race'?.6:m/A.e.wr[G.cat];crowd(g>.9?.5:g>.75?.28:.14,g>.9?2.6:1.5)}}
+function foul(why){A.ph='done';A.why=why;A.mark=null;A.done=0;A.fx=A.e.k=='spin'?0:(phase()-A.b.length+1)*A.e.stride+A.e.end;tone(130,.5,.15,'sawtooth');buzz('ERROR',1)}
+function land(m){A.ph='done';A.done=0;if(m!=null&&A.e.k!='race')m=Math.floor(m*100+1e-6)/100;A.mark=m;const o=m!=null;tone(o?523:150,.25);buzz(o?'SUCCESS':'ERROR',1);if(o){const g=A.e.k=='race'?.6:m/A.e.wr[G.cat];crowd(g>.9?.5:g>.75?.28:.14,g>.9?2.6:1.5)}}
 const vq=()=>{const n=A.fb.length,s=A.fb.reduce((a,b)=>a+(b.h||0),0)/n;return G.ev=='high'?(.45*A.r+.2*A.pq+.2*A.aq+.15*s)*(.5+.5*A.r):(.4*A.r+.15*A.pq+.2*A.aq+.25*s)*(.5+.5*A.r)};
 function step(dt){
  A.mt+=dt;const e=A.e;
@@ -456,7 +464,7 @@ function loop(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=performance.now(
  if(mode=='menu'){if(!calm&&$('menu').scrollTop<$('hero').offsetHeight){const u=(n/3600)%1;hero(u<.7?u/.7:1)}}
  else if(A){size();if(mode=='play')step(dt);if(A){camGoal(1-Math.exp(-dt*(A.e.k=='spin'||A.e.k=='jav'?16:7)));draw()}}
  requestAnimationFrame(loop)}
-menu();requestAnimationFrame(loop);
+menu();requestAnimationFrame(loop);restore();
 self.__t={ref,top,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
 }
 </script></body></html>

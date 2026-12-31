@@ -1,1 +1,31 @@
-# juego-de-atletismo-front-runner-26
+# Grand Slam Field
+
+Juego de concursos de atletismo: ocho pruebas, decatlón y heptatlón, en tres niveles.
+
+- `www/`: el juego. Se abre `www/index.html` en cualquier navegador.
+- `ios/`: proyecto de iPhone, hecho con Capacitor 8.
+- `datos-campeonatos.md`: marcas reales y estimadas que calibran a los rivales.
+- `herramientas/`: generador del icono y de la pantalla de inicio (`npm run iconos`).
+
+## Abrir la app en un Mac
+
+Hace falta Xcode 26 o posterior y Node 22.
+
+```bash
+npm install
+npm run ios:sync
+npm run ios:abrir
+```
+
+En Xcode: App > Signing & Capabilities > elige tu equipo, conecta el iPhone y pulsa Run.
+Después de cambiar algo en `www/`, repite `npm run ios:sync`.
+
+## Antes de la primera subida a App Store Connect
+
+- **Identificador:** es `app.grandslamfield.game` y no se puede cambiar una vez publicada la app.
+  Está en `capacitor.config.json`, en el proyecto de Xcode y en `.github/workflows/ios.yml`.
+- **Nombre:** comprobar que «Grand Slam Field» está libre como marca.
+- **Versión:** Marketing Version y Build, en App > General. Cada subida necesita un Build nuevo.
+- **Subir:** Product > Archive > Distribute App.
+
+GitHub Actions compila la app para el simulador en cada cambio y guarda una captura. No firma ni sube nada a Apple.
