@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Fuera de Pista</title>
+<title>Grand Slam Field</title>
 <meta name="claude:search" content="Juego de atletismo en español sobre los concursos: pértiga, altura, longitud, triple, peso, martillo, jabalina y disco, más decatlón y heptatlón completos. Se juega con dos botones, marcando el ritmo de las zancadas y soltando con el ángulo justo, contra rivales ficticios. Estadio ilustrado de día con atletas animados. Track and field, field events, decathlon game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap">
@@ -59,7 +59,7 @@ tr.me{background:var(--sun)}tr.cut{opacity:.55}
 @media(max-height:520px){#pads button{height:66px;font-size:21px}#pads small{display:none}#sheet{max-height:84%}}
 </style></head><body>
 <div id="menu">
- <div id="hero"><canvas id="hc" aria-hidden="true"></canvas><div><h1>Fuera de Pista</h1><p>Saltos, lanzamientos y combinadas. La pista es para otros.</p></div></div>
+ <div id="hero"><canvas id="hc" aria-hidden="true"></canvas><div><h1>Grand Slam Field</h1><p>Saltos, lanzamientos y combinadas. La pista es para otros.</p></div></div>
  <main>
   <div class="opts"><div class="seg" id="scat" role="group" aria-label="Categoría"></div><div class="seg" id="slv" role="group" aria-label="Nivel"></div><div class="seg" id="smd" role="group" aria-label="Modo"></div></div>
   <button id="res" class="go" hidden></button>
@@ -167,7 +167,7 @@ function sky(horizon,jump=0,th=cl(gy*.42,150,300)){
  c.fillStyle='#fff';for(const[q,h,r]of[[.12,.2,26],[.55,.13,34],[.86,.27,22]]){const x=((q*(W+300)-cam.x*cam.s*.04)%(W+300)+W+300)%(W+300)-150,y=Math.min(gy*h+40,top-95);c.beginPath();c.ellipse(x,y,r*2.4,r*.5,0,0,7);c.ellipse(x-r*.5,y-r*.4,r*.9,r*.6,0,0,7);c.ellipse(x+r*.6,y-r*.55,r*1.1,r*.8,0,0,7);c.fill()}
  // vallas publicitarias
  const w=260;c.font='800 17px "Saira Condensed",sans-serif';c.textAlign='left';c.textBaseline='middle';let i=Math.floor(cam.x*cam.s*.5/w);
- for(let x=par(.5,w);x<W;x+=w,i++){const o=((i%3)+3)%3;c.fillStyle=['#0b2e36','#fff','#ffd92e'][o];c.fillRect(x,horizon-26,w,26);c.fillStyle=o?'#0b2e36':'#fff';c.fillText(['Fuera de Pista','Foso, círculo y listón','Campeonato de concursos'][o],x+22,horizon-12)}
+ for(let x=par(.5,w);x<W;x+=w,i++){const o=((i%3)+3)%3;c.fillStyle=['#0b2e36','#fff','#ffd92e'][o];c.fillRect(x,horizon-26,w,26);c.fillStyle=o?'#0b2e36':'#fff';c.fillText(['Grand Slam Field','Foso, círculo y listón','Campeonato de concursos'][o],x+22,horizon-12)}
 }
 function ground(k){
  const hz=gy-34;c.fillStyle='#5fb552';c.fillRect(0,hz,W,H-hz);
