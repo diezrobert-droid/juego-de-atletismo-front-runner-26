@@ -98,6 +98,7 @@ Fuente: [boletín de la RFEA](https://atletismorfea.es/sites/default/files/2026-
 | Prueba | Hombres | Mujeres |
 |---|---|---|
 | 60 m | 6,53 / 6,56 / 6,59 / 6,69 | 7,10e / 7,14e / 7,18e / 7,35e |
+| 200 m | 20,75e / 20,85e / 20,95e / 21,40e | 22,90e / 23,05e / 23,20e / 23,80e |
 | 60 m vallas | 7,45 / 7,50 / 7,51 / 7,84 | 7,90 / 7,90 / 7,96 / 8,37 |
 | Pértiga | 5,85e / 5,75e / 5,70e / 5,40e | 4,60e / 4,50e / 4,45e / 4,20e |
 | Altura | 2,26e / 2,22e / 2,19e / 2,10e | 1,96 / 1,94 / 1,88 / 1,75 |

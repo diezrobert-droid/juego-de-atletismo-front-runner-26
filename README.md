@@ -120,7 +120,7 @@ La técnica de cada intento (0-100 %) se convierte en marca con una escala únic
 ## Rondas
 
 - Liga Diamante: final directa de ocho en todas las pruebas.
-- Carreras: semifinal y final en los dos Nacionales, el Mitin de Madrid (salvo 800 y 1500 m, con final directa de ocho) y el Ultimate; eliminatoria, semifinal y final en los dos Mundiales, el Europeo y los Juegos.
+- Carreras: semifinal y final en los dos Nacionales, el Mitin de Madrid (salvo 200, 800 y 1500 m, con final directa de ocho) y el Ultimate; eliminatoria, semifinal y final en los dos Mundiales, el Europeo y los Juegos.
 - Concursos: final directa en los Nacionales, la pista cubierta y el Ultimate; en el Europeo, el Mundial al aire libre y los Juegos, calificación (hasta 24 atletas, tres intentos, marca directa o los doce primeros) y final desde cero.
 - Combinadas: sin rondas, con 12 atletas en el Nacional y 16 en los otros dos.
 - La lista `EXT` añade atletas reales con el nombre adaptado. Las marcas de calificación están en `QM`.
