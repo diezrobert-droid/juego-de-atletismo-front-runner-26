@@ -116,3 +116,4 @@ En altura y pértiga, antes de cada salto y después de cada resultado se puede 
 - Cualquier atleta que bate el récord de su país lleva la etiqueta `NR` en el resultado. Los valores de partida están en `NR` y los batidos en el juego se guardan en `S.nr`. Si un país no tiene valor de partida, solo sale `NR` cuando el atleta bate también el récord de Europa o el del mundo.
 - La presentación de atletas sale en todas las carreras y en la final de los concursos.
 - `team()` elige a los dos españoles de cada prueba: son los mismos en el Nacional, el Europeo y el Mundial. Con el jugador son tres. En el Europeo y el Mundial ningún país lleva más de tres atletas.
+- El Nacional reúne a los mejores españoles del ranking de 2026, con su marca personal real. Procedencia y criterios en `datos-campeonatos.md`.

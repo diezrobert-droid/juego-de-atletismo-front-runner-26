@@ -101,10 +101,12 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 
 ## Marcas personales de la presentación (`PBR`)
 
-- Contrastadas en búsquedas: Hortelano 10,06; Á. D. Rodríguez 10,12; R. Sánchez 10,18; S. López 10,24; Myers 11,06; M. I. Pérez 11,07; Llopis 13,09; A. Martínez 13,14; Moracho 13,42; Sala 13,44; A. López 12,88; C. Jerez 12,94; Delgado 48,11; S. Fernández 48,87; J. Alonso 49,00; Gallego 54,34; Seville 9,77; K. Thompson 9,75; Lyles 9,79; Bednarek 9,79.
-- Con fuentes que no coinciden: Onyia 12,50 o 12,54; Bestué 11,07 o 11,10.
-- Robert Diez 49,50: dato del autor del juego.
-- El resto de valores de `PBR` no se ha contrastado con una fuente.
+- Españoles: mejor marca con viento legal (hasta +2,0 m/s) de [mundoatletismo.es](https://mundoatletismo.es/ranking/2026/pista/absoluta/hombres/), que publica las listas de la RFEA (datos del 29/12/2026). En pértiga, altura, longitud, triple y peso cuenta también la pista cubierta. Cada marca va con su prueba (`nombre@prueba`).
+- El Nacional lo forman los primeros del ranking español de 2026, por orden de marca. Quedan fuera los atletas que la web lista con otra nacionalidad, los retirados y los menores de 18 años.
+- Dos excepciones sin marca en 2026: los plusmarquistas de España de triple, hombres (18,18) y mujeres (14,87).
+- Siete decatletas no tienen 1500 m en esas listas: en esa carrera su marca se calcula y lleva «≈».
+- Marcas de los atletas invitados: dato del autor del juego.
+- Extranjeros con fuente: Seville 9,77; K. Thompson 9,75; Lyles 9,79; Bednarek 9,79. El resto no se ha contrastado.
 
 ## Récords nacionales (`NR`) y récords del mundo de 2026
 
