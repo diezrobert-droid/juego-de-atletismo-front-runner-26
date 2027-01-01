@@ -612,8 +612,8 @@ function newAtt(){
  cam.x=e.k=='spin'?0:e.k=='race'?0:-e.n1*e.stride;camGoal(1);if(fast())sprint();
 }
 /* ---------- carreras: números al azar por la pantalla ---------- */
-// segundos de juego de cada carrera; FULL = tiempo por número que vale el 100 %, con algo más de margen en vallas (cada centésima de más quita un punto); MISS = límite por número
-const DUR={h60:10,h100:13,h110:13,h400:17,r60:9,r100:12,r200:13,r400:15,r800:16,r1000:17,r1500:17},FULL=()=>A.e.h?.47:.42,MISS=1.3,fast=()=>!!A&&A.e.k=='race';
+// segundos de juego de cada carrera; FULL = tiempo por número que vale el 100 %, con algo más de margen en vallas y algo menos en 60, 100, 400 y 400 m vallas (cada centésima de más quita un punto); MISS = límite por número
+const DUR={h60:10,h100:13,h110:13,h400:17,r60:9,r100:12,r200:13,r400:15,r800:16,r1000:17,r1500:17},HARD=()=>['r60','r100','r400','h400'].includes(A.ev),FULL=()=>(A.e.h?.47:.42)-(HARD()?.04:0),MISS=()=>HARD()?1.15:1.3,fast=()=>!!A&&A.e.k=='race';
 function sprint(){const T=DUR[A.ev]-.95,k=T/A.last;A.b.forEach(b=>{b.t*=k;b.h=b.y=='a'?null:1});A.last=T;A.tg=null;A.hs=[];A.nt=.05;A.pops=[]}
 const avg=()=>{const l=A.hs.slice();if(A.tg&&A.t-A.tg.t>.7)l.push(cl(1+FULL()-(A.t-A.tg.t)));return l.length?cl(l.reduce((a,b)=>a+b,0)/l.length-A.stray*.03):.6};
 const tgR=()=>low8()?34:42,tgXY=g=>{const r=tgR()+8,w=Math.min(W,560),y0=low8()?hudH+r:Math.max(hudH+70+r,H*.42),y1=H-r-10;return[W/2-w/2+r+g.u*(w-2*r),y0+g.v*(y1-y0)]};
@@ -623,7 +623,7 @@ function press(n){if(A.ph!='run'||A.t<0)return;const g=A.tg;if(!g){A.stray++;ret
 function touch(x,y){if(!fast()||A.ph!='run'||!A.tg)return;const p=tgXY(A.tg);if(Math.hypot(x-p[0],y-p[1])<tgR()+14)press();else{A.stray++;say('Fuera',0);tone(240,.09)}}
 function targets(){if(!A.tg&&!A.pops.length)return;const r=tgR(),C=[,'#fff','#8fd8ea','#ffb27d'];c.textAlign='center';c.textBaseline='middle';
  A.pops=A.pops.filter(q=>A.t-q.t<.25);for(const q of A.pops){const[x,y]=tgXY(q.g),u=(A.t-q.t)/.25;c.globalAlpha=1-u;c.lineWidth=6;c.strokeStyle=q.h>=.55?'#7ee08a':q.h>0?'#f2a65a':'#e8283c';c.beginPath();c.arc(x,y,r+(calm?0:u*16),0,7);c.stroke()}c.globalAlpha=1;
- if(!A.tg)return;const g=A.tg,[x,y]=tgXY(g),u=cl((A.t-g.t)/MISS);c.fillStyle='#0b2e36';c.beginPath();c.arc(x,y,r+7,0,7);c.fill();c.lineWidth=5;c.strokeStyle='#ffd92e';c.beginPath();c.arc(x,y,r+3,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-u));c.stroke();c.fillStyle=C[g.n];c.beginPath();c.arc(x,y,r,0,7);c.fill();c.font=`800 ${r*1.35}px "Saira Condensed",sans-serif`;c.fillStyle='#0b2e36';c.fillText(g.n,x,y+2)}
+ if(!A.tg)return;const g=A.tg,[x,y]=tgXY(g),u=cl((A.t-g.t)/MISS());c.fillStyle='#0b2e36';c.beginPath();c.arc(x,y,r+7,0,7);c.fill();c.lineWidth=5;c.strokeStyle='#ffd92e';c.beginPath();c.arc(x,y,r+3,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-u));c.stroke();c.fillStyle=C[g.n];c.beginPath();c.arc(x,y,r,0,7);c.fill();c.font=`800 ${r*1.35}px "Saira Condensed",sans-serif`;c.fillStyle='#0b2e36';c.fillText(g.n,x,y+2)}
 const say=(m,q=1)=>{A.msg=m;A.mt=0;A.mq=q};
 const phase=(t=A.t)=>{const b=A.b;if(t<0)return t<-.5?0:0;for(let i=1;i<b.length;i++)if(t<b[i].t)return i-1+(t-b[i-1].t)/(b[i].t-b[i-1].t);return b.length-1+(t-A.last)/A.e.i[1]};
 const rq=(upto=1e9)=>{if(A.hs)return avg();let a=0,w=0;A.b.forEach((b,i)=>{if(b.y=='s'&&b.t<=upto&&(upto>1e8||b.h!=null)){const k=1+i/A.b.length;w+=k;a+=k*(b.h||0)}});return w?cl(a/w-A.stray*.05):.6};
@@ -678,7 +678,7 @@ function step(dt){
  if(A.ph=='run'){const o=phase();A.t+=dt;if(A.t>0&&Math.floor(phase())>Math.floor(o))tone(95,.05,.07,'sine');
   if(A.hs)A.b.forEach(b=>{if(b.h==null&&A.t>=b.t){b.h=A.hs.length&&!A.hs[A.hs.length-1]?0:1;if(!b.h){say('¡Valla!',0);tone(160,.12)}}});
   else A.b.forEach(b=>{if(b.h==null&&A.t-b.t>.2&&b!==A.b[A.b.length-1]){b.h=0;say('Sin pulsar',0)}});
-  if(A.hs&&A.t>0&&A.t<A.last+.95){if(A.tg){if(A.t-A.tg.t>MISS)hit(0,'Se te ha escapado')}else if(A.t>=A.nt&&A.t<A.last+.3)spawn()}
+  if(A.hs&&A.t>0&&A.t<A.last+.95){if(A.tg){if(A.t-A.tg.t>MISS())hit(0,'Se te ha escapado')}else if(A.t>=A.nt&&A.t<A.last+.3)spawn()}
   if(e.k=='race'){const J=cl(A.t/(A.last+.95)),to=time(mix(.75,rq(A.t),J));A.end=A.last+.95;
    A.est=A.est?A.est+(to-A.est)*(1-Math.exp(-dt*(J==1?10:2.5))):to;A.rc=A.clk=Math.max(A.clk,cl(A.t/A.end)*A.est);
    if(A.t>=A.end){const Q=A.hq=rq();A.tg=null;const v=Math.ceil(time(Q)*100-1e-6)/100,l=Math.max(v,...rivs().map(q=>q.t||0));A.rc=A.clk=A.est=v;A.spd=Math.max(v/A.end,(l-v)/2.4);A.wait=Math.max(1.3,(l-v)/A.spd+1);land(v)}}
