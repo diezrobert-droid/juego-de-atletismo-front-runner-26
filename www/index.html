@@ -40,10 +40,10 @@ main{max-width:1160px;margin:auto;padding:18px max(16px,3vw,env(safe-area-inset-
 @media(min-width:800px){#runs{grid-template-columns:repeat(6,minmax(0,1fr))}#evs{grid-template-columns:repeat(9,minmax(0,1fr))}#evs span{padding:3px 6px 5px;font-size:12px}#evs b{font-size:17px}}
 @media(min-width:800px) and (min-height:521px){.evs canvas{height:84px}}
 main h2{font-size:21px;margin:12px 0 5px}
-.opts>button{background:#a93220;color:#fff;min-height:52px;padding:4px 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pj::before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--sun);margin-right:8px}
-#ext{height:100%;overflow-y:auto;background:#fff}#ext form{display:grid;gap:12px;max-width:420px}#ext label{display:grid;gap:4px;font-weight:600}
-#ext input,#ext select{font:18px Saira,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;min-height:50px;width:100%}#ext input:focus-visible,#ext select:focus-visible{outline:3px solid #12a0ab;outline-offset:1px}
-#ext .er{color:#b3261e;font-weight:600;margin:0}#ext .seg{display:flex;background:var(--ink);margin-bottom:10px}#ext .seg button{flex:1;padding:4px 6px}#ext .jl{list-style:none;margin:0;padding:0}#ext .jl li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px solid #0b2e361f;overflow-wrap:anywhere}#ext td small{display:block;font-size:13px;margin:0}#ext td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.opts>button{background:#a93220;color:#fff;min-height:52px;padding:4px 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ext{height:100%;overflow-y:auto;background:#fff}#ext label{display:grid;gap:4px;font-weight:600}
+#ext select{font:18px Saira,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;min-height:50px;width:100%}#ext select:focus-visible{outline:3px solid #12a0ab;outline-offset:1px}
+#ext .seg{display:flex;background:var(--ink);margin-bottom:10px}#ext .seg button{flex:1;padding:4px 6px}#ext td small{display:block;font-size:13px;margin:0}#ext td:last-child{text-align:right;white-space:nowrap;font-weight:600}
 #game{--hud:#0b2e36;position:fixed;inset:0;background:var(--sky);user-select:none;-webkit-user-select:none}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 #hud{position:absolute;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));background:var(--hud);color:#fff}
@@ -107,7 +107,7 @@ tr.me{background:var(--sun)}
 <div id="menu">
  <div id="hero"><canvas id="hc" aria-hidden="true"></canvas><div><h1>Grand Slam Field</h1><p>Carreras, saltos, lanzamientos y combinadas.</p></div></div>
  <main>
-  <div class="opts"><div class="seg" id="scat" role="group" aria-label="Categoría"></div><button id="rkb">Ranking</button><button id="pj"></button></div>
+  <div class="opts"><div class="seg" id="scat" role="group" aria-label="Categoría"></div><button id="rkb">Mis marcas</button></div>
   <button id="res" class="go" hidden></button>
   <h2>Carreras</h2><div id="runs" class="evs"></div><h2>Saltos, lanzamientos y combinada</h2><div id="evs" class="evs"></div>
  </main>
@@ -377,9 +377,9 @@ const dlp={},dlPool=(ev,cat)=>dlp[ev+cat]??=[...new Set(Object.values(DLW[ev][ca
 const fmt=(ev,m)=>{if(m==null)return'Nulo';if(EV[ev].k!='race')return m.toFixed(2).replace('.',',')+'\u00a0m';const s=Math.floor(m/60),r=(m-s*60).toFixed(2);return(s?s+':'+r.padStart(5,'0'):r+'\u00a0s').replace('.',',')};
 const wnd=w=>(w>=0?'+':'−')+Math.abs(w).toFixed(1).replace('.',',')+' m/s';
 /* ---------- guardado ---------- */
-// J: jugadores de este dispositivo. l: [{id, k: clave de su partida, n: nombre, a: apellidos}], c: el que juega, r: marcas para el ranking
+// J: marcas por periodo. l: [{id, k: clave de la partida}], c: la que se usa (siempre la primera), r: marcas
 let J={c:null,l:[],r:{}};const jug=()=>J.l.find(p=>p.id==J.c),KEY=()=>jug()?.k||'fdp1';
-try{J=Object.assign(J,JSON.parse(localStorage.getItem('fdpJ')||'{}'))}catch(e){}
+try{J=Object.assign(J,JSON.parse(localStorage.getItem('fdpJ')||'{}'));J.c=J.l[0]?.id??null}catch(e){}
 const blank=()=>({cat:0,lv:0,md:0,snd:1,v:4,pb:{},pc:{},b:{},m:{},se:{},cur:null});let S=blank();S.v=0;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY())||'{}'))}catch(e){}
 // puesta a cero de récords personales: se aplica una sola vez en cada dispositivo (S.v)
@@ -391,7 +391,7 @@ reset();
 const NAT=self.Capacitor?.isNativePlatform?.()?self.Capacitor.Plugins:null;
 const put=(k,o)=>{const v=JSON.stringify(o);try{localStorage.setItem(k,v)}catch(e){}NAT?.Preferences?.set({key:k,value:v}).catch(()=>{})};
 const save=()=>put(KEY(),S),saveJ=()=>put('fdpJ',J);
-const restore=async()=>{const g=async k=>{const v=(await NAT?.Preferences?.get({key:k}))?.value;return v?JSON.parse(v):null};try{const j=await g('fdpJ');if(j?.l?.length>=J.l.length)J=Object.assign(J,j);const d=await g(KEY());if(d&&mode=='menu'){Object.assign(S,d);S.v=d.v;reset();save();menu()}}catch(e){}};
+const restore=async()=>{const g=async k=>{const v=(await NAT?.Preferences?.get({key:k}))?.value;return v?JSON.parse(v):null};try{const j=await g('fdpJ');if(j?.l?.length>=J.l.length){J=Object.assign(J,j);J.c=J.l[0]?.id??null}const d=await g(KEY());if(d&&mode=='menu'){Object.assign(S,d);S.v=d.v;reset();save();menu()}}catch(e){}};
 const buzz=(style,note)=>{(note?NAT?.Haptics?.notification({type:style}):NAT?.Haptics?.impact({style}))?.catch(()=>{})};
 /* ---------- sonido ---------- */
 let ac;
@@ -1094,7 +1094,7 @@ function podium(){const el=$('pod'),race=EV[G.ev].k=='race',on=!AW&&G.m!='prac'&
  if(t!=podT){podT=t;el.innerHTML=t}}
 function hud(){$('game').dataset.lv=champ()?THM(G.lv):0;const e=EV[G.ev],k=e.k;$('hn').textContent=(G.m=='comb'?CB(G.cat).n+' '+(G.ci+1)+'/'+CB(G.cat).l.length+': ':'')+e.n+(G.rn?.length>1?', '+G.rn[G.rd].toLowerCase():'');
  const a=[];if(k=='vert')a.push('Listón '+fmt(G.ev,G.hs[G.hx]),'Intento '+Math.min(3,G.fails+1)+'/3','Nulos '+mine().reduce((x,v)=>x+nx(v),0));else if(k!='race')a.push(G.m=='prac'?'Entrenamiento':'Intento '+Math.min(nTry(),G.att.length+1)+'/'+nTry());if(k=='jump'&&!indoor()||k=='jav'||G.ev=='disc'||G.m!='comb'&&windy(G.ev))a.push('Viento '+wnd(G.wind));if(G.m=='comb')a.push(G.pts.reduce((x,y)=>x+y,0)+' puntos');$('hs').textContent=a.join(' · ');$('snd').textContent=S.snd?'Sonido sí':'Sonido no';$('ck').textContent='';recLine();podium()}
-function sheet(h){const s=$('sheet');s.innerHTML=h;s.hidden=false;if(jug())s.querySelectorAll('tr.me td').forEach(d=>{const t=d.firstChild;if(t?.nodeType==3)t.data=t.data.replace(/^(\d+\. )?Tú(?= ESP$|$)/,(z,a='')=>a+jug().n+' '+jug().a)});s.scrollTop=0;const cd=s.querySelector('.card');if(cd)cd.scrollLeft=1e4;$('pads').hidden=true;const bs=[...s.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);setTimeout(()=>{bs.forEach(b=>b.disabled=false);if(!s.contains(document.activeElement))s.querySelector('.go')?.focus({preventScroll:true})},350)}
+function sheet(h){const s=$('sheet');s.innerHTML=h;s.hidden=false;s.scrollTop=0;const cd=s.querySelector('.card');if(cd)cd.scrollLeft=1e4;$('pads').hidden=true;const bs=[...s.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);setTimeout(()=>{bs.forEach(b=>b.disabled=false);if(!s.contains(document.activeElement))s.querySelector('.go')?.focus({preventScroll:true})},350)}
 const rule=()=>last()?low(G.ev)?'Ocho en la pista por las medallas.':'Las marcas de la calificación no cuentan: se empieza de cero.':qual()?`Pasas directo con ${fmt(G.ev,qm())}. Si no llegas, pasan los doce primeros. ${G.hs?'Tres intentos por altura; cuando quedan doce, pasan todos.':'Tienes tres intentos.'}`:G.rd==G.rn.length-2?'Pasan a la final los tres primeros de cada serie y los dos mejores tiempos restantes.':'Pasan a semifinales los cuatro primeros de cada serie y los cuatro mejores tiempos restantes.';
 // altura y pértiga: pasar a la altura siguiente (también con nulos pendientes) o retirarse con la mejor marca
 const vopt=()=>(G.hx<G.hs.length-1?'<button data-a="pass">Pasar a '+fmt(G.ev,G.hs[G.hx+1])+'</button>':'')+(G.m!='prac'&&(G.tot||G.hx)?'<button data-a="stop">Dejar de saltar</button>':'');
@@ -1326,7 +1326,6 @@ const notes=(ev,q)=>{const a=stages(ev,q),o=[];if(!a.includes(5))o.push('pista c
 $('lout').onclick=()=>{$('lvl').hidden=true;$('menu').hidden=false;mode='menu';menu();$('menu').scrollTop=top0};
 function menu(){
  seg('scat',['Hombres','Mujeres'],'cat');
- const J0=jug();$('pj').textContent=J0?J0.n+' '+J0.a:'Crear jugador';$('pj').setAttribute('aria-label',J0?'Jugador: '+J0.n+' '+J0.a+'. Cambiar':'Crear jugador');
  const q=S.cat,runs=RUN.filter(k=>(only(k)??q)==q);
  // ficha pequeña, para que quepan todas: nombre, tu marca (o el récord mundial) y una etiqueta por campeonato con medalla, del color de la mejor
  const card=k=>{const cb=k=='comb',f=v=>cb?v+' p':fmt(k,v),n=cb?CMB[q].n:EV[k].n,b=S.pb[q+k],w=cb?CMB[q].wr:recOf(k,q,5)[0],md=MO.map(i=>[i,(S.m[q+k]?.[i]||[]).findIndex(v=>v)]).filter(v=>v[1]>=0);
@@ -1338,7 +1337,7 @@ function menu(){
 function hero(k){fit($('hc'));gy=H-34;cam.s=Math.min(H/4.2,W/5.6);cam.cx=W>620?.68:.42;cam.x=0;sky(gy-34,0,96);ground('high');mats(.35,3.2,.7);const f=bar(0,1.62,0);
  const v=k*1.15,up=.5,y=v<up?mix(1,1.85,1-(1-v/up)**2):mix(1.85,.95,cl((v-up)/.5)**2),x=mix(-1,1.9,v<up?v/up*.36:.36+cl((v-up)/.5)*.64);
  f();fig(X(x),Y(y),cam.s,v<up?pm(P.off,P.arch,v/up*1.1):pm(P.arch,[125,20,40,50,40,50,60,10,55,5],(v-up)*2.6),{hip:1,flip:v>.1,w:S.cat})}
-/* ---------- jugadores y ranking ---------- */
+/* ---------- mis marcas: de siempre, de la semana y de hoy ---------- */
 // Solo cuentan las marcas de competición con viento legal; en combinadas, el total. Todo se queda en el dispositivo
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),lunes=()=>{const d=new Date;d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
 // r[jugador][categoría+prueba] = {a: [mejor marca, día], d: {día: mejor marca}}; de los días solo se guarda la semana en curso
@@ -1349,35 +1348,19 @@ const rkP=(k,m)=>{const q=+k[0],ev=k.slice(1),L=low(ev);let a=0,b=1;for(let i=0;
 const rkE=q=>[...RUN.filter(k=>(only(k)??q)==q),'r60','h60',...FIELD,'comb','hep'],rkN=(k,q)=>k=='comb'?CMB[q].n:k=='hep'?CMB[q+2].n+' en pista cubierta':EV[k].n;
 // mejor marca de un jugador en el periodo: 0 histórico, 1 semana, 2 hoy
 const rkM=(p,k,t)=>{const o=J.r[p.id]?.[k];if(!o)return null;if(!t)return o.a||null;const f=t>1?ymd(new Date):ymd(lunes()),l=Object.entries(o.d).filter(([d])=>d>=f&&d<=ymd(new Date)).sort((a,b)=>low(k.slice(1))?a[1]-b[1]:b[1]-a[1])[0];return l?[l[1],l[0]]:null};
-function rkT(t,q,ev){return J.l.map(p=>{if(ev!='*'){const x=rkM(p,q+ev,t);return x&&{p,v:x[0],d:x[1],s:low(ev)?-x[0]:x[0]}}const l=rkE(q).map(k=>[k,rkM(p,q+k,t)]).filter(x=>x[1]),s=l.reduce((a,[k,x])=>a+rkP(q+k,x[0]),0);return l.length?{p,v:s,n:l.length,s}:null}).filter(Boolean).sort((a,b)=>b.s-a.s)}
-const ext=(h,b)=>{if(mode=='menu')top0=$('menu').scrollTop;mode='ext';$('menu').hidden=$('lvl').hidden=$('game').hidden=true;const e=$('ext');e.hidden=false;e.innerHTML=`<div class="ctop"><div><section>${J.l.length?'<button id="xo">Inicio</button>':''}<h1>${h}</h1></section></div></div><div class="cb">${b}</div>`;e.scrollTop=0;if(J.l.length)$('xo').onclick=home};
+const ext=(h,b)=>{if(mode=='menu')top0=$('menu').scrollTop;mode='ext';$('menu').hidden=$('lvl').hidden=$('game').hidden=true;const e=$('ext');e.hidden=false;e.innerHTML=`<div class="ctop"><div><section><button id="xo">Inicio</button><h1>${h}</h1></section></div></div><div class="cb">${b}</div>`;e.scrollTop=0;$('xo').onclick=home};
 const home=()=>{$('ext').hidden=true;$('menu').hidden=false;mode='menu';menu();$('menu').scrollTop=top0};
-let RK={t:0,e:'*'};
-function ranking(){const q=S.cat,fd=d=>d?(([y,m,x])=>+x+'/'+ +m+'/'+y)(d.split('-')):'antes del ranking',L=rkT(RK.t,q,rkE(q).includes(RK.e)?RK.e:RK.e='*'),g=RK.e=='*',w=lunes(),z=new Date(w);z.setDate(z.getDate()+6);
- ext('Ranking',`<div class="seg" id="rt" role="group" aria-label="Periodo">${['Histórico','Semana','Hoy'].map((n,i)=>`<button aria-pressed="${RK.t==i}">${n}</button>`).join('')}</div><div class="seg" id="rq" role="group" aria-label="Categoría">${['Hombres','Mujeres'].map((n,i)=>`<button aria-pressed="${q==i}">${n}</button>`).join('')}</div>
- <label style="display:grid;gap:4px;font-weight:600">Prueba<select id="re"><option value="*">General, todas las pruebas</option>${rkE(q).map(k=>`<option value="${k}"${RK.e==k?' selected':''}>${rkN(k,q)}</option>`).join('')}</select></label>
- <h2>${['Mejores de siempre','Semana del '+w.getDate()+'/'+(w.getMonth()+1)+' al '+z.getDate()+'/'+(z.getMonth()+1),'Hoy'][RK.t]}</h2>
- ${L.length?'<table>'+L.map((x,i)=>`<tr class="${x.p.id==J.c?'me':''}"><td>${L.findIndex(y=>y.s==x.s)+1}</td><td>${x.p.n} ${x.p.a}<small>${g?x.n+(x.n==1?' prueba':' pruebas'):fd(x.d)}</small></td><td>${g?x.v+' p':isC(RK.e)?x.v+' puntos':fmt(RK.e,x.v)}</td></tr>`).join('')+'</table>':'<p>Aún no hay marcas. Compite en una prueba y saldrás aquí.</p>'}
- <p class="key">${g?'Cada prueba da hasta 1000 puntos, que es igualar el récord del mundo, y se suma tu mejor marca en cada una. ':''}Cuentan las marcas de competición con viento legal, no los entrenamientos. Salen los jugadores de este dispositivo.</p>
- <button class="wide" id="rj">Añadir o cambiar de jugador</button>`);
- $('ext').querySelectorAll('#rt button').forEach((b,i)=>b.onclick=()=>{RK.t=i;ranking();$('rt').children[i].focus()});$('ext').querySelectorAll('#rq button').forEach((b,i)=>b.onclick=()=>{S.cat=i;save();ranking();$('rq').children[i].focus()});
- $('re').onchange=e=>{RK.e=e.target.value;ranking();$('re').focus()};$('rj').onclick=()=>players()}
-// carga la partida de otro jugador
-function swap(id){const snd=S.snd;if(jug())save();J.c=id;saveJ();S=blank();S.snd=snd;try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY())||'{}'))}catch(e){}reset();save();G=A=null;top0=0}
-function players(ed){const p=ed?jug():null,first=!J.l.length,nl=v=>v.replace(/[^\p{L}\p{M} '’.-]/gu,'').replace(/\s+/g,' ').trim();
- ext(first?'Crea tu jugador':ed?'Cambiar nombre':'Jugadores',`${first||ed?'':`<ul class="jl">${J.l.map(x=>`<li><span>${x.n} ${x.a}</span>${x.id==J.c?'<button data-x="ed">Cambiar nombre</button>':`<button data-j="${x.id}">Jugar</button>`}</li>`).join('')}</ul><h2>Jugador nuevo</h2>`}
- <form id="jf" novalidate><label>Nombre<input id="jn" maxlength="20" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label><label>Apellidos<input id="ja" maxlength="30" autocomplete="family-name" autocapitalize="words" enterkeyhint="done"></label><p class="er" id="je" role="alert"></p><button class="go">${first?'Empezar':ed?'Guardar':'Crear y jugar'}</button></form>
- <p class="key">${first?'Saldrás con este nombre en las clasificaciones y en el ranking. ':''}${first||ed?'':'Cada jugador tiene sus marcas, medallas y temporadas. '}El nombre se guarda solo en este dispositivo.</p>`);
- if(p){$('jn').value=p.n;$('ja').value=p.a}
- $('ext').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{swap(b.dataset.j);home()});const e0=$('ext').querySelector('[data-x]');if(e0)e0.onclick=()=>players(1);
- $('jf').onsubmit=e=>{e.preventDefault();const n=nl($('jn').value),a=nl($('ja').value),bad=!n?'jn':!a?'ja':null;if(bad){$('je').textContent=bad=='jn'?'Escribe tu nombre.':'Escribe tus apellidos.';return $(bad).focus()}
-  if(J.l.some(x=>x!=p&&(x.n+' '+x.a).toLowerCase()==(n+' '+a).toLowerCase())){$('je').textContent='Ya hay un jugador con ese nombre.';return $('jn').focus()}
-  if(p){p.n=n;p.a=a;saveJ();return home()}
-  const id='j'+Date.now().toString(36);if(first){
-   // el primer jugador hereda la partida que ya hubiera en el dispositivo, con sus mejores marcas en campeonatos
-   J.l=[{id,k:'fdp1',n,a}];J.c=id;const R=J.r[id]={};for(const k in S.b||{})for(const i in S.b[k]){const ev=evO(k.slice(1),+i),m=S.b[k][i][1],o=R[k[0]+ev]??={d:{}};if(m&&(!o.a||(low(ev)?m<o.a[0]:m>o.a[0])))o.a=[m,null]}saveJ();save()}
-  else{J.l.push({id,k:'fdp1-'+id,n,a});swap(id)}home()}}
-$('rkb').onclick=ranking;$('pj').onclick=()=>players();
+let RK={t:0};
+function ranking(){const q=S.cat,p=jug(),fd=d=>d?(([y,m,x])=>+x+'/'+ +m+'/'+y)(d.split('-')):'',w=lunes(),z=new Date(w);z.setDate(z.getDate()+6);const L=rkE(q).map(k=>[k,p&&rkM(p,q+k,RK.t)]).filter(x=>x[1]).map(([k,x])=>({k,m:x[0],d:x[1],p:rkP(q+k,x[0])}));
+ ext('Mis marcas',`<div class="seg" id="rt" role="group" aria-label="Periodo">${['Histórico','Semana','Hoy'].map((n,i)=>`<button aria-pressed="${RK.t==i}">${n}</button>`).join('')}</div><div class="seg" id="rq" role="group" aria-label="Categoría">${['Hombres','Mujeres'].map((n,i)=>`<button aria-pressed="${q==i}">${n}</button>`).join('')}</div>
+ <h2>${['Las mejores de siempre','Semana del '+w.getDate()+'/'+(w.getMonth()+1)+' al '+z.getDate()+'/'+(z.getMonth()+1),'Hoy'][RK.t]}</h2>
+ ${L.length?'<table class="lrec">'+L.map(x=>`<tr><td>${rkN(x.k,q)}<small>${[fd(x.d),x.p+' p'].filter(Boolean).join(', ')}</small></td><td>${isC(x.k)?x.m+' puntos':fmt(x.k,x.m)}</td></tr>`).join('')+`<tr class="me"><td><b>Total</b></td><td>${L.reduce((a,x)=>a+x.p,0)} p</td></tr></table>`:'<p>Aún no hay marcas. Compite en una prueba y saldrán aquí.</p>'}
+ <p class="key">1000 puntos (p) son el récord del mundo de cada prueba. Cuentan las marcas de competición con viento legal, no los entrenamientos.</p>`);
+ $('ext').querySelectorAll('#rt button').forEach((b,i)=>b.onclick=()=>{RK.t=i;ranking();$('rt').children[i].focus()});$('ext').querySelectorAll('#rq button').forEach((b,i)=>b.onclick=()=>{S.cat=i;save();ranking();$('rq').children[i].focus()})}
+// la primera vez recoge las mejores marcas que ya hubiera en campeonatos; borra los nombres que guardó una versión anterior
+function solo(){if(!J.l.length){const id='j1',R=J.r[id]={};J.l=[{id,k:'fdp1'}];for(const k in S.b||{})for(const i in S.b[k]){const ev=evO(k.slice(1),+i),m=S.b[k][i][1],o=R[k[0]+ev]??={d:{}};if(m&&(!o.a||(low(ev)?m<o.a[0]:m>o.a[0])))o.a=[m,null]}}
+ J.c=J.l[0].id;J.l.forEach(x=>{delete x.n;delete x.a});saveJ()}
+$('rkb').onclick=ranking;
 /* ---------- bucle ---------- */
 addEventListener('resize',()=>{if(mode=='menu')menu();else if(mode=='level')level(pick);else size()});
 document.fonts?.ready.then(()=>{});
@@ -1386,7 +1369,7 @@ function loop(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=performance.now(
  if(mode=='menu'){if(!calm&&$('menu').scrollTop<$('hero').offsetHeight){const u=(n/3600)%1;hero(u<.7?u/.7:1)}}
  else if(A){size();if(mode=='play')step(dt);if(A){camGoal(1-Math.exp(-dt*(A.e.k=='spin'||A.e.k=='jav'?16:7)));draw();if(A.e.k=='race'&&mode=='play'&&n-podN>180){podN=n;podium()}}}
  requestAnimationFrame(loop)}
-menu();requestAnimationFrame(loop);restore().then(()=>{if(!J.l.length&&mode=='menu')players()});
+menu();requestAnimationFrame(loop);restore().then(solo);
 self.__t={nrOf,NR,team,pbs,PBR,PAIS,tags,REC,recOf,alive,squad,QM,EXT,M,Mc,scale,table,gtable,cser,setEv,go,rivs,field,DIST,vrow,vtable,card,GUEST,get S(){return S},CAST,form,ref,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
 }
 </script></body></html>

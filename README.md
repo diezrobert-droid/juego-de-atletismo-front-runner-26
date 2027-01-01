@@ -41,14 +41,9 @@ Si dos atletas llegan en la misma centésima decide la foto de llegada: el orden
 
 En las carreras hasta 400 m salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,29; en vallas, 0,32) o menos vale el 100 %; cada centésima de más quita 1,4 puntos (`qT`). Tocar fuera del círculo resta 5 puntos. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
 
-## Jugadores y ranking
+## Mis marcas
 
-Al abrir el juego por primera vez se pide nombre y apellidos. Puede haber varios jugadores en el mismo dispositivo, cada uno con su partida (`J`, clave `fdpJ`; la partida del primero sigue en `fdp1` y las demás en `fdp1-<id>`).
-
-- **Periodos:** histórico, semana (de lunes a domingo) y hoy, según la fecha del dispositivo.
-- **Por prueba:** la mejor marca de cada jugador. **General:** suma de puntos de su mejor marca en cada prueba; 1000 puntos son el récord del mundo (`rkP`).
-- Cuentan las marcas de competición con viento legal (`rank`, llamada desde `mark1`). En combinadas, solo el total.
-- **Es local:** no hay servidor, así que solo compara a los jugadores de ese dispositivo.
+Pantalla con tus mejores marcas de siempre, de la semana (de lunes a domingo) y de hoy, según la fecha del dispositivo (`ranking`, guardadas en `fdpJ`). Cuentan las de competición con viento legal (`rank`, llamada desde `mark1`); en combinadas, solo el total. Los puntos salen de `rkP`: 1000 son el récord del mundo. Todo se queda en el dispositivo.
 
 ## 800, 1000 y 1500 m: esfuerzo, resistencia y final
 
