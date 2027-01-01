@@ -102,12 +102,13 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 ## Marcas personales de la presentación (`PBR`)
 
 - Españoles: mejor marca con viento legal (hasta +2,0 m/s) de [mundoatletismo.es](https://mundoatletismo.es/ranking/2026/pista/absoluta/hombres/), que publica las listas de la RFEA (datos del 29/12/2026). En pértiga, altura, longitud, triple y peso cuenta también la pista cubierta. Cada marca va con su prueba (`nombre@prueba`).
-- El Nacional lo forman los primeros del ranking español de 2026, por orden de marca. Quedan fuera los atletas que la web lista con otra nacionalidad, los retirados y los menores de 18 años.
-- Dos excepciones sin marca en 2026: los plusmarquistas de España de triple, hombres (18,18) y mujeres (14,87).
-- Siete decatletas no tienen 1500 m en esas listas: en esa carrera su marca se calcula y lleva «≈».
+- El Nacional lo forman los mejores españoles de 2024, 2025 y 2026: se toma la mejor marca legal de cada atleta en esos tres años y se ordenan por ella. Son 20 por prueba en carreras y 16 en concursos y combinadas. Entran aunque después se hayan retirado. Quedan fuera los atletas que la web lista con otra nacionalidad o cuya elegibilidad no está clara, y los menores de 18 años.
+- Los 400, 800 y 1500 m de los combineros salen también de los parciales de sus decatlones y heptatlones, que la misma web publica prueba a prueba.
 - Marcas de los atletas invitados: dato del autor del juego.
 - Extranjeros: fichas de atletas de Wikipedia en [alemán](https://de.wikipedia.org) y en [inglés](https://en.wikipedia.org), más las listas históricas de cada prueba en la inglesa (licencia CC BY-SA), leídas el 1 de enero de 2027. Si difieren, se toma la mejor marca legal. World Athletics no se usa: su web prohíbe reutilizar sus datos sin permiso escrito.
-- Cubren 687 de las 726 inscripciones extranjeras de pruebas individuales y 61 de las 162 de carreras de combinadas. El resto lleva «≈».
+- Cubren 687 de las 726 inscripciones extranjeras de pruebas individuales y las 162 de carreras de combinadas. El resto lleva «≈».
+- En 20 de esas 162 no hay marca personal publicada en Wikipedia y se usa el mejor parcial legal en Mundiales, Juegos, Europeos, Juegos de la Commonwealth y Panamericanos (2011-2026): es una marca real, pero puede no ser su mejor marca. Afecta a Harrison Wiliams y Keisuke Ushiró (las cuatro carreras), y a Anik Kalin, Talia Brook, Erica Bugar, Michel Atherlei, Martha Araujo y Camryn Newtón-Smit (200 y 800 m).
+- Dos combineros sin identificar se cambiaron por atletas reales: el holandés de récord nacional 8532 y la francesa bicampeona de Europa de heptatlón (6576).
 
 ## Récords nacionales (`NR`) y récords del mundo de 2026
 
