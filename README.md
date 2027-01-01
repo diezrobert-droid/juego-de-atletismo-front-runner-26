@@ -45,6 +45,11 @@ En las carreras hasta 400 m salen números (1, 2 o 3) en sitios al azar de la pa
 
 Pantalla con tus mejores marcas de siempre, de la semana (de lunes a domingo) y de hoy, según la fecha del dispositivo (`ranking`, guardadas en `fdpJ`). Cuentan las de competición con viento legal (`rank`, llamada desde `mark1`); en combinadas, solo el total. Los puntos salen de `rkP`: 1000 son el récord del mundo. Todo se queda en el dispositivo.
 
+## Ciudades y sonido
+
+- **Edificio de cada sede:** `LMK` dibuja uno por etapa (Puerta de Alcalá, Biblioteca de Birmingham, Torre de Tokio, Torre Eiffel, Edificio Metrópolis, Torres de Serranos...), y `city` lo coloca detrás de la grada. En pista cubierta se ve por un ventanal. Son dibujos propios y simplificados. Con el móvil en horizontal no hay cielo y no se ven durante la prueba.
+- **Sonido:** todo sintetizado, sin archivos. `tap` en cada toque, `hitS` según la precisión, `yay` para celebrar (1 a 3) y `fail` para los fallos. Pasa por un limitador común (`out`).
+
 ## 800, 1000 y 1500 m: esfuerzo, resistencia y final
 
 Los 800 y los 1500 m son pruebas propias, para hombres y mujeres, y también se corren dentro de las combinadas; los 1000 m, solo en el heptatlón en pista cubierta.
