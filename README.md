@@ -40,3 +40,13 @@ Los ajustes están en `www/index.html`: `minOf` (mínimas), `gain` (mejora por s
 
 Cada competición sortea las condiciones del día (`DAYS`), la forma de los rivales (`form`) y las ausencias (`cast`).
 Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada intento cambia también el ritmo, el ángulo ideal y las sensaciones (`newAtt`). En la carrera hay imprevistos semanales (`WEEK`).
+
+## Lanzamientos
+
+Peso, disco y martillo se juegan girando el dedo: `track` mide el seguimiento de la bola y `letgo`, la suelta.
+Peso y disco son giro y medio; martillo, dos volteos y cuatro giros. En jabalina se arrastra hacia atrás y se suelta.
+
+## Vallas y vuelta a la pista
+
+Las tres zancadas entre vallas usan el mismo botón y tienen más margen que el resto.
+El 400 m vallas y el 400 m del decatlón se dibujan en el óvalo (`oval`); `meters` coloca las 10 vallas a sus distancias reales.
