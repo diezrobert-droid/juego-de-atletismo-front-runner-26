@@ -94,3 +94,11 @@ Al acabar una altura, si quedan doce atletas o menos en competición, la calific
 ## Pasar
 
 En longitud, triple y lanzamientos, el botón «Pasar intento» gasta ese intento sin competir y queda anotado como «Pasa». En altura y pértiga se pasa a la altura siguiente, también después de un nulo. Los dos sirven en la competición normal, en combinadas y en el modo carrera.
+
+## Récords durante la prueba
+
+La cabecera muestra WR, ER, RESP y el del campeonato en curso: CESP (España), ECh (Europa) o WCh (Mundial). En combinadas son los del total. Si el jugador bate uno, la etiqueta acompaña a su marca en el resultado; con «=» si solo lo iguala.
+
+## Presentación de las carreras
+
+Antes de cada carrera se presenta a los atletas con calle, nombre, país y PB. Las marcas exactas están en `PBR`. Las que llevan «≈» se calculan a partir del nivel del rival en el juego.

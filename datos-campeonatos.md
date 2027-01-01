@@ -98,3 +98,10 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 | Martillo | 79,38 / 72 | 78,7 / 69,96 | 86,74 / 82,98 | 86,74 / 78,94 | 84,7 / 80,85 |
 | Jabalina | 84,8 / 65,39 | 83,51 / 61,25 | 98,48 / 72,28 | 90,4 / 67,9 | 92,8 / 71,7 |
 | Combinadas | 8526 / 6372 | 8357 / 6295 | 9126 / 7032 | 8811 / 6848 | 9045 / 7128 |
+
+## Marcas personales de la presentación (`PBR`)
+
+- Contrastadas en búsquedas: Hortelano 10,06; Á. D. Rodríguez 10,12; R. Sánchez 10,18; S. López 10,24; Myers 11,06; M. I. Pérez 11,07; Llopis 13,09; A. Martínez 13,14; Moracho 13,42; Sala 13,44; A. López 12,88; C. Jerez 12,94; Delgado 48,11; S. Fernández 48,87; J. Alonso 49,00; Gallego 54,34; Seville 9,77; K. Thompson 9,75; Lyles 9,79; Bednarek 9,79.
+- Con fuentes que no coinciden: Onyia 12,50 o 12,54; Bestué 11,07 o 11,10.
+- Robert Diez 49,50: dato del autor del juego.
+- El resto de valores de `PBR` no se ha contrastado con una fuente.
