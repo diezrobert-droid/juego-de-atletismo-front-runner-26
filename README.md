@@ -37,6 +37,8 @@ Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada in
 
 ## Carreras: números al azar
 
+Si dos atletas llegan en la misma centésima decide la foto de llegada: el orden sale de las milésimas (`ms`, `tt`), que se ven entre paréntesis. En combinadas comparten puesto.
+
 En las carreras hasta 400 m salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,29; en vallas, 0,32) o menos vale el 100 %; cada centésima de más quita 1,4 puntos (`qT`). Tocar fuera del círculo resta 5 puntos. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
 
 ## 800, 1000 y 1500 m: esfuerzo, resistencia y final
