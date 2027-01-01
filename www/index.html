@@ -61,33 +61,36 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 td{padding:4px 6px;font-variant-numeric:tabular-nums}td:last-child{text-align:right;font-weight:600}td:first-child{width:2em}
 tr.me{background:var(--sun)}tr.cut{opacity:.55}
 #goc{color:var(--ink);display:block;width:100%;text-align:left;margin-bottom:18px;padding:14px 18px;border-radius:14px;font-size:28px;line-height:1.1}#goc small{display:block;font:600 15px/1.35 Saira,sans-serif;margin-top:2px}
-#career{height:100%;overflow-y:auto;background:#fff}
-#ctop{background:var(--sky)}#ctop>div,#cb{max-width:760px;margin:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
-#ctop>div{display:flex;align-items:flex-end;gap:12px;padding-top:calc(14px + env(safe-area-inset-top,0px))}
-#ctop section{flex:1;padding-bottom:16px}#ctop h1{font-size:clamp(34px,8vw,50px);overflow-wrap:anywhere}#ctop canvas{width:150px;height:150px;flex:none}#ctop button{background:#fff;margin-bottom:12px;font-size:16px}
-#cb{padding-top:16px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}#cb h2{font-size:25px;margin:20px 0 8px}
+#career,#lvl{height:100%;overflow-y:auto;background:#fff}
+.ctop{background:var(--sky)}.ctop>div,.cb{max-width:760px;margin:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.ctop>div{display:flex;align-items:flex-end;gap:12px;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.ctop section{flex:1;padding-bottom:16px}.ctop h1{font-size:clamp(34px,8vw,50px);overflow-wrap:anywhere}.ctop canvas{width:150px;height:150px;flex:none}.ctop button{background:#fff;margin-bottom:12px;font-size:16px}
+.cb{padding-top:16px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}.cb h2{font-size:25px;margin:20px 0 8px}
 .road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.road div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.3}.road b{display:block;font-size:20px}.road .on{background:var(--sun)}.road .ok{background:var(--ink);color:#fff}
 .at{display:grid;grid-template-columns:5.2em 1fr 2.2em;gap:10px;align-items:center;margin:7px 0;font-weight:600}.at i{display:block;height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.at i u{display:block;height:100%;background:var(--track)}.at.en u{background:#2f7f8e}.at span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:9px 0;border-top:2px solid var(--soft)}.tr b{font-size:21px;line-height:1.1;display:block}.tr span{font-size:14px;line-height:1.3;display:block}.tr button{font-size:17px;padding:6px 14px}
 .tr button:only-of-type{grid-column:2/4}
 .msg{background:var(--sun);border-radius:12px;padding:12px 14px;font-weight:600;margin-top:12px}.wide{width:100%;font-size:23px;min-height:56px;margin-top:12px}
-#cb label{display:block;font-weight:600;margin:14px 0 6px}#cname{width:100%;font:600 18px Saira,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--ink);border-radius:10px;padding:10px 12px}
+.cb label{display:block;font-weight:600;margin:14px 0 6px}#cname{width:100%;font:600 18px Saira,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--ink);border-radius:10px;padding:10px 12px}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
-#cb ul{margin:0;padding-left:20px;font-size:15px}#cb .quiet{background:none;text-decoration:underline;font-size:16px;padding:6px 0}
+.cb ul{margin:0;padding-left:20px;font-size:15px}.cb .quiet{background:none;text-decoration:underline;font-size:16px;padding:6px 0}
 @media(hover:none){#pads small{display:none}}
 @media(max-height:520px){#pads button{height:66px;font-size:21px}#pads small{display:none}#sheet{max-height:84%}}
+.lv{display:block;width:100%;text-align:left;padding:14px 18px;border-radius:14px;margin-top:12px;font-size:28px;line-height:1.1;background:var(--sun)}.lv small{display:block;font:600 15px/1.35 Saira,sans-serif;margin-top:3px}
+#lb .seg{display:inline-flex}#lb .seg button{color:#fff}#lb .seg{background:var(--ink)}#lb .seg button[aria-pressed=true]{color:var(--ink)}
 </style></head><body>
 <div id="menu">
  <div id="hero"><canvas id="hc" aria-hidden="true"></canvas><div><h1>Grand Slam Field</h1><p>Carreras, saltos, lanzamientos y combinadas.</p></div></div>
  <main>
   <button id="goc" class="go"></button>
-  <div class="opts"><div class="seg" id="scat" role="group" aria-label="Categoría"></div><div class="seg" id="slv" role="group" aria-label="Nivel"></div><div class="seg" id="smd" role="group" aria-label="Modo"></div></div>
+  <div class="opts"><div class="seg" id="scat" role="group" aria-label="Categoría"></div></div>
   <button id="res" class="go" hidden></button>
   <h2>Carreras</h2><div id="runs" class="evs"></div><h2>Saltos y lanzamientos</h2><div id="evs" class="evs"></div>
   <h2>Pruebas combinadas</h2><div id="cmb"></div>
  </main>
 </div>
-<div id="career" hidden><div id="ctop"><div><section><button id="cout">Inicio</button><h1 id="ch"></h1><p id="cs"></p></section><canvas id="cc" aria-hidden="true"></canvas></div></div><div id="cb"></div></div>
+<div id="lvl" hidden><div class="ctop"><div><section><button id="lout">Inicio</button><h1 id="lh"></h1><p id="lp"></p></section><canvas id="lc" aria-hidden="true"></canvas></div></div><div id="lb" class="cb"></div></div>
+<div id="career" hidden><div id="ctop" class="ctop"><div><section><button id="cout">Inicio</button><h1 id="ch"></h1><p id="cs"></p></section><canvas id="cc" aria-hidden="true"></canvas></div></div><div id="cb" class="cb"></div></div>
 <div id="game" hidden>
  <canvas id="cv" aria-label="Estadio"></canvas>
  <div id="hud"><div><b id="hn"></b><span id="hs"></span></div><button id="snd"></button><button id="quit">Salir</button></div>
@@ -486,7 +489,7 @@ const SHARE=[[.108,.113,.095,.096,.107,.114,.095,.11,.085,.077],[.165,.155,.13,.
 const combRivals=()=>{const q=ref(G.lv,'comb',G.cat);const ct=G.K?.t=='ctl';return(ct?mixed(cast(0,'comb',G.cat)):cast(G.lv,'comb',G.cat)).slice(0,7).map((n,i)=>{const t=slot(q,i)*(ct?.88:1)*form(.012);return{n,l:SHARE[G.cat].map(v=>Math.round(t*v+g0()*38))}})};
 function start(m,ev,K){wake();G={m,cat:K?K.cat:S.cat,lv:K?K.lv:S.lv,ci:0,pts:[],mk:[]};if(K)G.K=K;G.day=m=='prac'||Math.random()<.35?0:1+Math.random()*5|0;if(m=='comb'){setEv(CMB[G.cat].l[0]);G.riv=combRivals()}
  else{setEv(ev);G.riv=m=='comp'?rivals():[]}open()}
-function open(){$('menu').hidden=$('career').hidden=true;$('game').hidden=false;size();pre()}
+function open(){$('menu').hidden=$('career').hidden=$('lvl').hidden=true;$('game').hidden=false;size();pre()}
 const nTry=()=>G.m=='comb'?3:6;
 function best(){if(!G)return 0;if(G.hs)return G.clr;const a=G.att.filter(v=>v!=null);return a.length?(low(G.ev)?Math.min(...a):Math.max(...a)):null}
 const keep=()=>{if(G?.K){if(G.K.t!='tr'&&S.car)S.car.g=G.fin?null:G;return save()}S.cur=G&&G.m!='prac'&&!G.end?G:null;save()};
@@ -525,15 +528,15 @@ const BACK='<button class="go" data-a="menu">Seguir con la carrera</button>';
 const place=p=>['Oro','Plata','Bronce'][p]||(p+1)+'.º puesto';
 function final(){mode='res';const t=table(),p=t.findIndex(r=>r.me),none=best()==null,kr=G.K?result(p,best()):'';if(!none&&p<3)crowd(.5,3);
  const wr=EV[G.ev].wr[G.cat],beat=!none&&(low(G.ev)?best()<wr:best()>wr);
- sheet(`<div class="big">${none?'Sin marca':place(p)}</div><p>${G.cut?'Solo los ocho primeros tienen mejora tras el tercer intento. ':''}${EV[G.ev].n}, ${G.K?.t=='ctl'?'control de clasificación':'nivel '+LV[G.lv].toLowerCase()}.${beat?' Mejor que el récord mundial real.':''}${versus(G.ev,best())}</p>${kr}<div class="row">${G.K?BACK:'<button class="go" data-a="again">Repetir</button><button data-a="menu">Elegir prueba</button>'}</div>${rows(t)}`)}
+ sheet(`<div class="big">${none?'Sin marca':place(p)}</div><p>${G.cut?'Solo los ocho primeros tienen mejora tras el tercer intento. ':''}${EV[G.ev].n}, ${G.K?.t=='ctl'?'control de clasificación':'nivel '+LV[G.lv].toLowerCase()}.${beat?' Mejor que el récord mundial real.':''}${versus(G.ev,best())}</p>${kr}<div class="row">${G.K?BACK:'<button class="go" data-a="again">Repetir</button><button data-a="lvl">Otro nivel</button><button data-a="menu">Elegir prueba</button>'}</div>${rows(t)}`)}
 function closeEv(){const e=EV[G.ev],m=e.k=='race'?G.att[0]:best(),p=pts(G.cat,G.ev,m);G.pts.push(p);G.mk.push(m);G.wait=1;return p}
 function cnext(){mode='res';const L=CMB[G.cat].l,n=G.pts.length,sum=l=>l.slice(0,n).reduce((a,b)=>a+b,0),mine=sum(G.pts),t=[...G.riv.map(r=>({n:r.n,b:sum(r.l)})),{n:me(),me:1,b:mine}].sort((a,b)=>b.b-a.b),p=t.findIndex(r=>r.me),fin=n>=L.length;let msg='',kr='';
  if(fin){const k=G.cat+'comb';if(!S.pb[k]||mine>S.pb[k]){S.pb[k]=mine;msg=' Nueva marca personal.'}msg+=versus('comb',mine);G.end=1;keep();if(p<3)crowd(.5,3);if(G.K)kr=result(p,mine)}
  sheet(`<h2>${fin?place(p)+' en '+CMB[G.cat].n.toLowerCase():'Tras '+n+' de '+L.length+' pruebas'}</h2><p class="big">${mine} puntos</p><p>${msg}</p>${kr}<div class="tries">${G.pts.map((v,i)=>`<i>${EV[L[i]].n} ${G.mk[i]==null?'sin marca':fmt(L[i],G.mk[i])}, ${v}</i>`).join('')}</div>
- <div class="row">${fin?G.K?BACK:'<button class="go" data-a="again">Repetir</button><button data-a="menu">Volver al inicio</button>':`<button class="go" data-a="cgo">${n==(G.cat?4:5)?'Segundo día: ':'Siguiente: '}${EV[L[n]].n}</button>`}</div>${rows(t,r=>r.b)}`)}
-const ACT={go,pre,final,cnext,menu:toMenu,again:()=>start(G.m,G.ev),pass(){G.hx++;pre()},low(){G.hx--;G.fails=0;pre()},cgo(){G.wait=0;G.ci++;setEv(CMB[G.cat].l[G.ci]);pre()}};
+ <div class="row">${fin?G.K?BACK:'<button class="go" data-a="again">Repetir</button><button data-a="lvl">Otro nivel</button><button data-a="menu">Volver al inicio</button>':`<button class="go" data-a="cgo">${n==(G.cat?4:5)?'Segundo día: ':'Siguiente: '}${EV[L[n]].n}</button>`}</div>${rows(t,r=>r.b)}`)}
+const ACT={go,pre,final,cnext,menu:toMenu,lvl(){const e=G.m=='comb'?'comb':G.ev;keep();level(e)},again:()=>start(G.m,G.ev),pass(){G.hx++;pre()},low(){G.hx--;G.fails=0;pre()},cgo(){G.wait=0;G.ci++;setEv(CMB[G.cat].l[G.ci]);pre()}};
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a]()});
-function toMenu(){if(G)keep();A=null;if(G?.K)return career();mode='menu';$('game').hidden=true;$('menu').hidden=false;menu()}
+function toMenu(){if(G)keep();A=null;if(G?.K)return career();mode='menu';$('game').hidden=true;$('menu').hidden=false;menu();$('menu').scrollTop=top0}
 $('quit').onclick=toMenu;$('snd').onclick=()=>{S.snd=S.snd?0:1;save();hud();wake()};
 /* ---------- modo carrera ---------- */
 const BASE=10,GAP=2; // semanas hasta el Nacional y entre campeonatos
@@ -626,14 +629,23 @@ function icon(cv,ev,cat=S.cat){fit(cv);const s=54,g=H-14,x=W/2,o={w:cat};c.fillS
  if(ev=='disc'){h=fig(x,g,s,[0,8,-85,-88,75,95,38,-5,-20,-50],o);impl('disc',h.hr[0],h.hr[1],.2,80)}
  if(ev=='hammer'){h=fig(x-24,g,s,[0,-16,95,97,92,96,22,-6,-14,-22],o);line(h.hr,[h.hr[0]+52,h.hr[1]-16],3,'#0b2e36');impl('shot',h.hr[0]+52,h.hr[1]-16,0,95)}
  if(ev=='jav'){h=fig(x,g,s,[...P.load.slice(0,6),-25,-60,48,10],o);impl('jav',h.hr[0]+6,h.hr[1],.4,46)}}
-const seg=(id,l,k)=>{$(id).innerHTML=l.map((t,i)=>`<button id="${id}${i}" aria-pressed="${S[k]==i}">${t}</button>`).join('');l.forEach((t,i)=>$(id+i).onclick=()=>{S[k]=i;save();menu();$(id+i).focus()})};
+const seg=(id,l,k,f=menu)=>{$(id).innerHTML=l.map((t,i)=>`<button id="${id}${i}" aria-pressed="${S[k]==i}">${t}</button>`).join('');l.forEach((t,i)=>$(id+i).onclick=()=>{S[k]=i;save();f();$(id+i).focus()})};
+// dentro de la prueba se elige el nivel
+let pick=null,top0=0;
+function level(ev){
+ if(mode=='menu')top0=$('menu').scrollTop;pick=ev;mode='level';A=null;G=null;$('menu').hidden=$('game').hidden=true;$('lvl').hidden=false;const q=S.cat,cb=ev=='comb',f=v=>cb?v+' puntos':fmt(ev,v),pb=S.pb[q+ev];
+ $('lh').textContent=cb?CMB[q].n:EV[ev].n;$('lp').textContent=['Hombres','Mujeres'][q]+'. '+(pb?'Tu marca: '+f(pb)+'.':'Sin marca aún.');icon($('lc'),cb?'jav':ev,q);
+ const pr=!cb&&S.md;$('lb').innerHTML=(cb?'':'<div class="seg" id="smd" role="group" aria-label="Modo"></div>')+'<h2>Elige el nivel</h2>'+LV.map((n,i)=>{const m=ref(i,ev,q);return`<button class="lv" id="lv${i}">${n}<small>${CH[i]}. ${real(i,ev,q)?'Oro: '+f(m[0]):'Oro estimado: '+f(m[0])}</small></button>`}).join('')+(pr?'<p style="margin-top:12px">Intentos libres, sin rivales. El nivel marca la exigencia.</p>':'');
+ if(!cb)seg('smd',['Competición','Entrenar'],'md',()=>level(ev));
+ LV.forEach((n,i)=>$('lv'+i).onclick=()=>{S.lv=i;save();start(cb?'comb':pr?'prac':'comp',ev)})}
+$('lout').onclick=()=>{$('lvl').hidden=true;$('menu').hidden=false;mode='menu';menu();$('menu').scrollTop=top0};
 function menu(){
- seg('scat',['Hombres','Mujeres'],'cat');seg('slv',LV,'lv');seg('smd',['Competición','Entrenar'],'md');
+ seg('scat',['Hombres','Mujeres'],'cat');
  const q=S.cat,runs=RUN.filter(k=>(only(k)??q)==q),C=CMB[q];
- const card=k=>`<button id="e-${k}"><canvas></canvas><span><b>${EV[k].n}</b>${S.pb[q+k]?'Tu marca '+fmt(k,S.pb[q+k]):'Sin marca aún'}<br>Récord mundial ${fmt(k,EV[k].wr[q])}${real(S.lv,k,q)?'<br>Oro '+CH[S.lv]+' '+fmt(k,ref(S.lv,k,q)[0]):''}</span></button>`;
+ const card=k=>`<button id="e-${k}"><canvas></canvas><span><b>${EV[k].n}</b>${S.pb[q+k]?'Tu marca '+fmt(k,S.pb[q+k]):'Sin marca aún'}<br>Récord mundial ${fmt(k,EV[k].wr[q])}</span></button>`;
  $('runs').innerHTML=runs.map(card).join('');$('evs').innerHTML=FIELD.map(card).join('');
- [...runs,...FIELD].forEach(k=>{const b=$('e-'+k);icon(b.firstChild,k);b.onclick=()=>start(S.md?'prac':'comp',k)});
- $('cmb').innerHTML=`<button id="e-comb"><span><b>${C.n}</b>${C.l.map(k=>EV[k].n).join(', ')}.<br>${S.pb[q+'comb']?'Tu marca '+S.pb[q+'comb']+' puntos. ':''}Récord mundial ${C.wr} puntos. Oro ${CH[S.lv]} ${ref(S.lv,'comb',q)[0]} puntos.</span></button>`;$('e-comb').onclick=()=>start('comb');
+ [...runs,...FIELD].forEach(k=>{const b=$('e-'+k);icon(b.firstChild,k);b.onclick=()=>level(k)});
+ $('cmb').innerHTML=`<button id="e-comb"><span><b>${C.n}</b>${C.l.map(k=>EV[k].n).join(', ')}.<br>${S.pb[q+'comb']?'Tu marca '+S.pb[q+'comb']+' puntos. ':''}Récord mundial ${C.wr} puntos.</span></button>`;$('e-comb').onclick=()=>level('comb');
  const r=$('res');r.hidden=!S.cur;if(S.cur){const n=S.cur;r.textContent='Continuar: '+(n.m=='comb'?CMB[n.cat].n+', prueba '+Math.min(CMB[n.cat].l.length,n.pts.length+1):EV[n.ev].n)+' ('+LV[n.lv].toLowerCase()+')';r.onclick=()=>{wake();G=S.cur;open();if(G.wait)cnext()}}
  const k=S.car;$('goc').innerHTML='Modo carrera<small>'+(k?esc(k.name)+', '+evName(k)+'. Temporada '+k.yr+', '+stage(k):'Entrena, consigue la mínima y llega al Mundial')+'</small>';
  if(calm)hero(.55)}
@@ -641,7 +653,7 @@ function hero(k){fit($('hc'));gy=H-34;cam.s=Math.min(H/4.2,W/5.6);cam.cx=W>620?.
  const v=k*1.15,up=.5,y=v<up?mix(1,1.85,1-(1-v/up)**2):mix(1.85,.95,cl((v-up)/.5)**2),x=mix(-1,1.9,v<up?v/up*.36:.36+cl((v-up)/.5)*.64);
  f();fig(X(x),Y(y),cam.s,v<up?pm(P.off,P.arch,v/up*1.1):pm(P.arch,[125,20,40,50,40,50,60,10,55,5],(v-up)*2.6),{hip:1,flip:v>.1,w:S.cat})}
 /* ---------- bucle ---------- */
-addEventListener('resize',()=>{if(mode=='menu')menu();else if(mode=='career')career();else size()});
+addEventListener('resize',()=>{if(mode=='menu')menu();else if(mode=='career')career();else if(mode=='level')level(pick);else size()});
 document.fonts?.ready.then(()=>{});
 function loop(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=performance.now();
  if(mode=='menu'){if(!calm&&$('menu').scrollTop<$('hero').offsetHeight){const u=(n/3600)%1;hero(u<.7?u/.7:1)}}
