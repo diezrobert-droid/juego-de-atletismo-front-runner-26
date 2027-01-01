@@ -1060,12 +1060,12 @@ const mqs=()=>{if(!S.mq){S.mq={};for(const k in S.pb){const q=k[0],e=k.slice(1),
  minE=(k,l)=>evO(k.slice(1),l),minOf=(k,l)=>MQ[l]?.[minE(k,l)]?.[+k[0]],ok1=(e,v,z)=>v!=null&&(low(e)?v<=z+1e-9:v>=z-1e-9),
  // en pista cubierta, decatletas y heptatletas entran también con la mínima del mismo campeonato al aire libre
  hasMin=(k,l)=>{const z=minOf(k,l),e=minE(k,l);return z==null||ok1(e,valid(k,e),z)||e=='hep'&&ok1('comb',valid(k,'comb'),MQ[l==5?0:1].comb[+k[0]])},
- euro=k=>(S.m[k]?.[1]||[]).some(v=>v),champG=k=>[2,3,7].some(l=>S.m[k]?.[l]?.[0]),
- // Liga Diamante: solo con una medalla europea en la prueba. Ultimate: con un oro en los Juegos, el Mundial o la Liga, o con la mínima de los Juegos
+ euro=k=>[1,2,3].some(l=>(S.m[k]?.[l]||[]).some(v=>v)),champG=k=>[2,3,7].some(l=>S.m[k]?.[l]?.[0]),
+ // Liga Diamante: solo con una medalla en el Europeo, el Mundial o los Juegos en la prueba. Ultimate: con un oro en los Juegos, el Mundial o la Liga, o con la mínima de los Juegos
  dl=l=>l==7||l>9,openTo=(k,l)=>dl(l)?euro(k):l==8?champG(k)||hasMin(k,3):hasMin(k,l),
  fk=(k,e)=>v=>isC(e)?v+' puntos':fmt(e,v),
  minT=(k,l)=>{const g=i=>{const e=minE(k,i),v=valid(k,e),f=fk(k,e);return`Mínima: ${f(minOf(k,i))}${e=='hep'?' (o '+MQ[i==5?0:1].comb[+k[0]]+' al aire libre)':''}. ${hasMin(k,i)?'<b>Conseguida.</b>':v==null?'Aún no tienes marca válida.':'Tu marca válida: '+f(v)+'.'}`};
-  return dl(l)?euro(k)?'':'Para entrar necesitas una medalla en el Campeonato de Europa de esta prueba.':l==8?champG(k)?'<b>Clasificación directa por tu oro.</b>':'Entras con un oro en los Juegos, el Mundial o la Liga Diamante, o con la mínima de los Juegos. '+g(3):minOf(k,l)==null?'':g(l)};
+  return dl(l)?euro(k)?'':'Para entrar necesitas una medalla en el Europeo, el Mundial o los Juegos en esta prueba.':l==8?champG(k)?'<b>Clasificación directa por tu oro.</b>':'Entras con un oro en los Juegos, el Mundial o la Liga Diamante, o con la mínima de los Juegos. '+g(3):minOf(k,l)==null?'':g(l)};
 const sea=k=>(S.se??={})[k]??={n:1,r:{},dl:{}},stK=k=>stages(k.slice(1),+k[0]),pend=k=>stK(k).find(l=>!sea(k).r[l]&&!(dl(l)&&!euro(k)));
 const after=(k,lv)=>{const a=stK(k),r=sea(k).r,i=a.indexOf(lv);const t=l=>!r[l]&&!(dl(l)&&!euro(k));return a.slice(i+1).find(t)??a.find(t)};
 // clasificación de la Liga Diamante: 8 puntos al primero y 1 al octavo de cada mitin; en caso de empate, más victorias. «*» es el jugador
@@ -1084,7 +1084,7 @@ function adv(p,none,m){if(G.adv)return;const lv=G.lv,k=G.cat+(G.m=='comb'?'comb'
  let t='',was=pend(k)==null;if(lv!=9)se.r[lv]=none?{p:-1}:{p,m,q:rt};
  if(lv>9){se.dl[lv]=Object.fromEntries(table().filter(r=>r.b!=null).map((r,i)=>[r.me?'*':r.n,8-(r.p??i)]).filter(v=>v[1]>0));const z=se.dl[lv]['*']||0;t=(p||none?'':'¡Ganas el mitin! ')+(z?`Sumas ${z} ${z==1?'punto':'puntos'}. `:'No sumas puntos. ')+dlTxt(k)}
  else if(ok)t=lv==4||lv==9?p?'':'¡Ganas el mitin!':p?'¡Medalla de '+MED[p]+' en '+el(lv)+'!':fm+CHP[lv]+'!';
- if(G.q0){const w=MO.filter(l=>MQ[l]&&stK(k).concat(2).includes(l)&&hasMin(k,l)&&!G.q0.includes(l)).map(l=>el(l));if(w.length)t+=(t?'<br>':'')+'¡Mínima conseguida para '+w.join(', ').replace(/, ([^,]*)$/,' y $1')+'!';if(!G.e0&&euro(k)&&DK(k).length)t+='<br>Con tu medalla europea ya puedes entrar en la Liga Diamante.'}
+ if(G.q0){const w=MO.filter(l=>MQ[l]&&stK(k).concat(2).includes(l)&&hasMin(k,l)&&!G.q0.includes(l)).map(l=>el(l));if(w.length)t+=(t?'<br>':'')+'¡Mínima conseguida para '+w.join(', ').replace(/, ([^,]*)$/,' y $1')+'!';if(!G.e0&&euro(k)&&DK(k).length)t+='<br>Con tu medalla ya puedes entrar en la Liga Diamante.'}
  const nx=after(k,lv);if(nx!=null&&!openTo(k,nx))t+=(t?'<br>':'')+`Lo siguiente es ${el(nx)}, pero aún no puedes entrar. `+minT(k,nx);if(nx==null&&!was)t+=(t?'<br>':'')+`Temporada ${se.n} terminada. ${recap(k)}`;
  G.adv={nx,ok,t,no:nx!=null&&!openTo(k,nx)};save()}
 // medallas de esta temporada

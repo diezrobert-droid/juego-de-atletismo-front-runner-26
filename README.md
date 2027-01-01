@@ -72,7 +72,7 @@ Cada prueba tiene su temporada (`S.se`), en este orden: Mitin de Madrid, España
 
 - Vale una marca hecha en competición, con viento legal, en esta temporada o la anterior de la prueba. Entrenar no cuenta, y las marcas de una combinada no sirven para las pruebas sueltas.
 - El **Mitin de control** (nivel 9) sirve para buscar la mínima: está siempre abierto, con rivales nacionales y sin medallas. Para 60 m y 60 m vallas sirve el Mitin de Madrid.
-- La Liga Diamante, final incluida, solo se abre con una medalla europea en esa prueba (`euro`). Sin ella, sus etapas no bloquean la temporada.
+- La Liga Diamante, final incluida, solo se abre con una medalla en el Europeo, el Mundial o los Juegos en esa prueba (`euro`). Sin ella, sus etapas no bloquean la temporada.
 - Al Ultimate se entra con un oro en los Juegos, el Mundial o la Liga Diamante, o con la mínima de los Juegos.
 
 ### Intentos en los concursos
@@ -87,7 +87,7 @@ El jugador va de rojo con la selección y de azulgrana (`CLUB`) en los mítines,
 
 Al acabar la final de un campeonato, `ceremony` enseña el podio con los tres primeros y sus banderas antes de la clasificación. Los mítines no tienen ceremonia. Las banderas son dibujos simplificados.
 
-Cada mitin reparte 8-7-6-5-4-3-2-1 puntos (`stand` hace la general). Los ocho primeros van a la final, que decide el título. Si el jugador salta un mitin, `sim` lo simula sin él. Si tiene medalla europea pero no se clasifica, puede entrar en la final como invitado.
+Cada mitin reparte 8-7-6-5-4-3-2-1 puntos (`stand` hace la general). Los ocho primeros van a la final, que decide el título. Si el jugador salta un mitin, `sim` lo simula sin él. Si tiene esa medalla pero no se clasifica, puede entrar en la final como invitado.
 
 ## Nulos en altura y pértiga
 
