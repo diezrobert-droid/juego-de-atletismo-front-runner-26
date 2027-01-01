@@ -168,6 +168,8 @@ En longitud, triple y lanzamientos la clasificación muestra todos los intentos 
 
 Los rivales también baten récords (mundial, de Europa, de España y del campeonato). Llevan la misma etiqueta en la clasificación, y el récord queda guardado a su nombre en `S.rr` hasta que alguien lo mejora.
 
+También se guarda la marca personal de cada rival cuando la mejora (`S.rp`): lleva la etiqueta `PB` en la clasificación y es la que sale desde entonces en la presentación, en cualquier campeonato. Si no se conoce su marca real (las que llevan ≈), la etiqueta solo sale cuando supera la calculada.
+
 En altura y pértiga, antes de cada salto y después de cada resultado se puede pasar a la altura siguiente o pulsar «Dejar de saltar» (dos veces, para confirmar): el concurso acaba con la mejor marca conseguida.
 
 ## Récords nacionales, presentación de finales y equipo español
