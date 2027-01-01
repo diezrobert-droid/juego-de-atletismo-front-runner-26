@@ -1,0 +1,83 @@
+name: Subir a App Store Connect
+# A mano: Actions > Subir a App Store Connect > Run workflow. Con «subir» desmarcado solo ensaya.
+# Al cambiar este archivo se lanza un ensayo, que no usa claves ni sube nada.
+# La firma la hace Apple en la nube al exportar: aquí no hay certificados. Pasos en SUBIR-A-APPLE.md
+on:
+  workflow_dispatch:
+    inputs:
+      subir: {description: 'Subir a Apple (sin marcar: solo ensayo)', type: boolean, default: false}
+      version: {description: 'Versión que verán los usuarios, por ejemplo 1.0', type: string, default: '1.0', required: true}
+  push:
+    branches: [main]
+    paths: ['.github/workflows/app-store.yml']
+permissions:
+  contents: read
+concurrency: {group: app-store, cancel-in-progress: false}
+jobs:
+  app-store:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      VERSION: ${{ inputs.version || '1.0' }}
+      BUILD: ${{ github.run_number }}.${{ github.run_attempt }}
+    steps:
+      - name: Comprobar versión y claves
+        env:
+          SUBIR: ${{ inputs.subir }}
+          A: ${{ secrets.APPLE_TEAM_ID != '' }}
+          B: ${{ secrets.ASC_KEY_ID != '' }}
+          C: ${{ secrets.ASC_ISSUER_ID != '' }}
+          D: ${{ secrets.ASC_KEY_P8 != '' }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || { echo "::error::La versión tiene que ser como 1.0 o 1.0.1"; exit 1; }
+          [ "$SUBIR" = true ] || { echo "Ensayo: no se sube nada"; exit 0; }
+          ok=1
+          [ "$A" = true ] || { echo "::error::Falta el secreto APPLE_TEAM_ID"; ok=0; }
+          [ "$B" = true ] || { echo "::error::Falta el secreto ASC_KEY_ID"; ok=0; }
+          [ "$C" = true ] || { echo "::error::Falta el secreto ASC_ISSUER_ID"; ok=0; }
+          [ "$D" = true ] || { echo "::error::Falta el secreto ASC_KEY_P8"; ok=0; }
+          [ $ok = 1 ]
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v5
+        with: {node-version: 22}
+      - run: npm ci
+      - run: npx cap sync ios
+      - run: xcodebuild -version
+      # Sin firmar: así no hace falta un iPhone registrado ni certificado de desarrollo
+      - name: Archivar
+        run: >
+          xcodebuild archive -project ios/App/App.xcodeproj -scheme App -configuration Release
+          -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive"
+          MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD"
+          CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= -quiet
+      - name: Revisar el archivo
+        run: |
+          P="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          for k in CFBundleIdentifier CFBundleShortVersionString CFBundleVersion MinimumOSVersion DTSDKName; do echo "$k: $(/usr/libexec/PlistBuddy -c "Print $k" "$P/Info.plist")"; done
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$P/Info.plist")" = app.grandslamfield.game
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$P/Info.plist")" = "$BUILD"
+          test -s "$P/public/index.html" && test -s "$P/PrivacyInfo.xcprivacy"
+          lipo -archs "$P/App"
+      - name: Firmar y subir
+        if: inputs.subir
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          K="$RUNNER_TEMP/clave.p8"; O="$RUNNER_TEMP/opciones.plist"
+          trap 'rm -f "$K"' EXIT
+          (umask 077; printf '%s\n' "$P8" > "$K")
+          plutil -create xml1 "$O"
+          plutil -insert method -string app-store-connect "$O"
+          plutil -insert destination -string upload "$O"
+          plutil -insert signingStyle -string automatic "$O"
+          plutil -insert teamID -string "$TEAM" "$O"
+          plutil -insert manageAppVersionAndBuildNumber -bool NO "$O"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportPath "$RUNNER_TEMP/salida" \
+            -exportOptionsPlist "$O" -allowProvisioningUpdates \
+            -authenticationKeyPath "$K" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+          echo "Subida: versión $VERSION, compilación $BUILD. Aparecerá en TestFlight cuando Apple la procese." >> "$GITHUB_STEP_SUMMARY"

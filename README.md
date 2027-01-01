@@ -30,6 +30,8 @@ Después de cambiar algo en `www/`, repite `npm run ios:sync`.
 
 GitHub Actions compila la app para el simulador en cada cambio y guarda una captura. No firma ni sube nada a Apple.
 
+**Sin Mac:** el flujo «Subir a App Store Connect» compila, firma en la nube de Apple y sube a TestFlight. Se lanza a mano. Pasos en [SUBIR-A-APPLE.md](SUBIR-A-APPLE.md).
+
 ## Azar
 
 Cada competición sortea las condiciones del día (`DAYS`), la forma de los rivales (`form`) y las ausencias (`cast`).
