@@ -1,6 +1,6 @@
 # Grand Slam Field
 
-Juego de atletismo: 100 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, con una temporada de hasta 22 etapas por prueba y modo carrera.
+Juego de atletismo: 100 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, con una temporada de hasta 22 etapas por prueba.
 
 - `www/`: el juego. Se abre `www/index.html` en cualquier navegador.
 - `ios/`: proyecto de iPhone, hecho con Capacitor 8.
@@ -30,16 +30,10 @@ Después de cambiar algo en `www/`, repite `npm run ios:sync`.
 
 GitHub Actions compila la app para el simulador en cada cambio y guarda una captura. No firma ni sube nada a Apple.
 
-## Modo carrera
-
-Diez semanas por temporada para entrenar, descansar o competir en un control y lograr la mínima.
-Los tres primeros del Nacional pasan al Europeo, los tres primeros del Europeo al Mundial y los tres primeros del Mundial, a los Juegos.
-Los ajustes están en `www/index.html`: `minOf` (mínimas), `gain` (mejora por sesión) y `kTop` (techo del atleta).
-
 ## Azar
 
 Cada competición sortea las condiciones del día (`DAYS`), la forma de los rivales (`form`) y las ausencias (`cast`).
-Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada intento cambia también el ritmo, el ángulo ideal y las sensaciones (`newAtt`). En la carrera hay imprevistos semanales (`WEEK`).
+Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada intento cambia también el ritmo, el ángulo ideal y las sensaciones (`newAtt`).
 
 ## Vallas y vuelta a la pista
 
@@ -84,7 +78,7 @@ La longitud de combinadas lleva un extra de marca por nivel (en `rel`) y más ma
 
 ## Mismo nivel del jugador en todas las etapas
 
-La técnica de cada intento (0-100 %) se convierte en marca con una escala única por prueba (`scale` y `M` en `www/index.html`), igual en todas las etapas: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y **98 % el récord del mundo**. Los márgenes de pulsación también son iguales. Solo cambian los rivales. El viento, el día y las sensaciones mueven un poco la marca. En combinadas, un 98 % en todas las pruebas suma el récord mundial (con 2 o 3 puntos de diferencia por redondeo). En el modo carrera, el 98 % equivale al récord con los atributos al máximo.
+La técnica de cada intento (0-100 %) se convierte en marca con una escala única por prueba (`scale` y `M` en `www/index.html`), igual en todas las etapas: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y **98 % el récord del mundo**. Los márgenes de pulsación también son iguales. Solo cambian los rivales. El viento, el día y las sensaciones mueven un poco la marca. En combinadas, un 98 % en todas las pruebas suma el récord mundial (con 2 o 3 puntos de diferencia por redondeo).
 
 ## Rondas
 
@@ -104,7 +98,7 @@ Al acabar una altura, si quedan doce atletas o menos en competición, la calific
 
 ## Pasar
 
-En longitud, triple y lanzamientos, el botón «Pasar intento» gasta ese intento sin competir y queda anotado como «Pasa». En altura y pértiga se pasa a la altura siguiente, también después de un nulo. Los dos sirven en la competición normal, en combinadas y en el modo carrera.
+En longitud, triple y lanzamientos, el botón «Pasar intento» gasta ese intento sin competir y queda anotado como «Pasa». En altura y pértiga se pasa a la altura siguiente, también después de un nulo. Los dos sirven en la competición normal y en combinadas.
 
 ## Récords durante la prueba
 
