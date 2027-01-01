@@ -71,3 +71,14 @@ Cada atleta tiene una tarjeta con una casilla por altura (`vcard`, `mine`). `vta
 Tras cada intento de decatlón o heptatlón, `prov` muestra la clasificación de la prueba y la general. `cser` da a cada rival sus intentos y ajusta sus puntos a la marca; `gtable` suma los puntos de la mejor marca actual.
 
 La longitud de combinadas lleva un extra de marca por nivel (en `rel`) y más margen de ángulo, para que puntúe como las demás pruebas.
+
+## Mismo nivel del jugador en los tres campeonatos
+
+La técnica de cada intento (0-100 %) se convierte en marca con una escala única por prueba (`scale` y `M` en `www/index.html`), igual en el Nacional, el Europeo y el Mundial: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y **98 % el récord del mundo**. Los márgenes de pulsación también son iguales. Solo cambian los rivales. El viento, el día y las sensaciones mueven un poco la marca. En combinadas, un 98 % en todas las pruebas suma el récord mundial (con 2 o 3 puntos de diferencia por redondeo). En el modo carrera, el 98 % equivale al récord con los atributos al máximo.
+
+## Rondas
+
+- Carreras: semifinal y final en el Nacional (16 atletas); eliminatoria, semifinal y final en el Europeo y el Mundial (hasta 24).
+- Concursos: final directa de 12 en el Nacional; en el Europeo y el Mundial, calificación (hasta 24 atletas, tres intentos, marca directa o los doce primeros) y final desde cero.
+- Combinadas: sin rondas, con 12 atletas en el Nacional y 16 en los otros dos.
+- La lista `EXT` añade atletas reales con el nombre adaptado. Las marcas de calificación están en `QM`.

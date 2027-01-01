@@ -60,3 +60,20 @@ En el juego están en la constante `REF` de `index.html`. Los rivales son atleta
 ## Pista cubierta, Valencia 2026
 
 Oros usados como comparación en el nivel nacional: pértiga 5,50 y 4,35; longitud 8,19 y 6,62; triple femenino 13,36; peso 19,07 y 16,89.
+
+## Marcas de calificación (hombres / mujeres)
+
+Contrastadas en fuentes: jabalina masculina del Mundial (84,50), pértiga femenina del Europeo (4,55) y martillo femenino del Europeo (71,50). Las demás del Mundial están puestas de memoria y las demás del Europeo son estimaciones.
+
+| Prueba | Europeo | Mundial |
+|---|---|---|
+| Pértiga | 5,7 / 4,55 | 5,8 / 4,7 |
+| Altura | 2,26 / 1,92 | 2,3 / 1,97 |
+| Longitud | 8 / 6,7 | 8,15 / 6,8 |
+| Triple | 16,85 / 14,1 | 17,1 / 14,35 |
+| Peso | 20,6 / 18,2 | 21,35 / 19,2 |
+| Disco | 65 / 61 | 66,5 / 64 |
+| Martillo | 76 / 71,5 | 77 / 73 |
+| Jabalina | 82 / 59,5 | 84,5 / 62,5 |
+
+Los atletas añadidos en `EXT` son reales, actuales o históricos, pero no corresponden a la lista oficial de inscritos de esos campeonatos.

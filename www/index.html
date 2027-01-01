@@ -137,11 +137,11 @@ const RUN=['r100','h110','h100','h400'],only=k=>k=='h110'?0:k=='h100'?1:null,low
 const FIELD=['pole','high','long','triple','shot','hammer','jav','disc'];
 // Tablas de combinadas: puntos = A·|marca−B|^C (saltos en cm)
 const CMB=[{n:'Decatlón',l:['r100','long','shot','high','r400','h110','disc','pole','jav','r1500'],
- p:{r100:[25.4347,18,1.81],long:[.14354,220,1.4],shot:[51.39,1.5,1.05],high:[.8465,75,1.42],r400:[1.53775,82,1.81],h110:[5.74352,28.5,1.92],disc:[12.91,4,1.1],pole:[.2797,100,1.35],jav:[10.14,7,1.08],r1500:[.03768,480,1.85]},f:{long:.93,shot:.76,high:.93,disc:.74,pole:.9,jav:.8},wr:9126},
+ p:{r100:[25.4347,18,1.81],long:[.14354,220,1.4],shot:[51.39,1.5,1.05],high:[.8465,75,1.42],r400:[1.53775,82,1.81],h110:[5.74352,28.5,1.92],disc:[12.91,4,1.1],pole:[.2797,100,1.35],jav:[10.14,7,1.08],r1500:[.03768,480,1.85]},wr:9126},
  {n:'Heptatlón',l:['h100','high','shot','r200','long','jav','r800'],
- p:{h100:[9.23076,26.7,1.835],high:[1.84523,75,1.348],shot:[56.0211,1.5,1.05],r200:[4.99087,42.5,1.81],long:[.188807,210,1.41],jav:[15.9803,3.8,1.04],r800:[.11193,254,1.88]},f:{high:.95,shot:.78,long:.96,jav:.83},wr:7291}];
+ p:{h100:[9.23076,26.7,1.835],high:[1.84523,75,1.348],shot:[56.0211,1.5,1.05],r200:[4.99087,42.5,1.81],long:[.188807,210,1.41],jav:[15.9803,3.8,1.04],r800:[.11193,254,1.88]},wr:7291}];
 const pts=(cat,ev,m)=>{if(m==null)return 0;const [a,b,c]=CMB[cat].p[ev],k=EV[ev].k,v=k=='race'?b-m:(k=='jump'||k=='vert'?Math.round(m*100):m)-b;return v>0?Math.floor(a*v**c):0};
-const LV=['Nacional','Europeo','Mundial'],CH=['Málaga 2026','Birmingham 2026','Tokio 2025'],WIN=[.175,.145,.115];
+const LV=['Nacional','Europeo','Mundial'],CH=['Málaga 2026','Birmingham 2026','Tokio 2025'];
 // Marcas de referencia de los últimos campeonatos: oro, plata, bronce y octavo puesto, [hombres, mujeres].
 // La «e» señala una estimación; el resto son resultados reales. Los rivales se generan alrededor de estas marcas.
 const REF=[
@@ -188,11 +188,57 @@ const CAST=[
   hammer:['Ethan Katzburg CAN|Merlín Humel GER|Bence Halas HUN|Mijailo Kokan UKR|Rudi Winkel USA|Voychek Novicki POL|Pavel Faydek POL|Eivind Henrikson NOR','Camrin Rodgers CAN|Jie Zao CHN|Jiale Zang CHN|Annet Echikunwok USA|Brook Anderson USA|Dianna Price USA|Silia Kosonnen FIN|Krista Tervó FIN'],
   jav:['Kesorn Walcot TTO|Andersson Pieters GRN|Curtis Thomson USA|Nirav Chopra IND|Arshad Nadim PAK|Julián Veber GER|Jakub Vadlek CZE|Julio Yeguo KEN','Yuleisi Ángulo ECU|Aneta Sietna LAT|Mackenzie Littel AUS|Haruka Kitaguti JPN|Flor Ruizo COL|Jo-Ane van Dijk RSA|Adriana Villagos SRB|Kelsey Barbier AUS'],
   comb:['Leo Neugebaur GER|Ayden Owen-Delerm PUR|Kyle Garlan USA|Sander Skothem NOR|Damián Worner CAN|Pierce LePag CAN|Lindon Viktor GRN','Ana Hale USA|Kate O’Conner IRL|Kat Johnston-Thomson GBR|Talia Brook USA|Nafi Tiam BEL|Emma Osterwegel NED|Sofi Dokker NED']}];
+// Más atletas reales, con el nombre adaptado, para las rondas previas: [España, Europa, resto del mundo]
+const EXT=[
+ {r100:['Sergi Lopes|Ángel D. Rodrigues|Bru Hortelanos|Dani Rodrigues|Aitor Samé|Pol Retamar|Arián Telles', 'Estela Garcías|Alasne Furtao|Ona Rosel|Digna L. Murilla|Amparo Cotano|Belén Recios|Ana Torrijo|Sandra Mayers'],
+  h110:['Ángel Dias|Felip Vivanco|Carles Salas|Javi Colomos|Lluís Salor|Javi Morache|Paco J. Lopes', ''],
+  h100:['', 'M.ª José Mardominga|Aliusca Lopes|Arantxa Loureira|Yosefin Onya|Yurena Huesos|María Vicens|Bárbara Hernández|Ana Torrijo'],
+  h400:['Jordi Garcías|Íker Alfons|Edu Iván Rodrigues|Óscar Pitilla|Pepe Alonso Valera|Diego Cabellos|Nacho Sarmientos|Íñigo Monreala', 'Cristina Peris|Olga Ortegas|Begoña Garrida|Eva Paniaguas|Salma Paraluelo|Rocío Rodrigues'],
+  pole:['Gualter Viafara|Ander Martines de Rituerta|Javi Gasol|Monchu Mirandas', 'Clara Fernandes|Andrea Sanjosé|Naroa Aguirres|Dana Cervante'],
+  high:['Álvaro Infantes|Eneko Larreas|Arturo Ortis', 'Marta Mendías|Gema Sword|Raquel Álvares|Isabel Mosún'],
+  long:['Luis Felipe Melis|Joan Lino Martines|Antoni Corgo|Raül Fernandes', 'Laila Lacuei|Niurca Montalvos|María Vicens'],
+  triple:['Andrés Capellà|José A. Palomane|Santi Morenos', 'Naiara Estangas|Carlota Castrejanas|Tessa Ebosel|Concha Paredas'],
+  shot:['Manolo Martines|Germán Millàn|Dani Martines|Yassel Sotelo', 'Judit Prat|Mónika Borrás|Inés Lopera|Marga Ramos'],
+  disc:['Marcos Morenos|Luis M. Ramires|Javi Garcías León|David Martines', 'Ángeles Barreiros|Alicia Mateikova|Judit Prat|Belén Toimal|Mónika Borrás'],
+  hammer:['Miguel A. Blancos|Raül Gimeno|Frank Casaña|Mario Pestaño', 'Carla Serralt|Ainoa Jimeno|Nerea Ibiñaga|Lola Pedrares|Inés Lopera'],
+  jav:['Julián Sotela|Rafa Barasa|Álex Garsía|Pablo Bugallos', 'Enia Carreteros|Érika Sellarts|Marta Migues|María Vicens|Patri Ortegas'],
+  comb:['Óscar Gonzales|Agustí Félix|David Gomes|Javi Benett|Antoni Peñalvers', 'María Peinada|Laura Ginesa|Estefanía Forte|Bea Puiga']},
+ {r100:['Zarnel Huges GBR|Ris Prescot GBR|Jimi Vicot FRA|Filipo Tortú ITA|Chituro Alí ITA|Enrik Larson SWE|Josua Hartman GER|Lucas Ansa-Peprá GER|Simón Hansén DEN|Carlos Nacimento POR|Ian Volco SVK|Dominik Kopech POL|William Reáis SUI|Muhamadú Fal FRA', 'Imani Lansicot GBR|Gemima Josep FRA|Karolin Zahi FRA|Patrisia van der Veken LUX|Salomé Kora SUI|Rebeka Hase GER|Lisa Mayers GER|Boglarka Takac HUN|Rafaela Espanoudaki GRE|Viktoria Forster SVK|Magda Stefanovich POL|Rani Rosins BEL|Lorene Basolo POR'],
+  h110:['Pascal Martinot-Lagard FRA|Aurel Mangá FRA|Wilhem Belocián FRA|Andriu Pozi GBR|Tade Ojorá GBR|David Kin GBR|Milan Trajkovitz CYP|Mikael Obasullí BEL|Paolo Dal Molín ITA|Balin Baji HUN|Krístof Kis ROU|Elmo Laca FIN|Damián Chikier POL|Gregor Traber GER', ''],
+  h100:['', 'Sindi Sember GBR|Alisia Barret GBR|Sara Lavín IRL|Lota Haralá FIN|Reta Hurske FIN|Elisa di Lázaro ITA|Veronika Besona ITA|Mette Gravgard DEN|Noemi Sbaeren SUI|Marlene Meyers GER|Ricarda Lobé GER|Klaudia Siciarts POL|Cirena Samba-Mayelá FRA|Maaike Cin-A-Lim NED'],
+  h400:['Wilfrid Apio FRA|Ludvi Vaillán FRA|Jules Burguett FRA|Seamus Derbishir GBR|Alister Chálmer GBR|Joaquín Abel GER|Costantín Preis GER|Nik Smit NED|Ramsei Anghela NED|Carl Bengstrom SWE|Julién Bonvén SUI|Yasmani Copelo TUR|Patrik Dobek POL|Vit Muler CZE|Thomas Bar IRL', 'Lina Nilsen GBR|Jesi Nait GBR|Anna Rizikova UKR|Victoria Tkachuk UKR|Ana Hal UKR|Katelín Salman NED|Paulin Couquel BEL|Rebeca Sartore ITA|Alice Muralo ITA|Line Gissin SUI|Yara Burgeat SUI|Amalie Iuel NOR|Carolina Crafsik POL|Janka Molnár HUN'],
+  pole:['Torben Blek GER|Bo Kanda Lita GER|Rafael Holzdepe GER|Anton Haman GER|Peter Lisec POL|Pablo Vojcikowski POL|Robert Sobera POL|Valentín Lavilleni FRA|Anthony Amirati FRA|Ersu Shashma TUR|Rutger Kopelar NED|Meno Vlon NED|Harri Copel GBR|Dominik Alberta SUI', 'Holi Bradsho GBR|Margot Chevrié FRA|Ninón Chapel FRA|Nikoleta Kiriakopulu GRE|Ariadni Adamopulu GRE|Elisa Molinarolu ITA|Amalia Svabikova CZE|Mishaela Meiyer SWE|Elina Lampel FIN|Saga Andersón FIN|Lene Retzus NOR|Maryna Kilipko UKR|Anjeli Knesik GER|Caroline Bon Lie DEN'],
+  high:['Yaroslav Kapitolnic UKR|Norberto Kobielski POL|Mateo Kolodzeski POL|Marco Fasinoti ITA|Estefano Sottil ITA|Tomás Cármoy BEL|Duwe Amels NED|Falk Wendrik GER|Mateus Prisbilko GER|Vadim Cravchuk UKR|Alperen Ajet TUR|Simón Dupláa DEN|Tobi Cash GBR', 'Cristina Honsel GER|Morgan Leik GBR|Katarina Tabásnic UKR|Yulia Chumachenco UKR|Alesia Trost ITA|Elena Valortigarra ITA|Salomé Lan SUI|Brita Wejman NED|Engla Nilson SWE|Louis Ekman SWE|Nawal Menikér FRA|Daniela Stancio ROU|Mírela Demireba BUL'],
+  long:['Felipo Randazzi ITA|Erwan Conaté FRA|Tom Campán FRA|Agustín Bey FRA|Gabriel Bitán ROU|Izmir Smailaj ALB|Jáco Fincham GBR|Lazar Anich SRB|Eero Haapála FIN|Pietr Tarkovski POL|Andreas Trajkovsky DEN|Radek Juska CZE|Kristian Pulí FIN|Gerson Balde POR', 'Ivana Vuletá SRB|Abigail Irozurú GBR|Lorraine Ugén GBR|Maryna Beck UKR|Petra Farcas HUN|Diana Zagainova LTU|Filipa Fotopulu CYP|Alina Rotaró ROU|Kaiza Karlen SWE|Pauline Hondema NED|Tiphen Mauchant FRA|Mikel Asani GER|Evelise Veigas POR'],
+  triple:['Tobia Bocci ITA|Hugo Desplanche ITA|Jean-Marc Pontviane FRA|Jonatan Seremes FRA|Tiago Pereiras POR|Nelson Evoras POR|Levon Agasián ARM|Dimitrios Chiacas GRE|Ben Wiliams GBR|Jesper Hellstrom SWE|Necati Err TUR|Simo Lipsánen FIN|Andreas Pantazi ROU|Jan Luxemburg GER', 'Dovilé Kilti LTU|Diana Zagainova LTU|Olga Saladuja UKR|Marina Bej-Romanchuk UKR|Kristina Makela FIN|Neja Filipich SLO|Gabriela Petroba BUL|Otavia Cestonaru ITA|Kira Wittman GER|Carolina Yoguer GER|Ruguiatou Diallo FRA|Paraskevi Papacristou GRE|Elena Talós ROU'],
+  shot:['Armín Sinanchevich SRB|Asmir Kolasinach SRB|Conrad Bukowieki POL|Roman Kokosko UKR|Andrei Toader ROU|Esco Lincoln GBR|Lorenzo de Santi ITA|Nick Ponzi ITA|Silas Ristel GER|Eric Maihofer GER|Bob Bertemers LUX|Mesud Pézer BIH|Xaverio Hakobián ARM|Francisco Belos POR', 'Kristina Gambetta GER|Katarina Masch GER|Julia Riter GER|Auriol Dongmó POR|Eliana Bandeiras POR|Sara Gambeta POL|Klaudia Cardas POL|Axelina Johanson SWE|Benthe Coenig NED|Dimitriana Besliou MDA|Amelia Strikler GBR|Adele Nicol GBR|Radoslava Mabrodieva BUL|Erna Soley ISL'],
+  disc:['Andrius Gudzhio LTU|Martinas Alekna LTU|Daniel Jasinsky GER|Misha Tolj SVK|Steven Muler GER|Clement Prufer GER|Philip Milanof BEL|Apostolo Parelis CYP|Ruben Rolvik NOR|Olá Stunes Isén NOR|Estefano Petrei ITA|Lolasonn Djuhan FRA|Nik Percy GBR|Alin Firfirica ROU', 'Mariqué Steinacker GER|Claudin Vita GER|Nadín Muler GER|Irina Rodriges POR|Liesbet de Witt NED|Marija Tolij CRO|Dragana Tomashevich SRB|Eliska Estankova CZE|Daria Zabaska POL|Jade Lali GBR|Vanesa Kamgá SWE|Ieva Zarancaite LTU|Estefanía Strumilo ITA'],
+  hammer:['Cristos Franceskakis GRE|Mijail Anastasakis GRE|Serhiy Peretatko UKR|Cristian Halaz HUN|Eslan Alisheva AZE|Ragnar Carlson SWE|Serhiy Marhiev MDA|Denzel Comenentia NED|Henri Lipola FIN|Aarón Kangás FIN|Nik Miler GBR|Ozcan Baltachi TUR|Hilmar Jonson ISL|Quentín Bigó FRA', 'Alexandra Tavernié FRA|Malwina Kopron POL|Yohana Fiodorow POL|Ewa Rozhanska POL|Hanna Skydán AZE|Zalina Petrivska MDA|Samantha Borutta GER|Carolin Paech GER|Grete Ahlber SWE|Beatriz Llano NOR|Anna Purchas GBR|Charlot Payn GBR|Nicola Tuthil IRL|Reka Giuratz HUN|Estamatia Scarvelis GRE'],
+  jav:['Tomas Roler GER|Andreas Hofman GER|Max Dehnin GER|Johanes Veter GER|Felisio Moldovano MDA|Andriano Mardare MDA|Gatis Chaks LAT|Artur Felfner UKR|Cyprián Mrziglod POL|David Wegner POL|Leandro Ramo POR|Kasper Simonsen DEN|Timotei Herman BEL|Toni Keranén FIN|Iannis Kiriazis GRE', 'Nikola Ogrodnicova CZE|Barbora Espotakova CZE|Marie-Therés Obst NOR|Sigrid Borg NOR|Lina Muze-Sirmá LAT|Liveta Jasiunaite LTU|Martina Ratei SLO|Réka Silagi HUN|Ida Porcelana FIN|Petra Sivakova CZE|Jovana Vukicevic FRA'],
+  comb:['Kevín Mayor FRA|Simo Ehamer SUI|Makenson Gletti FRA|Maicel Uibó EST|Carel Tilga EST|Arthur Abel GER|Ásgeir Krisensen ISL|Darko Peshich SRB', 'Xenia Krizan HUN|Carolin Schafer GER|Sofi Weisenberg GER|Ivona Dadich AUT|Adriana Sulek POL|Paulina Ligarzka POL|Aurel Martín FRA']},
+ {r100:['Ferdinand Omañala KEN|Andre de Grasé CAN|Letsile Teboga BOT|Aaron Braun CAN|Fred Kerlei USA|Trevon Bromel USA|Abdul Hakim Sanibraun JPN|Lacalan Kenedy AUS', 'Mia Brasey USA|Tuanisha Teri USA|Mishel-Lee Ayé TTO|Favor Ofilí NGR|Tori Luis AUS|Zoe Hobs NZL'],
+  h110:["Hansel Parchmen JAM|Rasheed Broadbel JAM|Daniel Robert USA|Ja'Cobi Tarp USA|Rafael Pereiras BRA|Shunsuke Isumi JPN|Zhenyé Xie CHN",""],
+  h100:['', 'Jasmín Camacho-Quin PUR|Aquera Nuguent JAM|Megan Taper JAM|Alaisa Jonson USA|Keni Harrisón USA|Yumi Tanaca JPN|Michelle Jeneke AUS|Marione Fourié RSA'],
+  h400:['Chris Robinsón USA|Trevor Basit USA|Kairon McMáster IVB|Roshawn Clark JAM|Ken Toyodá JPN|Matheus Limas BRA|Malik James-Kin JAM', 'Rushel Clayton JAM|Shiann Salmón JAM|Andrenette Nait JAM|Zenei Gedenhuis RSA|Jiadié Mo CHN|Cassandra Tait JAM'],
+  pole:['Chris Nilsen USA|KC Laitfut USA|Austin Milér USA|Zhong Tau CHN|Tiago Bras BRA|Germán Chiaravillo ARG', 'Bridget Wiliams USA|Olivia McTagart NZL|Imogen Eiris NZL|Ali Newmán CAN|Juliana Camposa BRA|Ling Lee CHN'],
+  high:['Shelby McEwin USA|Yuvon Harrisón USA|Tomohiro Shino JPN|Luis Zayás CUB|Erik Portilla MEX|Brandon Starck AUS|Django Lovet CAN|Fernando Ferreiras BRA', 'Nadezhda Dubovitska KAZ|Safina Sadulayeva UZB|Valdileia Martíns BRA|Levern Espenser LCA|Charity Hufnágel USA|Kimberli Wiliamson JAM'],
+  long:['Jianan Wan CHN|Mingkun Zan CHN|Yuki Hasioka JPN|Marquis Dendi USA|Liam Adcok AUS|Jesuin Aldrine IND|Emiliano Laza URU|LaQuan Nern BAH', 'Quanesha Burk USA|Brook Bushkil AUS|Ruth Usorro NGR|Monae Nicols USA|Deborah Acqua GHA|Sumire Hatá JPN'],
+  triple:['Will Claie USA|Christian Tailor USA|Donald Escot USA|Salif Manet USA|Andy Hechavarrías CUB|Praveen Chitravell IND|Su Wén CHN', 'Kimberli Wiliam JAM|Liadagmis Povedas CUB|Keturah Orjí USA|Mariko Morimota JPN|Ana José Tima DOM|Shariya Zhen CHN'],
+  shot:['Darlan Romaní BRA|Jordan Gaist USA|Jacko Gil NZL|Tejinderpal Tor IND|Josh Awotundé USA|Rojer Stin USA|Welington Morais BRA', 'Raven Sonders USA|Valerie Adam NZL|Linru Son CHN|Adelaide Aquila USA|Magi Ewin USA|Ivana Gallarda CHI|Jessica Wodard USA'],
+  disc:['Sam Matis USA|Fedrik Dacre JAM|Traves Smikel JAM|Lucas Nervi CHI|Claudio Romero CHI|Andriu Evans USA|Connor Bel NZL|Mauricio Ortegas COL', 'Denia Cabalero CUB|Andresa de Moraes BRA|Izabella da Sil BRA|Taryn Gollshewski AUS|Samantha Hal JAM|Jaida Ros USA'],
+  hammer:['Trei Nath USA|Daniel Hog USA|Gabriel Kehrr BRA|Humberto Mansillas CHI|Dilshod Nazárov TJK|Roberto Jane CUB', 'Gianna Kassanavoi USA|Jilian Weir CAN|Lauren Brus NZL|Zheng Wan CHN|Rosa Rodrigues VEN'],
+  jav:['Genki Dín JPN|Luis Mauricio BRA|Rumesh Patirage SRI|Cao-Tsun Chen TPE|Cam McEnteer AUS|Sachin Yadab IND', 'Shihui Liu CHN|Maggie Malón USA|Jucilene de Limas BRA|Annu Raní IND|Kathrin Mitchel AUS|Kara Winguer USA'],
+  comb:['Zac Zimek USA|Harrison Wiliams USA|Ash Molonei AUS|Keisuke Ushiró JPN|Heath Balduin USA', 'Erica Bugar USA|Chari Hokins USA|Michel Atherlei USA|Martha Araujo COL|Evelis Aguilares COL|Camryn Newtón-Smit AUS']}];
 const mixed=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 // nivel de cada rival según el puesto que ocupa: podio real y, detrás, escala hasta el octavo
 // cada rival del podio tiene un 12 % de ausentarse; el resto de la final se baraja
 const cast=(lv,ev,cat)=>{const a=CAST[lv][ev][cat].split('|'),p=a.slice(0,3),o=mixed(a.slice(3));const miss=p.findIndex(()=>Math.random()<.12);if(miss>=0&&a.length>7){p.splice(miss,1);p.push(o.shift())}return p.concat(o)};
-const slot=(q,i)=>i<3?q[i]:mix(q[2],q[3],(i-2)/5);
+const slot=(q,i)=>i<3?q[i]:i<8?mix(q[2],q[3],(i-2)/5):q[3]+(q[3]-q[2])*.11*(i-7);
+// inscritos de un campeonato: los finalistas de referencia y, detrás, el resto de participantes
+const names=(t,i,c)=>(t[i]?.[c]||'').split('|').filter(Boolean);
+function squad(lv,ev,cat,n){const first=cast(lv,ev,cat),C=i=>names(CAST[i][ev]?[CAST[i][ev]]:[],0,cat),X=i=>names(EXT[i][ev]?[EXT[i][ev]]:[],0,cat),esp=C(0).slice(0,3).map(v=>v+' ESP');
+ const eu=new Set((C(1).concat(X(1))).map(v=>v.slice(-3)));const more=lv==0?[mixed(X(0))]:lv==1?[mixed(X(1).concat(C(2).filter(v=>eu.has(v.slice(-3))))),esp]:[mixed(X(2)),mixed(C(1).concat(X(1))),esp];
+ return[...new Set(first.concat(...more))].slice(0,n)}
 const fmt=(ev,m)=>{if(m==null)return'Nulo';if(EV[ev].k!='race')return m.toFixed(2).replace('.',',')+'\u00a0m';const s=Math.floor(m/60),r=(m-s*60).toFixed(2);return(s?s+':'+r.padStart(5,'0'):r+'\u00a0s').replace('.',',')};
 const wnd=w=>(w>=0?'+':'−')+Math.abs(w).toFixed(1).replace('.',',')+' m/s';
 /* ---------- guardado ---------- */
@@ -296,7 +342,7 @@ function newAtt(){
  const e=EV[G.ev],b=[],j=day().j,tp=rnd(.94,1.08);let t=0;
  for(let i=0;i<e.n1;i++){const u=i/(e.n1-1),y=e.h?(i%4==3&&i<e.n1-1?'a':'s'):i==e.n1-1?'a':'s';let n=0;if(y=='s'&&e.h&&i%4)n=b[i-1].n;else if(y=='s'&&e.h)do n=1+Math.random()*3|0;while(b[i-2]?.n==n);else if(y=='s')do n=1+Math.random()*3|0;while(b[i-1]?.n==n&&b[i-2]?.n==n);
   b.push({t,y,n,h:null});t+=e.h?Math.max(.46,mix(e.i[0],e.i[1],Math.sqrt(u))*tp*(1.4+rnd(-.1,.1)*j)):Math.max(i==e.n1-2?.42:.34,mix(e.i[0],e.i[1],Math.sqrt(u))*tp*([.9,1.25,1.7][Math.random()*3|0]+rnd(-.1,.1)*j))}
- A={opt:Math.round(e.opt+rnd(-.45,.45)*e.aw),lk:cl(g0()*.008,-.02,.02),ev:G.ev,e,b,t:-1.7,ph:'run',stray:0,last:b[b.length-1].t,fb:[],f:0,aim:0,msg:'',mt:9,wind:G.wind,bar:G.hs?G.hs[G.hx]:0,done:0,fall:0,clk:0};
+ A={opt:Math.round(e.opt+rnd(-.45,.45)*e.aw),lk:cl(g0()*.0025,-.006,.006),ev:G.ev,e,b,t:-1.7,ph:'run',stray:0,last:b[b.length-1].t,fb:[],f:0,aim:0,msg:'',mt:9,wind:G.wind,bar:G.hs?G.hs[G.hx]:0,done:0,fall:0,clk:0};
  cam.x=e.k=='spin'?0:e.k=='race'?0:-e.n1*e.stride;camGoal(1);
 }
 const say=(m,q=1)=>{A.msg=m;A.mt=0;A.mq=q};
@@ -322,31 +368,36 @@ function act(){
 const lerp=(v,p)=>{const x=[.2,.45,.7,1];let i=0;while(i<2&&p>x[i+1])i++;return mix(v[i],v[i+1],(p-x[i])/(x[i+1]-x[i]))};
 const power=(k,ev)=>{const t=EV[ev].k,v=t=='race'?.8:t=='spin'||t=='jav'?.3:.55;return cl((.85*(k.vel*v+k.fue*(1-v))+.15*k.tec)/100,.1,1)};
 const fresh=k=>.96+.04*k.en/100;
-const kTop=(k,ev,cat,comb)=>{const h=EV[ev].hi[cat],p=power(k,ev);if(low(ev)){const a=ref(0,ev,cat),b=ref(1,ev,cat);return Math.max(h,lerp([a[3]*1.01,a[0]*.985,Math.max(h,b[0]*.985),h],p))/half(fresh(k))}return fresh(k)*(comb?h*lerp([.7,.82,.89,.94],p):Math.min(h,lerp([ref(0,ev,cat)[3]*.95,ref(0,ev,cat)[0]*1.05,Math.min(h,ref(1,ev,cat)[0]*1.05),h],p)))};
+const SHARE=[[.108,.113,.095,.096,.107,.114,.095,.11,.085,.077],[.165,.155,.13,.145,.15,.125,.13]];
+// Técnica -> marca. La misma escala en los tres campeonatos: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y 98 % el récord del mundo
+const QA=[0,.6,.78,.9,.95,.98,1];
+function scale(ev,cat){const L=low(ev),e=EV[ev],a=ref(0,ev,cat),wr=ev=='comb'?CMB[cat].wr:e.wr[cat],v=[ev=='comb'?a[3]*.55:L?a[3]*1.18:e.lo[cat],a[3],a[0],ref(1,ev,cat)[0],ref(2,ev,cat)[0],wr,wr*(L?.996:1.01)];
+ for(let i=4;i>0;i--)v[i]=L?Math.max(v[i],v[i+1]*1.0008):Math.min(v[i],v[i+1]*.9992);return v}
+const M=(ev,cat,q)=>{const v=scale(ev,cat);let i=0;q=cl(q);while(i<5&&q>QA[i+1])i++;return mix(v[i],v[i+1],(q-QA[i])/(QA[i+1]-QA[i]))};
+// marca que da z puntos en decatlón o heptatlón
+const inv=(cat,ev,z)=>{const[a,b,k]=CMB[cat].p[ev],d=(Math.max(0,z)/a)**(1/k),t=EV[ev].k;return t=='race'?b-d:t=='jump'||t=='vert'?(b+d)/100:b+d};
+// combinadas: cada prueba aporta su parte del total, así que un 98 % en todas suma el récord mundial
+const Mc=(ev,cat,q)=>inv(cat,ev,M('comb',cat,q)*SHARE[cat][CMB[cat].l.indexOf(ev)]*(G?.K?fresh(G.K)*lerp([ref(0,'comb',cat)[3],ref(0,'comb',cat)[0]*1.06,ref(1,'comb',cat)[0]*1.05,CMB[cat].wr*1.01],power(G.K,ev))/(CMB[cat].wr*1.01):1));
+// modo carrera: el tope sube con el entrenamiento; con todo al máximo, el 98 % también es el récord mundial
+const kTop=(k,ev,cat)=>{const e=EV[ev],p=power(k,ev),a=ref(0,ev,cat),b=ref(1,ev,cat);if(low(ev)){const h=e.wr[cat]/(e.h?1.003:1.0044);return Math.max(h,lerp([a[3]*1.01,a[0]*.985,Math.max(h,b[0]*.985),h],p))/half(fresh(k))}const h=e.lo[cat]+(e.wr[cat]-e.lo[cat])/.98;return fresh(k)*Math.min(h,lerp([a[3]*.95,a[0]*1.05,Math.min(h,b[0]*1.05),h],p))};
 // las vallas dan más margen
-const win=()=>{const w=1.1*day().a*(G.K?(G.K.t=='nac'?.165:G.K.t=='eur'?.145:G.K.t=='mun'?.125:.175)*(.92+.33*G.K.tec/100):WIN[G.lv]);return A?.e.h?Math.min(.235,w*1.3):w};
-// marca con técnica perfecta: acorde a cada campeonato, algo por encima del oro real
-const top=(ev,cat,lv,comb)=>{const h=EV[ev].hi[cat];return comb?h*[.83,.91,.95][lv]:lv==2?h:Math.min(h,ref(lv,ev,cat)[0]*[1.08,1.05][lv])};
-const quick=e=>e.b*(G.K?lerp([1.15,1.08,1.045,1.025],power(G.K,G.ev)):(G.m=="comb"?[1.08,1.045,1.025]:[1.05,1.02,1])[G.lv]);
-// carrera suelta: tiempo con ritmo perfecto y factor del día, las sensaciones y el viento (también para rivales)
-const solo=()=>G.m!='comb'&&!!A.e.hi;
-const topT=()=>{const h=A.e.hi[G.cat];return G.K?kTop(G.K,G.ev,G.cat):G.lv==2?h:Math.max(h,ref(G.lv,G.ev,G.cat)[0]*[.975,.985][G.lv])};
+const win=()=>{const w=1.1*day().a*(G.K?.15*(.9+.3*G.K.tec/100):.13);return A?.e.h?Math.min(.235,w*1.3):w};
+// el día, las sensaciones y el viento mueven un poco la marca (también la de los rivales)
 const half=m=>1+(m-1)/2,air=()=>windy(G.ev)?1-.004*G.wind:1;
-const time=q=>{const e=A.e;if(!solo())return mix(e.w,quick(e),q);const t=topT();return mix(t*(e.h?1.15:1.22),t,q)/half(day().m*(1+A.lk))*air()};
+const time=q=>{const e=A.e,c0=G.cat;if(!e.hi&&G.m!='comb')return mix(e.w,e.b,q);const t=G.m=='comb'?Mc(G.ev,c0,q):G.K?kTop(G.K,G.ev,c0)*mix(e.h?1.15:1.22,1,q):M(G.ev,c0,q);return t/half(day().m*(1+A.lk))*air()};
 function rel(){
- if(!A||A.ph!='aim')return;const e=A.e,c0=G.cat,w=[1.2,1.05,.9][G.lv]*e.aw*(G.K?.9+.3*G.K.tec/100:1)*(G.m=='comb'&&G.ev=='long'?1.35:1);
+ if(!A||A.ph!='aim')return;const e=A.e,c0=G.cat,w=1.08*e.aw*(G.K?.9+.3*G.K.tec/100:1)*(G.m=='comb'&&G.ev=='long'?1.35:1);
  A.ang=Math.min(e.max,A.aim*e.rate);const d=Math.abs(A.ang-A.opt);A.aq=Math.exp(-((Math.max(0,d-2)/w)**2));A.r=rq();
- const cf=G.m=='comb'?(CMB[c0].f[G.ev]||1)+(G.ev=='long'?G.K?lerp(c0?[.065,.055,.03,0]:[.1,.085,.05,.02],power(G.K,G.ev)):[[.1,.065,.015],[.065,.01,0]][c0][G.lv]:0):1; // la longitud de combinadas quedaba corta frente a los rivales
- A.lo=e.lo[c0]*mix(1,cf,.6);A.hi=(G.K?kTop(G.K,G.ev,c0,G.m=='comb'):top(G.ev,c0,G.lv,G.m=='comb'))*cf;if(G.K)A.lo=Math.min(A.lo,A.hi*e.lo[c0]/e.hi[c0]);{const f=day().m*(1+A.lk);A.lo*=f;A.hi*=f}
+ {const f=day().m*(1+A.lk),h=G.K&&G.m!='comb'?kTop(G.K,G.ev,c0):0,l=h?Math.min(e.lo[c0],h*.45):0;A.m=q=>f*(G.m=='comb'?Mc(G.ev,c0,cl(q)):h?mix(l,h,cl(q)):M(G.ev,c0,q))}
  say(d<=3?'Ángulo perfecto':A.ang<A.opt?(G.ev=='pole'?'Poca flexión':'Ángulo bajo'):(G.ev=='pole'?'Demasiada flexión':'Ángulo alto'),A.aq);
  A.ph='fly';A.f=0;tone(200,.2,.15);
- const P0=A.r*(.55+.45*A.aq),T=t=>({t,y:'a',h:null}),m=q=>mix(A.lo,A.hi,cl(q));
- if(G.ev=='long'){A.d0=m(P0*.9)-A.gap+A.wind*.03;A.T=.95;A.fb=[T(.83)]}
- if(G.ev=='triple'){A.P0=P0;A.seg=[m(P0*.92+.08*A.pq)*.36,0,0];A.T=1.9;A.fb=[T(.6),T(1.1),T(1.78)]}
+ const P0=A.r*(.55+.45*A.aq),T=t=>({t,y:'a',h:null}),gp=Math.max(0,A.gap-.17)*.1;
+ if(G.ev=='long'){A.q0=P0*.9-gp;A.d0=A.m(A.q0)+A.wind*.03;A.T=.95;A.fb=[T(.83)]}
+ if(G.ev=='triple'){A.P0=P0;A.qs=[P0*.92+.08*A.pq-gp];A.seg=[A.m(A.qs[0])*.36,0,0];A.T=1.9;A.fb=[T(.6),T(1.1),T(1.78)]}
  if(G.ev=='high'){A.T=.95;A.fb=[T(.48+rnd(-.05,.05))]}
  if(G.ev=='pole'){A.T=2.1;A.fb=[T(.6+rnd(-.08,.08)),T(1.12+rnd(-.1,.1))]}
- if(e.k=='spin'){A.mark=m(P0*(.86+.14*A.pq)*1)+(G.ev=='disc'?-A.wind*.4:0);A.T=1.5+A.mark/45}
- if(e.k=='jav'){A.mark=m(P0)-A.gap+A.wind*.25;A.T=1.5+A.mark/45}
+ if(e.k=='spin'){A.Q=P0*(.86+.14*A.pq);A.mark=A.m(A.Q)+(G.ev=='disc'?-A.wind*.4:0);A.T=1.5+A.mark/45}
+ if(e.k=='jav'){A.Q=P0-gp;A.mark=A.m(A.Q)+A.wind*.25;A.T=1.5+A.mark/45}
 }
 function foul(why){A.ph='done';A.why=why;A.mark=null;A.done=0;A.fx=A.e.k=='spin'?0:(phase()-A.b.length+1)*A.e.stride+A.e.end;tone(130,.5,.15,'sawtooth');buzz('ERROR',1)}
 function land(m){A.ph='done';A.done=0;if(m!=null&&A.e.k!='race')m=Math.floor(m*100+1e-6)/100;A.mark=m;const o=m!=null;tone(o?523:150,.25);buzz(o?'SUCCESS':'ERROR',1);if(o){const g=A.e.k=='race'?.6:m/A.e.wr[G.cat];crowd(g>.9?.5:g>.75?.28:.14,g>.9?2.6:1.5)}}
@@ -361,12 +412,12 @@ function step(dt){
   else if(A.t>A.last+(e.k=='jump'||e.k=='jav'?.12:.24))foul(e.k=='spin'?'Nulo: no has soltado a tiempo':e.k=='vert'?'Nulo: no has saltado':'Nulo: te has pasado de la línea')}
  else if(A.ph=='aim'){A.aim+=dt;if(A.aim*e.rate>=e.max)rel()}
  else if(A.ph=='fly'){const p=A.f;A.f+=dt;A.fb.forEach(b=>{if(b.h==null&&A.f-b.t>.19)b.h=0});
-  if(G.ev=='triple'){if(!A.seg[1]&&A.f>.79-.0)A.seg[1]=mix(A.lo,A.hi,cl(A.P0*.7+.3*(A.fb[0].h||0)))*.3;if(!A.seg[2]&&A.f>1.29)A.seg[2]=mix(A.lo,A.hi,cl(A.P0*.7+.3*(A.fb[1].h||0)))*.34}
-  if(e.k=='vert'&&A.ok==null&&A.f>A.fb[A.fb.length-1].t+.19){A.H=mix(A.lo,A.hi,cl(vq()));A.ok=A.H>=A.bar}
+  if(G.ev=='triple'){if(!A.seg[1]&&A.f>.79-.0)A.seg[1]=A.m(A.qs[1]=A.P0*.7+.3*(A.fb[0].h||0))*.3;if(!A.seg[2]&&A.f>1.29)A.seg[2]=A.m(A.qs[2]=A.P0*.7+.3*(A.fb[1].h||0))*.34}
+  if(e.k=='vert'&&A.ok==null&&A.f>A.fb[A.fb.length-1].t+.19){A.Q=vq();A.H=A.m(A.Q);A.ok=A.H>=A.bar}
   if(A.ok===false)A.fall=cl(A.fall+dt*1.6);
   if(A.f>=A.T){const l=A.fb[A.fb.length-1];
-   if(G.ev=='long')land(A.d0+(A.hi-A.lo)*.1*(l.h||0));
-   else if(G.ev=='triple')land(A.seg[0]+A.seg[1]+A.seg[2]-A.gap+A.wind*.05+(A.hi-A.lo)*.05*((l.h||0)-1));
+   if(G.ev=='long')land(A.m(A.Q=cl(A.q0+.1*(l.h||0)))+A.wind*.03);
+   else if(G.ev=='triple'){A.Q=cl(.36*A.qs[0]+.3*A.qs[1]+.34*A.qs[2]+.05*((l.h||0)-1));const d=A.m(A.Q)+A.wind*.05;A.seg[2]+=d+A.gap-A.seg[0]-A.seg[1]-A.seg[2];land(d)}
    else if(e.k=='vert'){A.why=A.ok?'':'Listón al suelo';land(A.ok?A.bar:null)}
    else land(A.mark)}}
  else{A.done+=dt;if(A.ok===false)A.fall=cl(A.fall+dt*1.6);if(A.e.k=='race')A.rc+=dt*A.spd;if(A.done>(A.wait||1.3)&&mode=='play')finish()}
@@ -387,13 +438,13 @@ function body(){ // -> {x,y(hip o null),p,flip}
  if(G.ev=='long'){const l=A.fb[0].h||0,d=(A.ph=='done'?A.mark:A.d0)+A.gap;if(A.ph=='done')return{x:x0+d-.8+cl(A.done*2)*.8,p:pm(P.sit,P.win,(A.done-.35)*2.4),y:A.done<.35?.42:null};
   const q=flight(u,d-.8,Math.min(1.5,d*Math.tan(A.ang*R)/4+.15));return{x:x0+q[0],y:mix(1.0,.5,u)+q[1],p:u<.45?pm(P.off,P.hang,u*3.2):pm(P.hang,P.sit,(u-.45)*(2.1+l))}}
  if(G.ev=='triple'){const S=A.seg;if(A.ph=='done')return{x:x0+S[0]+S[1]+S[2]-.8+cl(A.done*2)*.8,p:pm(P.sit,P.win,(A.done-.35)*2.4),y:A.done<.35?.42:null};
-  const t=A.f,i=t<.6?0:t<1.1?1:2,a=[0,.6,1.1][i],b=[.6,1.1,1.9][i],v=(t-a)/(b-a),d=S[i]||mix(A.lo,A.hi,A.P0*.8)*[.36,.3,.34][i],q=flight(v,d,[.32,.28,.5][i]);
-  return{x:x0+S.slice(0,i).reduce((m,z,j)=>m+(z||mix(A.lo,A.hi,A.P0*.8)*[.36,.3,.34][j]),0)+q[0]-(i==2?.8*v:0),y:(i==2?mix(.95,.45,v):.93)+q[1],p:i==2?(v<.5?pm(P.off,P.hang,v*3):pm(P.hang,P.sit,(v-.5)*2.4)):pm(P.off,runP(i+.5+v),v<.5?v*.6:v)}}
- if(G.ev=='high'){const H=(A.H??mix(A.lo,A.hi,cl(vq())))+.06,l=A.fb[0].h||0;if(A.ph=='done')return{x:1.9,y:.95,p:P.back,flip:0};
+  const t=A.f,i=t<.6?0:t<1.1?1:2,a=[0,.6,1.1][i],b=[.6,1.1,1.9][i],v=(t-a)/(b-a),d=S[i]||A.m(A.P0*.8)*[.36,.3,.34][i],q=flight(v,d,[.32,.28,.5][i]);
+  return{x:x0+S.slice(0,i).reduce((m,z,j)=>m+(z||A.m(A.P0*.8)*[.36,.3,.34][j]),0)+q[0]-(i==2?.8*v:0),y:(i==2?mix(.95,.45,v):.93)+q[1],p:i==2?(v<.5?pm(P.off,P.hang,v*3):pm(P.hang,P.sit,(v-.5)*2.4)):pm(P.off,runP(i+.5+v),v<.5?v*.6:v)}}
+ if(G.ev=='high'){const H=(A.H??(A.m?A.m(vq()):0))+.06,l=A.fb[0].h||0;if(A.ph=='done')return{x:1.9,y:.95,p:P.back,flip:0};
   const v=A.f,up=.48,y=v<up?mix(1,H,1-(1-v/up)**2):mix(H,.95,((v-up)/(A.T-up))**2),x=mix(-.95,1.9,v<up?v/up*.36:.36+(v-up)/(A.T-up)*.64);
   const p=v<up?pm(P.off,P.arch,v/up*1.15-.05):pm(P.arch,[125,20,40,50,40,50,60,10,55,5],(v-up)*2.6);return{x,y,p,flip:v>.1}}
  // pértiga
- const H=(A.H??mix(A.lo,A.hi,cl(vq())))+.2;if(A.ph=='done')return{x:2.3,y:1.0,...vaultP(2)};
+ const H=(A.H??(A.m?A.m(vq()):0))+.2;if(A.ph=='done')return{x:2.3,y:1.0,...vaultP(2)};
  const v=A.f,up=1.25;if(v<up){const k=v/up,a=k*k*(3-2*k);return{x:mix(-3.2,.32,a**.8),y:mix(1.05,H,a),...vaultP(k),pole:k<.95}}
  const k=(v-up)/(A.T-up);return{x:mix(.32,2.3,k**.85),y:mix(H,1,k*k),...vaultP(1+k),drop:k}
 }
@@ -526,31 +577,51 @@ const day=()=>{const d=DAYS[G?.day||0];return{n:d[0],t:d[1],m:d[2],w:d[3],j:d[4]
 const newWind=()=>Math.round((.4+g0()*.9*day().w)*10)/10;
 function bars(ev,cat,lv,comb){const w=EV[ev].wr[cat],hi=ev=='high',o=[],[,,b,e8]=ref(lv,ev,cat);const K=G.K,ct=K&&(K.t=='ctl'||K.t=='tr');let h=Math.round((comb?w*(K?.55:.66):e8*(ct?.8:.93))*20)/20;
  while(h<w+(hi?.06:.12)){o.push(r2(h));h+=comb?(hi?.03:.1):h<e8-.001?(hi?.05:.15):h<b-.001?(hi?.03:.1):(hi?.02:.05)}
- if(!comb){o.push(r2(w+.01));if(ct)o.push(minOf(ev,cat));o.sort((a,b)=>a-b)}return[...new Set(o)]}
+ if(!comb){o.push(w,r2(w+.01));if(ct)o.push(minOf(ev,cat));o.sort((a,b)=>a-b)}return[...new Set(o)]}
 function setEv(ev){G.ev=ev;G.att=[];G.hs=null;G.wind=newWind();if(EV[ev].k=='vert'){G.hs=bars(ev,G.cat,G.lv,G.m=='comb');G.hx=0;G.fails=0;G.tot=0;G.clr=null;G.lastF=0;G.log=[]}}
+// marca que da el pase directo en la calificación [Europeo, Mundial]; si no llegan doce, pasan los doce primeros. Ver datos-campeonatos.md
+const QM=[{pole:[5.7,4.55],high:[2.26,1.92],long:[8,6.7],triple:[16.85,14.1],shot:[20.6,18.2],disc:[65,61],hammer:[76,71.5],jav:[82,59.5]},
+ {pole:[5.8,4.7],high:[2.3,1.97],long:[8.15,6.8],triple:[17.1,14.35],shot:[21.35,19.2],disc:[66.5,64],hammer:[77,73],jav:[84.5,62.5]}];
+const qual=()=>G?.rn&&G.rn[G.rd]=='Calificación',qm=()=>QM[G.lv-1][G.ev][G.cat],last=()=>!G.rn||G.rd>=G.rn.length-1;
 // forma del día: casi siempre normal, a veces un batacazo o una sorpresa
 const form=sd=>{const u=Math.random();return day().m*(u<.12?1-rnd(.02,.055):u>.91?1+rnd(.008,.02):1-.4*sd+g0()*sd*1.25)};
-// atletas invitados con su marca: siempre están en la final nacional masculina
+// atletas invitados con su marca: compiten siempre en el Nacional masculino
 const GUEST={h400:[['Robert Diez',49.5],['Darío Ortega',50.99]],long:[['Robert Diez',7.95]],triple:[['Robert Diez',16.85]]};
-function rivals(){const e=EV[G.ev],q=ref(G.lv,G.ev,G.cat),sd=e.k=='vert'?.007:e.k=='jump'?.008:.014;
- const ct=G.K?.t=='ctl',gs=G.lv==0&&!G.cat&&!ct&&GUEST[G.ev]||[],field=[...gs,...(ct?mixed(cast(0,G.ev,G.cat)):cast(G.lv,G.ev,G.cat)).map((n,i)=>[n,slot(q,i)])];
- if(e.k=='race'){const ad=windy(G.ev)?1-.004*G.wind:1;return field.slice(0,7).map(([n,v])=>({n,l:[Math.random()<.02?null:r2(Math.max(v*(ct?1.025:1)/half(form(.008))*ad,e.wr[G.cat]*.997))]}))}
- return field.map(([n,v])=>{const t=Math.min(v*(ct?.93:1)*form(sd),EV[G.ev].wr[G.cat]*1.005);if(e.k=='vert'){const l=G.hs.filter(h=>h<=t+.006);return{n,c:vcard(l.length)}}
-  const k=Math.random()*6|0;return{n,l:Array.from({length:6},(_,j)=>j==k?r2(t):Math.random()<.24?null:r2(t*(1-rnd(.004,e.k=='jump'?.045:.07))))}})}
+function enter(){const r=low(G.ev),lv=G.lv,ct=G.K?.t=='ctl',q=ref(lv,G.ev,G.cat),gs=lv==0&&!G.cat&&!ct&&GUEST[G.ev]||[];
+ if(ct)return G.pool=mixed(cast(0,G.ev,G.cat)).map((n,i)=>[n,slot(q,i)]);
+ G.rn=r?lv?['Eliminatoria','Semifinal','Final']:['Semifinal','Final']:lv?['Calificación','Final']:['Final'];G.rd=0;
+ G.pool=[...gs,...squad(lv,G.ev,G.cat,(r?lv?23:15:lv?23:11)-gs.length).map((n,i)=>[n,slot(q,i)])]}
+// prepara la ronda: reparte las series equilibradas o da los concursos de los rivales
+function round(){const e=EV[G.ev];G.oth=null;
+ if(e.k=='race'){let hs=[G.pool];if(!last()){const nh=G.pool.length>15?3:2,l=[...G.pool].sort((a,b)=>a[1]-b[1]);l.splice(rnd(0,l.length+1)|0,0,0);hs=Array.from({length:nh},()=>[]);for(let i=0;i<l.length;i+=nh)mixed([...hs.keys()]).forEach((h,j)=>{if(i+j<l.length)hs[h].push(l[i+j])});hs.sort((a,b)=>b.includes(0)-a.includes(0));hs[0]=hs[0].filter(Boolean)}
+  const a=hs.map(h=>rivals(h));G.riv=a[0];if(a.length>1)G.oth=a.slice(1);return}
+ if(qual()&&G.hs){const Q=qm();G.hs=(G.ev=='high'?[.26,.19,.13,.08,.04,0]:[.8,.6,.45,.3,.15,0]).map(d=>r2(Q-d))}
+ G.riv=rivals(G.pool)}
+function rivals(field){const e=EV[G.ev],sd=e.k=='vert'?.007:e.k=='jump'?.008:.014,ct=G.K?.t=='ctl',easy=!last();
+ if(e.k=='race'){const ad=windy(G.ev)?1-.004*G.wind:1;return field.slice(0,7+(easy?1:0)).map(([n,v])=>({n,v,l:[Math.random()<.02?null:r2(Math.max(v*(ct?1.025:1)*(easy?rnd(1.001,1.01):1)/half(form(.008))*ad,e.wr[G.cat]*.997))]}))}
+ const Q=easy?qm():1e9;return field.map(([n,v])=>{const t=Math.min(v*(ct?.93:easy?rnd(.975,1):1)*form(sd),EV[G.ev].wr[G.cat]*1.005);if(e.k=='vert'){const l=G.hs.filter(h=>h<=t+.006);return{n,v,c:vcard(l.length)}}
+  const N=easy?3:6,k=Math.random()*N|0,l=Array.from({length:N},(_,j)=>j==k?r2(t):Math.random()<.24?null:r2(t*(1-rnd(.004,e.k=='jump'?.045:.07))));if(easy){const z=l.findIndex(x=>x!=null&&x>=Q);if(z>=0)l.length=z+1}return{n,v,l}})}
+// cierre de una ronda previa: quién pasa. En carreras, los primeros de cada serie y los mejores tiempos; en concursos, la marca o los doce primeros
+function roundEnd(){const t=table(),me=t.find(r=>r.me),L=low(G.ev);let inn,all;
+ if(L){const hs=[t,...(G.oth||[]).map(h=>h.map(v=>({n:v.n,b:v.l[0]})).sort((a,b)=>(a.b??1e9)-(b.b??1e9)))],N=G.rd==G.rn.length-2?8:16,d=N==16?4:3;all=hs.flat().sort((a,b)=>(a.b??1e9)-(b.b??1e9));
+  hs.forEach(h=>h.slice(0,d).forEach(r=>{if(r.b!=null)r.q='Q'}));let f=N-all.filter(r=>r.q).length;all.forEach(r=>{if(!r.q&&r.b!=null&&f-->0)r.q='q'});
+  const rest=hs.slice(1).flat().filter(r=>r.q).sort((a,b)=>a.b-b.b);inn=all.filter(r=>r.q);G.rw={t,rest,p:inn.length+all.filter(r=>!r.q).indexOf(me)}}
+ else{const Q=qm();all=t;t.forEach((r,i)=>{if(r.b!=null&&r.b>=Q-1e-9)r.q='Q';else if(r.b!=null&&(r.p??i)<12)r.q='q'});inn=t.filter(r=>r.q);G.rw={t:t.map(({n,me,b,p,q,c})=>({n,me,b,p,q,c})),p:pos(t)}}
+ G.rw.ok=!!me.q;G.rw.how=me.q;if(G.rw.ok)G.rw.pool=G.pool.filter(v=>inn.some(r=>r.n==v[0]&&!r.me))}
 // reparto habitual de puntos por prueba en decatlón y heptatlón
-const SHARE=[[.108,.113,.095,.096,.107,.114,.095,.11,.085,.077],[.165,.155,.13,.145,.15,.125,.13]];
-const combRivals=()=>{const q=ref(G.lv,'comb',G.cat);const ct=G.K?.t=='ctl';return(ct?mixed(cast(0,'comb',G.cat)):cast(G.lv,'comb',G.cat)).slice(0,7).map((n,i)=>{const t=slot(q,i)*(ct?.88:1)*form(.012);return{n,l:SHARE[G.cat].map(v=>Math.round(t*v+g0()*38))}})};
+const combRivals=()=>{const q=ref(G.lv,'comb',G.cat);const ct=G.K?.t=='ctl';return(ct?mixed(cast(0,'comb',G.cat)).slice(0,7):squad(G.lv,'comb',G.cat,G.lv?15:11)).map((n,i)=>{const t=slot(q,i)*(ct?.88:1)*form(.012);return{n,l:SHARE[G.cat].map(v=>Math.round(t*v+g0()*38))}})};
 function start(m,ev,K){wake();G={m,cat:K?K.cat:S.cat,lv:K?K.lv:S.lv,ci:0,pts:[],mk:[]};if(K)G.K=K;G.day=m=='prac'||Math.random()<.35?0:1+Math.random()*5|0;if(m=='comb'){setEv(CMB[G.cat].l[0]);G.riv=combRivals()}
- else{setEv(ev);G.riv=m=='comp'?rivals():[]}open()}
+ else{setEv(ev);if(m=='comp'){enter();round()}else G.riv=[]}open()}
 function open(){$('menu').hidden=$('career').hidden=$('lvl').hidden=true;$('game').hidden=false;size();pre()}
-const nTry=()=>G.m=='comb'?3:6;
+const nTry=()=>G.m=='comb'||qual()?3:6;
 function best(){if(!G)return 0;if(G.hs)return G.clr;const a=G.att.filter(v=>v!=null);return a.length?(low(G.ev)?Math.min(...a):Math.max(...a)):null}
-const keep=()=>{if(G?.K){if(G.K.t!='tr'&&S.car)S.car.g=G.fin?null:G;return save()}S.cur=G&&G.m!='prac'&&!G.end?G:null;save()};
-function hud(){const e=EV[G.ev],k=e.k;$('hn').textContent=(G.m=='comb'?CMB[G.cat].n+' '+(G.ci+1)+'/'+CMB[G.cat].l.length+': ':'')+e.n;
+const keep=()=>{if(G?.K){if(G.K.t!='tr'&&S.car)S.car.g=G.fin?null:G;return save()}S.cur=G&&G.m!='prac'&&(!G.end||G.rw?.ok)?G:null;save()};
+function hud(){const e=EV[G.ev],k=e.k;$('hn').textContent=(G.m=='comb'?CMB[G.cat].n+' '+(G.ci+1)+'/'+CMB[G.cat].l.length+': ':'')+e.n+(G.rn?.length>1?', '+G.rn[G.rd].toLowerCase():'');
  const a=[];if(G.K)a.push({tr:'Entrenamiento',ctl:'Control',nac:'Nacional',eur:'Europeo',mun:'Mundial'}[G.K.t]);if(k=='vert'&&G.K?.t=='tr')a.push('Listón '+fmt(G.ev,G.hs[G.hx]));else if(k=='vert')a.push('Listón '+fmt(G.ev,G.hs[G.hx]),'Intento '+Math.min(3,G.fails+1)+'/3','Nulos '+mine().reduce((x,v)=>x+nx(v),0));else if(k!='race'&&G.K?.t!='tr')a.push(G.m=='prac'?'Entrenamiento':'Intento '+Math.min(nTry(),G.att.length+1)+'/'+nTry());if(k=='jump'||k=='jav'||G.ev=='disc'||G.m!='comb'&&windy(G.ev))a.push('Viento '+wnd(G.wind));if(G.m=='comb')a.push(G.pts.reduce((x,y)=>x+y,0)+' puntos');$('hs').textContent=a.join(' · ');$('snd').textContent=S.snd?'Sonido sí':'Sonido no';$('ck').textContent=''}
 function sheet(h){const s=$('sheet');s.innerHTML=h;s.hidden=false;s.scrollTop=0;const cd=s.querySelector('.card');if(cd)cd.scrollLeft=1e4;$('pads').hidden=true;const bs=[...s.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);setTimeout(()=>{bs.forEach(b=>b.disabled=false);if(!s.contains(document.activeElement))s.querySelector('.go')?.focus({preventScroll:true})},350)}
+const rule=()=>last()?low(G.ev)?'Ocho en la pista por las medallas.':'Las marcas de la calificación no cuentan: se empieza de cero.':qual()?`Pasas directo con ${fmt(G.ev,qm())}. Si no llegas, pasan los doce primeros. ${G.hs?'Tres intentos por altura.':'Tienes tres intentos.'}`:G.rd==G.rn.length-2?'Pasan a la final los tres primeros de cada serie y los dos mejores tiempos restantes.':'Pasan a semifinales los cuatro primeros de cada serie y los cuatro mejores tiempos restantes.';
 function pre(){mode='pre';if(G.K?.t=='tr'&&G.hs){const t=kTop(G.K,G.ev,G.cat)*.86;G.hx=Math.max(0,G.hs.filter(h=>h<=t).length-1)}newAtt();hud();keep();const e=EV[G.ev],v=e.k=='vert',first=!G.att.length&&!(v&&G.tot);
- sheet(`<h2>${v?'Listón a '+fmt(G.ev,G.hs[G.hx]):first?e.n:'Intento '+(G.att.length+1)}</h2>${!first||G.m=='prac'?'':'<p><b>'+day().n+'.</b> '+day().t+'</p>'}${first?'<ol>'+e.help.map(h=>'<li>'+h+'</li>').join('')+'</ol>':v&&G.K?.t!='tr'?miss()+(G.m=='prac'?own():''):''}
+ sheet(`<h2>${v?'Listón a '+fmt(G.ev,G.hs[G.hx]):first?e.n:'Intento '+(G.att.length+1)}</h2>${first&&G.rn?.length>1?'<p class="msg">'+G.rn[G.rd]+'. '+rule()+'</p>':''}${!first||G.m=='prac'?'':'<p><b>'+day().n+'.</b> '+day().t+'</p>'}${first?'<ol>'+e.help.map(h=>'<li>'+h+'</li>').join('')+'</ol>':v&&G.K?.t!='tr'?miss()+(G.m=='prac'?own():''):''}
  <div class="row">${v&&G.K?.t!='tr'&&G.hx<G.hs.length-1?'<button data-a="pass">Pasar a '+fmt(G.ev,G.hs[G.hx+1])+'</button>':''}${v&&!G.K&&G.m=='prac'&&G.hx?'<button data-a="low">Bajar a '+fmt(G.ev,G.hs[G.hx-1])+'</button>':''}<button class="go" data-a="go">Empezar</button></div>${v&&!first&&G.m!='prac'&&G.K?.t!='tr'?rows(table()):''}`)}
 function go(){wake();newAtt();$('sheet').hidden=true;$('pads').hidden=false;$('pan').textContent=A.e.act;document.activeElement?.blur();size();mode='play';hud()}
 function pbCheck(m){const k=G.cat+G.ev,o=S.pb[k],lo=EV[G.ev].k=='race';if(m==null||(windy(G.ev)&&G.wind>2&&G.m!='comb'))return'';if(o==null||(lo?m<o:m>o)){S.pb[k]=m;const w=EV[G.ev].wr?.[G.cat];return w&&(lo?m<w:m>w)?'Supera el récord mundial.':'Nueva marca personal.'}return''}
@@ -558,19 +629,19 @@ function finish(){
  if(G.K?.t=='tr')return trained();mode='res';const e=EV[G.ev],m=A.mark,note=pbCheck(m);let next='Siguiente intento',end=false,extra='';
  if(e.k=='vert'){G.tot++;const h=G.hs[G.hx];G.log.push([h,m!=null]);if(m!=null){G.clr=h;G.lastF=G.fails;G.fails=0;if(G.hx<G.hs.length-1)G.hx++;else end=true;next='Siguiente altura'}else{G.fails++;if(G.fails>=3){if(G.m=='prac')G.fails=0;else end=true}}
   extra=G.m=='prac'?own():''}
- else{G.att.push(m);if(G.m!='prac'){if(e.k=='race'||G.att.length>=nTry())end=true;else if(G.m=='comp'&&G.att.length==3&&table().findIndex(r=>r.me)>7){end=true;G.cut=1}}
+ else{G.att.push(m);if(G.m!='prac'){if(e.k=='race'||G.att.length>=nTry())end=true;else if(qual()&&m!=null&&m>=qm())end=true;else if(G.m=='comp'&&!qual()&&G.att.length==3&&table().findIndex(r=>r.me)>7){end=true;G.cut=1}}
   if(e.k!='race')extra='<div class="tries">'+G.att.slice(-6).map(v=>`<i class="${v!=null&&v==best()?'best':''}">${fmt(G.ev,v)}</i>`).join('')+'</div>'}
  const w=windy(G.ev)&&G.m!='comb'&&m!=null||e.k=='jump'&&m!=null?'Viento '+wnd(G.wind)+(G.wind>2?', no vale como récord personal. ':'. '):'';
- const tip=m!=null||A.f?(A.r!=null?`Ritmo ${Math.round(A.r*100)} %, ${e.gauge.toLowerCase()} ${Math.round(A.ang)}${G.ev=='pole'?' %':'°'}${A.gap&&(e.k=='jump'||e.k=='jav')?', a '+Math.round(A.gap*100)+' cm de la línea':''}.${Math.abs(A.lk)>.007?(A.lk>0?' Buenas sensaciones: +':' Piernas pesadas: −')+(Math.abs(A.lk)*100).toFixed(1).replace('.',',')+' %.':''}`:e.k=='race'?`Ritmo ${Math.round(rq()*100)} %.`:''):'';
+ const tip=m!=null||A.f?(A.r!=null?`${A.Q!=null?'<b>Técnica '+Math.round(A.Q*100)+' %.</b> ':''}Ritmo ${Math.round(A.r*100)} %, ${e.gauge.toLowerCase()} ${Math.round(A.ang)}${G.ev=='pole'?' %':'°'}${A.gap&&(e.k=='jump'||e.k=='jav')?', a '+Math.round(A.gap*100)+' cm de la línea':''}.${Math.abs(A.lk)>.0025?(A.lk>0?' Buenas sensaciones: +':' Piernas pesadas: −')+(Math.abs(A.lk)*100).toFixed(1).replace('.',',')+' %.':''}`:e.k=='race'?`<b>Técnica ${Math.round(rq()*100)} %.</b>`:''):'';
  const done=end?(G.m=='comb'?closeEv():null):null;
- if(!end){G.wind=newWind()}else if(G.m!='comb'){G.end=1;if(G.m=='comp')adv(pos(table()),best()==null,best())}keep();hud();
- const pv=G.m=='comb'?prov():null,tb=pv?pv.low:G.m=='comp'?(end&&!G.hs?'':rows(table())):'';
+ if(!end){G.wind=newWind()}else if(G.m!='comb'){G.end=1;if(G.m=='comp'){if(!last())roundEnd();if(!G.rw?.ok)adv(G.rw?G.rw.p:pos(table()),best()==null,best())}}keep();hud();
+ const pv=G.m=='comb'?prov():null,tb=pv?pv.low:G.m=='comp'?(end&&(!G.hs||G.rw)?'':rows(table())):'';
  sheet(`<div class="big">${m==null&&e.k=='vert'?(A.why.startsWith('Nulo')?'Nulo':'Derribo'):fmt(G.ev,m)}</div><p>${m==null?(w=>w[0].toUpperCase()+w.slice(1))(A.why.replace('Nulo: ',''))+'. ':''}${note?'<b>'+note+'</b> ':''}${w}${tip}</p>${done!=null?'<p>'+(best()!=null?'Mejor marca: '+fmt(G.ev,e.k=='race'?m:best())+'. ':'')+'<b>'+done+' puntos</b></p>':''}${pv?pv.top:''}${extra}
  <div class="row"><button class="go" data-a="${end?(G.m=='comb'?'cnext':'final'):'pre'}">${end?'Ver clasificación':next}</button></div>${tb}`)}
 const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt()+';'),me=()=>G.K?esc(G.K.name):'Tú';
 // decatlón y heptatlón: marcas de los rivales en la prueba en curso. Salen de los puntos previstos y después los puntos se ajustan a la marca
-function cser(){const i=G.ci,ev=G.ev,e=EV[ev];if(G.cs?.i==i)return G.cs.r;const[a,b,k]=CMB[G.cat].p[ev];
- const R=G.riv.map(v=>{const z=Math.max(0,v.l[i]||0),d=(z/a)**(1/k);let m=z?e.k=='race'?b-d:e.k=='jump'||e.k=='vert'?(b+d)/100:b+d:null,o={n:v.n};
+function cser(){const i=G.ci,ev=G.ev,e=EV[ev];if(G.cs?.i==i)return G.cs.r;
+ const R=G.riv.map(v=>{const z=Math.max(0,v.l[i]||0);let m=z?inv(G.cat,ev,z):null,o={n:v.n};
   if(m!=null&&G.hs){let j=0;G.hs.forEach((h,q)=>{if(Math.abs(h-m)<Math.abs(G.hs[j]-m))j=q});m=G.hs[j];o.c=vcard(j+1)}else if(G.hs)o.c=vcard(0);
   else{if(m!=null)m=r2(m);const w=Math.random()*3|0;o.l=e.k=='race'?[m]:[0,1,2].map(j=>m==null?null:j==w?m:Math.random()<.2?null:r2(m*(1-rnd(.004,.06))))}
   v.l[i]=pts(G.cat,ev,m);return o});
@@ -608,12 +679,16 @@ const BACK='<button class="go" data-a="menu">Seguir con la carrera</button>';
 // los tres primeros pasan al campeonato siguiente; si no, se vuelve al Nacional. S.q guarda la plaza conseguida por prueba
 function adv(p,none,m){if(G.K||G.adv)return;const k=G.cat+(G.m=='comb'?'comb':G.ev),B=(S.b??={})[k]??=[],o=B[G.lv];
  // mejor resultado en cada campeonato: manda el puesto y, a igual puesto, la marca
- if(!none&&(!o||p<o[0]||p==o[0]&&(low(k.slice(1))?m<o[1]:m>o[1])))B[G.lv]=[p,m];
+ if(!none&&(!o||p<o[0]||p==o[0]&&(low(k.slice(1))?m<o[1]:m>o[1])))B[G.lv]=[p,m,G.rw?G.rn[G.rd]:''];
  const ok=!none&&p<3;S.q??={};if(ok&&G.lv<2)S.q[k]=G.lv+1;else delete S.q[k];
  G.adv={up:ok&&G.lv<2,t:G.lv==2?(ok&&!p?(G.cat?'¡Campeona':'¡Campeón')+' del mundo!':'Fin del recorrido en el Mundial.'):ok?(G.cat?'¡Clasificada':'¡Clasificado')+' para el '+LV[G.lv+1]+'!':'Solo pasan los tres primeros. Vuelves al Nacional.'};save()}
 const advMsg=()=>G.adv?'<p class="msg">'+G.adv.t+'</p>':'',advBtn=()=>G.K?BACK:(G.adv?.up?'<button class="go" data-a="up">Ir al '+LV[G.lv+1]+'</button>':'<button class="go" data-a="again">Empezar en el Nacional</button>')+'<button data-a="menu">Elegir prueba</button>';
 const place=p=>['Oro','Plata','Bronce'][p]||(p+1)+'.º puesto';
-function final(){mode='res';const t=table(),p=pos(t),tie=t.find(r=>r.me).tie,none=best()==null,kr=G.K?result(p,best()):'';if(!none&&p<3)crowd(.5,3);
+const fem=t=>G.cat?t.replace('ado','ada'):t;
+function roundSheet(){const w=G.rw,none=best()==null,nx1=G.rn[G.rd+1].toLowerCase(),mk=r=>(r.b==null?'Sin marca':fmt(G.ev,r.b).replace(' ','\u00a0'))+(r.q?'\u00a0<b>'+r.q+'</b>':''),kr=G.K&&!w.ok?result(w.p,best()):'';if(w.ok)crowd(.3,2);
+ const why=w.ok?w.how=='Q'?low(G.ev)?'Pasas por puesto en tu serie.':'Pasas directo por marca.':low(G.ev)?'Pasas por tiempos.':'Pasas entre los doce primeros.':none?'Sin marca no hay clasificación.':'Terminas en el puesto '+(w.p+1)+'.º del '+['Nacional','Europeo','Mundial'][G.lv]+'.';
+ sheet(`<div class="big" style="font-size:clamp(34px,10.5vw,56px)">${w.ok?fem('¡Clasificado!'):fem('Eliminado')}</div><p>${EV[G.ev].n}, ${G.rn[G.rd].toLowerCase()} del ${LV[G.lv]}. ${none?'':'Tu marca: '+fmt(G.ev,best())+'. '}${why}</p>${kr}${w.ok?'':advMsg()}<div class="row">${w.ok?`<button class="go" data-a="rnd">Ir a la ${nx1}</button>`:advBtn()}</div>${w.rest?'<h2 class="ph">Tu serie</h2>':''}${rows0(w.t,mk)}${w.rest?'<h2 class="ph">'+'Pasan de las otras series</h2>'+rows0(w.rest,mk):''}<p class="key">Q: clasificación directa. q: ${low(G.ev)?'por tiempos':'entre los doce primeros'}.</p>`)}
+function final(){if(G.rw)return roundSheet();mode='res';const t=table(),p=pos(t),tie=t.find(r=>r.me).tie,none=best()==null,kr=G.K?result(p,best()):'';if(!none&&p<3)crowd(.5,3);
  const wr=EV[G.ev].wr[G.cat],beat=!none&&(low(G.ev)?best()<wr:best()>wr);
  sheet(`<div class="big">${none?'Sin marca':place(p)+(tie?p==1?' compartida':' compartido':'')}</div><p>${G.cut?'Solo los ocho primeros tienen mejora tras el tercer intento. ':''}${EV[G.ev].n}, ${G.K?.t=='ctl'?'control de clasificación':'nivel '+LV[G.lv].toLowerCase()}.${beat?' Mejor que el récord mundial real.':''}${versus(G.ev,best())}</p>${kr}${advMsg()}<div class="row">${advBtn()}</div>${rows(t)}`)}
 function closeEv(){const e=EV[G.ev],m=e.k=='race'?G.att[0]:best(),p=pts(G.cat,G.ev,m);G.pts.push(p);G.mk.push(m);G.wait=1;return p}
@@ -621,7 +696,7 @@ function cnext(){mode='res';const L=CMB[G.cat].l,n=G.pts.length,sum=l=>l.slice(0
  if(fin){const k=G.cat+'comb';if(!S.pb[k]||mine>S.pb[k]){S.pb[k]=mine;msg=' Nueva marca personal.'}msg+=versus('comb',mine);G.end=1;keep();if(p<3)crowd(.5,3);if(G.K)kr=result(p,mine);else{adv(p,!mine,mine);kr=advMsg()}}
  sheet(`<h2>${fin?place(p)+' en '+CMB[G.cat].n.toLowerCase():'Tras '+n+' de '+L.length+' pruebas'}</h2><p class="big">${mine} puntos</p><p>${msg}</p>${kr}<div class="tries">${G.pts.map((v,i)=>`<i>${EV[L[i]].n} ${G.mk[i]==null?'sin marca':fmt(L[i],G.mk[i])}, ${v}</i>`).join('')}</div>
  <div class="row">${fin?advBtn():`<button class="go" data-a="cgo">${n==(G.cat?4:5)?'Segundo día: ':'Siguiente: '}${EV[L[n]].n}</button>`}</div>${rows(t,r=>r.b)}`)}
-const ACT={go,pre,final,cnext,menu:toMenu,up(){S.lv=G.lv+1;start(G.m,G.ev)},again(){S.lv=0;start(G.m,G.ev)},pass(){G.hx++;pre()},low(){G.hx--;G.fails=0;pre()},cgo(){G.wait=0;G.ci++;setEv(CMB[G.cat].l[G.ci]);pre()}};
+const ACT={go,pre,final,cnext,rnd(){G.pool=G.rw.pool;G.rd++;delete G.rw;delete G.end;delete G.cut;setEv(G.ev);round();pre()},menu:toMenu,up(){S.lv=G.lv+1;start(G.m,G.ev)},again(){S.lv=0;start(G.m,G.ev)},pass(){G.hx++;pre()},low(){G.hx--;G.fails=0;pre()},cgo(){G.wait=0;G.ci++;setEv(CMB[G.cat].l[G.ci]);pre()}};
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a]()});
 function toMenu(){if(G)keep();A=null;if(G?.K)return career();mode='menu';$('game').hidden=true;$('menu').hidden=false;menu();$('menu').scrollTop=top0}
 $('quit').onclick=toMenu;$('snd').onclick=()=>{S.snd=S.snd?0:1;save();hud();wake()};
@@ -725,8 +800,8 @@ function level(ev){
  const pr=!cb&&S.md,at=S.q?.[q+ev]||0;
  $('lb').innerHTML=(cb?'':'<div class="seg" id="smd" role="group" aria-label="Modo"></div>')+(pr?'<p style="margin-top:14px">Intentos libres, sin rivales.</p><button class="go wide" id="lgo">Entrenar</button>'
   :`<div class="road" style="margin-top:14px">${LV.map((n,i)=>{const g=ref(i,ev,q)[0];return`<div class="${i<at?'ok':i==at?'on':''}"><b>${n}</b>${i<at?'Superado':CH[i]+'<br>Oro '+(real(i,ev,q)?'':'estimado ')+f(g)}</div>`}).join('')}</div>
-  <h2>Tu mejor resultado</h2><table id="lbest">${LV.map((n,i)=>{const b=S.b?.[q+ev]?.[i];return`<tr><td>${n}</td><td>${b?place(b[0]):'Sin resultado'}</td><td>${b?f(b[1]):'–'}</td></tr>`}).join('')}</table>
-  <p style="margin-top:12px">Empiezas en el Nacional. Los tres primeros van al Europeo y los tres primeros del Europeo, al Mundial. Si no te clasificas, vuelves al Nacional.</p><button class="go wide" id="lgo">${at?'Competir en el '+LV[at]:'Empezar en el Nacional'}</button>`);
+  <h2>Tu mejor resultado</h2><table id="lbest">${LV.map((n,i)=>{const b=S.b?.[q+ev]?.[i];return`<tr><td>${n}</td><td>${b?place(b[0])+(b[2]?' <small>('+b[2].toLowerCase()+')</small>':''):'Sin resultado'}</td><td>${b?f(b[1]):'–'}</td></tr>`}).join('')}</table>
+  <p style="margin-top:12px">Empiezas en el Nacional. Los tres primeros van al Europeo y los tres primeros del Europeo, al Mundial. Si no te clasificas, vuelves al Nacional.</p><p style="margin-top:8px">${cb?'':low(ev)?'Rondas: semifinal y final en el Nacional; eliminatoria, semifinal y final en el Europeo y el Mundial.':'En el Europeo y el Mundial hay calificación: tres intentos para hacer la marca exigida o quedar entre los doce primeros.'}</p><p style="margin-top:8px">Tu nivel es el mismo en los tres: con un 98 % de técnica igualas el récord mundial. Lo que cambia son los rivales.</p><button class="go wide" id="lgo">${at?'Competir en el '+LV[at]:'Empezar en el Nacional'}</button>`);
  if(!cb)seg('smd',['Competición','Entrenar'],'md',()=>level(ev));
  if(nw)$('lvl').scrollTop=0;
  $('lgo').onclick=()=>{S.lv=pr?0:at;save();start(cb?'comb':pr?'prac':'comp',ev)}}
@@ -738,7 +813,7 @@ function menu(){
  $('runs').innerHTML=runs.map(card).join('');$('evs').innerHTML=FIELD.map(card).join('');
  [...runs,...FIELD].forEach(k=>{const b=$('e-'+k);icon(b.firstChild,k);b.onclick=()=>level(k)});
  $('cmb').innerHTML=`<button id="e-comb"><span><b>${C.n}</b>${C.l.map(k=>EV[k].n).join(', ')}.<br>${S.pb[q+'comb']?'Tu marca '+S.pb[q+'comb']+' puntos. ':''}Récord mundial ${C.wr} puntos.</span></button>`;$('e-comb').onclick=()=>level('comb');
- const r=$('res');r.hidden=!S.cur;if(S.cur){const n=S.cur;r.textContent='Continuar: '+(n.m=='comb'?CMB[n.cat].n+', prueba '+Math.min(CMB[n.cat].l.length,n.pts.length+1):EV[n.ev].n)+' ('+LV[n.lv].toLowerCase()+')';r.onclick=()=>{wake();G=S.cur;open();if(G.wait)cnext()}}
+ const r=$('res');r.hidden=!S.cur;if(S.cur){const n=S.cur;r.textContent='Continuar: '+(n.m=='comb'?CMB[n.cat].n+', prueba '+Math.min(CMB[n.cat].l.length,n.pts.length+1):EV[n.ev].n)+' ('+LV[n.lv].toLowerCase()+(n.rn?.length>1?', '+n.rn[n.rd].toLowerCase():'')+')';r.onclick=()=>{wake();G=S.cur;if(G.rw){$('menu').hidden=true;$('game').hidden=false;newAtt();size();hud();final()}else{open();if(G.wait)cnext()}}}
  const k=S.car;$('goc').innerHTML='Modo carrera<small>'+(k?esc(k.name)+', '+evName(k)+'. Temporada '+k.yr+', '+stage(k):'Entrena, consigue la mínima y llega al Mundial')+'</small>';
  if(calm)hero(.55)}
 function hero(k){fit($('hc'));gy=H-34;cam.s=Math.min(H/4.2,W/5.6);cam.cx=W>620?.68:.42;cam.x=0;sky(gy-34,0,96);ground('high');mats(.35,3.2,.7);const f=bar(0,1.62,0);
@@ -752,6 +827,6 @@ function loop(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=performance.now(
  else if(A){size();if(mode=='play')step(dt);if(A){camGoal(1-Math.exp(-dt*(A.e.k=='spin'||A.e.k=='jav'?16:7)));draw()}}
  requestAnimationFrame(loop)}
 menu();requestAnimationFrame(loop);restore();
-self.__t={table,gtable,cser,setEv,go,rivs,field,DIST,vrow,vtable,card,GUEST,kTop,minOf,power,get S(){return S},career,CAST,form,ref,top,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
+self.__t={squad,QM,EXT,M,Mc,scale,table,gtable,cser,setEv,go,rivs,field,DIST,vrow,vtable,card,GUEST,kTop,minOf,power,get S(){return S},career,CAST,form,ref,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
 }
 </script></body></html>
