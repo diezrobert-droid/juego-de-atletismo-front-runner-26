@@ -69,3 +69,5 @@ Cada atleta tiene una tarjeta con una casilla por altura (`vcard`, `mine`). `vta
 ## Clasificación provisional en combinadas
 
 Tras cada intento de decatlón o heptatlón, `prov` muestra la clasificación de la prueba y la general. `cser` da a cada rival sus intentos y ajusta sus puntos a la marca; `gtable` suma los puntos de la mejor marca actual.
+
+La longitud de combinadas lleva un extra de marca por nivel (en `rel`) y más margen de ángulo, para que puntúe como las demás pruebas.
