@@ -62,6 +62,8 @@ Cada prueba tiene su temporada (`S.se`), en este orden: Mitin de Madrid, España
 
 Cada prueba pasa por siete de los 14 mítines reales (`dls`), repartidos por el calendario y con preferencia por los que la tuvieron en 2026. Los rivales se turnan (`meetSquad`): salen de un grupo de hasta 20, cada uno corre cuatro mítines como máximo y casi nunca dos seguidos.
 
+Al acabar la final de un campeonato, `ceremony` enseña el podio con los tres primeros y sus banderas antes de la clasificación. Los mítines no tienen ceremonia. Las banderas son dibujos simplificados.
+
 Cada mitin reparte 8-7-6-5-4-3-2-1 puntos (`stand` hace la general). Los ocho primeros van a la final, que decide el título. Si el jugador salta un mitin, `sim` lo simula sin él. Si no se clasifica, puede entrar en la final como invitado.
 
 ## Nulos en altura y pértiga
