@@ -76,7 +76,6 @@ tr.me{background:var(--sun)}tr.cut{opacity:.55}
 .cb ul{margin:0;padding-left:20px;font-size:15px}.cb .quiet{background:none;text-decoration:underline;font-size:16px;padding:6px 0}
 @media(hover:none){#pads small{display:none}}
 @media(max-height:520px){#pads button{height:66px;font-size:21px}#pads small{display:none}#sheet{max-height:84%}}
-.lv{display:block;width:100%;text-align:left;padding:14px 18px;border-radius:14px;margin-top:12px;font-size:28px;line-height:1.1;background:var(--sun)}.lv small{display:block;font:600 15px/1.35 Saira,sans-serif;margin-top:3px}
 #lb .seg{display:inline-flex}#lb .seg button{color:#fff}#lb .seg{background:var(--ink)}#lb .seg button[aria-pressed=true]{color:var(--ink)}
 </style></head><body>
 <div id="menu">
@@ -510,7 +509,7 @@ function finish(){
  const w=windy(G.ev)&&G.m!='comb'&&m!=null||e.k=='jump'&&m!=null?'Viento '+wnd(G.wind)+(G.wind>2?', no vale como récord personal. ':'. '):'';
  const tip=m!=null||A.f?(A.r!=null?`Ritmo ${Math.round(A.r*100)} %, ${e.gauge.toLowerCase()} ${Math.round(A.ang)}${G.ev=='pole'?' %':'°'}${A.gap&&(e.k=='jump'||e.k=='jav')?', a '+Math.round(A.gap*100)+' cm de la línea':''}.${Math.abs(A.lk)>.007?(A.lk>0?' Buenas sensaciones: +':' Piernas pesadas: −')+(Math.abs(A.lk)*100).toFixed(1).replace('.',',')+' %.':''}`:e.k=='race'?`Ritmo ${Math.round(rq()*100)} %.`:''):'';
  const done=end?(G.m=='comb'?closeEv():null):null;
- if(!end){G.wind=newWind()}else if(G.m!='comb')G.end=1;keep();hud();
+ if(!end){G.wind=newWind()}else if(G.m!='comb'){G.end=1;if(G.m=='comp')adv(table().findIndex(r=>r.me),best()==null)}keep();hud();
  const tb=G.m=='comp'?(end?'':rows(table())):'';
  sheet(`<div class="big">${m==null&&e.k=='vert'?(A.why.startsWith('Nulo')?'Nulo':'Derribo'):fmt(G.ev,m)}</div><p>${m==null?(w=>w[0].toUpperCase()+w.slice(1))(A.why.replace('Nulo: ',''))+'. ':''}${note?'<b>'+note+'</b> ':''}${w}${tip}</p>${done!=null?'<p>'+(best()!=null?'Mejor marca: '+fmt(G.ev,e.k=='race'?m:best())+'. ':'')+'<b>'+done+' puntos</b></p>':''}${extra}
  <div class="row"><button class="go" data-a="${end?(G.m=='comb'?'cnext':'final'):'pre'}">${end?'Ver clasificación':next}</button></div>${tb}`)}
@@ -525,16 +524,20 @@ const rows=(t,f=v=>v.b==null?'Sin marca':fmt(G.ev,v.b))=>'<table>'+t.map((r,i)=>
 const VAL={pole:[5.5,4.35],long:[8.19,6.62],triple:[0,13.36],shot:[19.07,16.89]};
 const versus=(ev,m)=>{if(G.K?.t=='ctl'||m==null||!real(G.lv,ev,G.cat))return'';const q=ref(G.lv,ev,G.cat),f=v=>ev=='comb'?v+' puntos':fmt(ev,v);return` En ${CH[G.lv]} el oro fue ${f(q[0])}${(low(ev)?m<q[0]:m>q[0])?': tu marca lo habría ganado':''}.${G.lv==0&&VAL[ev]?.[G.cat]?' En pista cubierta, en Valencia, '+f(VAL[ev][G.cat])+'.':''}`};
 const BACK='<button class="go" data-a="menu">Seguir con la carrera</button>';
+// los tres primeros pasan al campeonato siguiente; si no, se vuelve al Nacional. S.q guarda la plaza conseguida por prueba
+function adv(p,none){if(G.K||G.adv)return;const k=G.cat+(G.m=='comb'?'comb':G.ev),ok=!none&&p<3;S.q??={};if(ok&&G.lv<2)S.q[k]=G.lv+1;else delete S.q[k];
+ G.adv={up:ok&&G.lv<2,t:G.lv==2?(ok&&!p?(G.cat?'¡Campeona':'¡Campeón')+' del mundo!':'Fin del recorrido en el Mundial.'):ok?(G.cat?'¡Clasificada':'¡Clasificado')+' para el '+LV[G.lv+1]+'!':'Solo pasan los tres primeros. Vuelves al Nacional.'};save()}
+const advMsg=()=>G.adv?'<p class="msg">'+G.adv.t+'</p>':'',advBtn=()=>G.K?BACK:(G.adv?.up?'<button class="go" data-a="up">Ir al '+LV[G.lv+1]+'</button>':'<button class="go" data-a="again">Empezar en el Nacional</button>')+'<button data-a="menu">Elegir prueba</button>';
 const place=p=>['Oro','Plata','Bronce'][p]||(p+1)+'.º puesto';
 function final(){mode='res';const t=table(),p=t.findIndex(r=>r.me),none=best()==null,kr=G.K?result(p,best()):'';if(!none&&p<3)crowd(.5,3);
  const wr=EV[G.ev].wr[G.cat],beat=!none&&(low(G.ev)?best()<wr:best()>wr);
- sheet(`<div class="big">${none?'Sin marca':place(p)}</div><p>${G.cut?'Solo los ocho primeros tienen mejora tras el tercer intento. ':''}${EV[G.ev].n}, ${G.K?.t=='ctl'?'control de clasificación':'nivel '+LV[G.lv].toLowerCase()}.${beat?' Mejor que el récord mundial real.':''}${versus(G.ev,best())}</p>${kr}<div class="row">${G.K?BACK:'<button class="go" data-a="again">Repetir</button><button data-a="lvl">Otro nivel</button><button data-a="menu">Elegir prueba</button>'}</div>${rows(t)}`)}
+ sheet(`<div class="big">${none?'Sin marca':place(p)}</div><p>${G.cut?'Solo los ocho primeros tienen mejora tras el tercer intento. ':''}${EV[G.ev].n}, ${G.K?.t=='ctl'?'control de clasificación':'nivel '+LV[G.lv].toLowerCase()}.${beat?' Mejor que el récord mundial real.':''}${versus(G.ev,best())}</p>${kr}${advMsg()}<div class="row">${advBtn()}</div>${rows(t)}`)}
 function closeEv(){const e=EV[G.ev],m=e.k=='race'?G.att[0]:best(),p=pts(G.cat,G.ev,m);G.pts.push(p);G.mk.push(m);G.wait=1;return p}
 function cnext(){mode='res';const L=CMB[G.cat].l,n=G.pts.length,sum=l=>l.slice(0,n).reduce((a,b)=>a+b,0),mine=sum(G.pts),t=[...G.riv.map(r=>({n:r.n,b:sum(r.l)})),{n:me(),me:1,b:mine}].sort((a,b)=>b.b-a.b),p=t.findIndex(r=>r.me),fin=n>=L.length;let msg='',kr='';
- if(fin){const k=G.cat+'comb';if(!S.pb[k]||mine>S.pb[k]){S.pb[k]=mine;msg=' Nueva marca personal.'}msg+=versus('comb',mine);G.end=1;keep();if(p<3)crowd(.5,3);if(G.K)kr=result(p,mine)}
+ if(fin){const k=G.cat+'comb';if(!S.pb[k]||mine>S.pb[k]){S.pb[k]=mine;msg=' Nueva marca personal.'}msg+=versus('comb',mine);G.end=1;keep();if(p<3)crowd(.5,3);if(G.K)kr=result(p,mine);else{adv(p,!mine);kr=advMsg()}}
  sheet(`<h2>${fin?place(p)+' en '+CMB[G.cat].n.toLowerCase():'Tras '+n+' de '+L.length+' pruebas'}</h2><p class="big">${mine} puntos</p><p>${msg}</p>${kr}<div class="tries">${G.pts.map((v,i)=>`<i>${EV[L[i]].n} ${G.mk[i]==null?'sin marca':fmt(L[i],G.mk[i])}, ${v}</i>`).join('')}</div>
- <div class="row">${fin?G.K?BACK:'<button class="go" data-a="again">Repetir</button><button data-a="lvl">Otro nivel</button><button data-a="menu">Volver al inicio</button>':`<button class="go" data-a="cgo">${n==(G.cat?4:5)?'Segundo día: ':'Siguiente: '}${EV[L[n]].n}</button>`}</div>${rows(t,r=>r.b)}`)}
-const ACT={go,pre,final,cnext,menu:toMenu,lvl(){const e=G.m=='comb'?'comb':G.ev;keep();level(e)},again:()=>start(G.m,G.ev),pass(){G.hx++;pre()},low(){G.hx--;G.fails=0;pre()},cgo(){G.wait=0;G.ci++;setEv(CMB[G.cat].l[G.ci]);pre()}};
+ <div class="row">${fin?advBtn():`<button class="go" data-a="cgo">${n==(G.cat?4:5)?'Segundo día: ':'Siguiente: '}${EV[L[n]].n}</button>`}</div>${rows(t,r=>r.b)}`)}
+const ACT={go,pre,final,cnext,menu:toMenu,up(){S.lv=G.lv+1;start(G.m,G.ev)},again(){S.lv=0;start(G.m,G.ev)},pass(){G.hx++;pre()},low(){G.hx--;G.fails=0;pre()},cgo(){G.wait=0;G.ci++;setEv(CMB[G.cat].l[G.ci]);pre()}};
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a]()});
 function toMenu(){if(G)keep();A=null;if(G?.K)return career();mode='menu';$('game').hidden=true;$('menu').hidden=false;menu();$('menu').scrollTop=top0}
 $('quit').onclick=toMenu;$('snd').onclick=()=>{S.snd=S.snd?0:1;save();hud();wake()};
@@ -567,7 +570,7 @@ function career(){
  else act=`<h2>${L==1?'Última semana':'Quedan '+L+' semanas'} para el ${PH[k.ph][1]}</h2>`+[['vel','Velocidad','Series de ritmo en la recta'],['fue','Fuerza','Multisaltos con vallas'],['tec','Técnica',k.ev=='comb'?'Un intento de una de tus pruebas':'Un intento de '+evName(k).toLowerCase()]].map(([a,t,d])=>`<div class="tr"><div><b>${t}</b><span>${d}</span></div><button data-c="quick" data-v="${a}" aria-label="${t}, sesión rápida">Rápida</button><button class="go" data-c="train" data-v="${a}" aria-label="${t}, entrenar">Entrenar</button></div>`).join('')
   +`<div class="tr"><div><b>Descanso</b><span>Recupera 45 de energía</span></div><button data-c="rest">Descansar</button></div>`
   +(k.ph=='base'?`<div class="tr"><div><b>Control</b><span>${k.min?'Ya tienes la mínima. Sirve para probarte':'Compite para lograr la mínima de '+kf(k,min)}</span></div><button class="${k.min?'':'go'}" data-c="ctl">Competir</button></div>`:'');
- $('cb').innerHTML=`<div class="road">${step('base','Nacional',k.min?'Clasificado':'Mínima '+kf(k,min))}${step('eur','Europeo','Los 2 primeros del Nacional')}${step('mun','Mundial','Los 3 primeros del Europeo')}</div>
+ $('cb').innerHTML=`<div class="road">${step('base','Nacional',k.min?'Clasificado':'Mínima '+kf(k,min))}${step('eur','Europeo','Los 3 primeros del Nacional')}${step('mun','Mundial','Los 3 primeros del Europeo')}</div>
   ${k.msg?`<p class="msg">${k.msg}</p>`:''}${act}
   <h2>Tu estado</h2>${at('Velocidad',k.vel)}${at('Fuerza',k.fue)}${at('Técnica',k.tec)}${at('Energía',k.en,'en')}
   <p>Velocidad y fuerza suben tu techo; la técnica da más margen al ritmo y al ángulo. Con menos de 30 de energía entrenas a la mitad.${best}</p>
@@ -588,9 +591,9 @@ function trained(){ // fin de una sesión jugada
 function result(p,m){ // aplica una sola vez el resultado de un control o campeonato
  const k=S.car;if(G.fin)return G.note;G.fin=1;const t=G.K.t,none=m==null||m===0;let n='';const up=(a,b)=>k.ev!='comb'&&low(k.ev)?a<=b:a>=b;if(!none&&(k.pb==null||up(m,k.pb)))k.pb=m;
  if(t=='ctl'){k.en=cap(k.en-(k.ev=='comb'?30:18));k.wk++;const mn=minOf(k.ev,k.cat);if(!none&&up(m,mn)){n=k.min?'Mínima confirmada.':'¡Mínima conseguida! Estarás en el Nacional.';k.min=1}else n=k.min?'Ya tenías la mínima.':'Te falta la mínima de '+kf(k,mn)+'.'}
- else{k[t]=none?-1:p;k.en=cap(k.en-25);const go=!none&&(t=='nac'?p<2:t=='eur'&&p<3);
+ else{k[t]=none?-1:p;k.en=cap(k.en-25);const go=!none&&(t!='mun'&&p<3);
   if(go){k.ph=t=='nac'?'eur':'mun';k.wk=1;n='¡Clasificado para el '+(t=='nac'?'Europeo':'Mundial')+'!'}
-  else{k.ph='fin';n=t=='mun'?(!none&&p==0?'¡Campeón del mundo! Has llegado a lo más alto.':'Fin de la temporada en el Mundial.'):'Fin de la temporada: solo pasan los '+(t=='nac'?'dos':'tres')+' primeros.';if(k.cat)n=n.replace('Campeón','Campeona')}
+  else{k.ph='fin';n=t=='mun'?(!none&&p==0?'¡Campeón del mundo! Has llegado a lo más alto.':'Fin de la temporada en el Mundial.'):'Fin de la temporada: solo pasan los tres primeros.';if(k.cat)n=n.replace('Campeón','Campeona')}
   if(k.cat)n=n.replace('Clasificado','Clasificada')}
  k.msg=n;G.note='<p class="msg">'+n+'</p>';keep();return G.note}
 const CA={
@@ -630,14 +633,17 @@ function icon(cv,ev,cat=S.cat){fit(cv);const s=54,g=H-14,x=W/2,o={w:cat};c.fillS
  if(ev=='hammer'){h=fig(x-24,g,s,[0,-16,95,97,92,96,22,-6,-14,-22],o);line(h.hr,[h.hr[0]+52,h.hr[1]-16],3,'#0b2e36');impl('shot',h.hr[0]+52,h.hr[1]-16,0,95)}
  if(ev=='jav'){h=fig(x,g,s,[...P.load.slice(0,6),-25,-60,48,10],o);impl('jav',h.hr[0]+6,h.hr[1],.4,46)}}
 const seg=(id,l,k,f=menu)=>{$(id).innerHTML=l.map((t,i)=>`<button id="${id}${i}" aria-pressed="${S[k]==i}">${t}</button>`).join('');l.forEach((t,i)=>$(id+i).onclick=()=>{S[k]=i;save();f();$(id+i).focus()})};
-// dentro de la prueba se elige el nivel
+// pantalla de cada prueba: recorrido Nacional, Europeo, Mundial
 let pick=null,top0=0;
 function level(ev){
  if(mode=='menu')top0=$('menu').scrollTop;pick=ev;mode='level';A=null;G=null;$('menu').hidden=$('game').hidden=true;$('lvl').hidden=false;const q=S.cat,cb=ev=='comb',f=v=>cb?v+' puntos':fmt(ev,v),pb=S.pb[q+ev];
  $('lh').textContent=cb?CMB[q].n:EV[ev].n;$('lp').textContent=['Hombres','Mujeres'][q]+'. '+(pb?'Tu marca: '+f(pb)+'.':'Sin marca aún.');icon($('lc'),cb?'jav':ev,q);
- const pr=!cb&&S.md;$('lb').innerHTML=(cb?'':'<div class="seg" id="smd" role="group" aria-label="Modo"></div>')+'<h2>Elige el nivel</h2>'+LV.map((n,i)=>{const m=ref(i,ev,q);return`<button class="lv" id="lv${i}">${n}<small>${CH[i]}. ${real(i,ev,q)?'Oro: '+f(m[0]):'Oro estimado: '+f(m[0])}</small></button>`}).join('')+(pr?'<p style="margin-top:12px">Intentos libres, sin rivales. El nivel marca la exigencia.</p>':'');
+ const pr=!cb&&S.md,at=S.q?.[q+ev]||0;
+ $('lb').innerHTML=(cb?'':'<div class="seg" id="smd" role="group" aria-label="Modo"></div>')+(pr?'<p style="margin-top:14px">Intentos libres, sin rivales.</p><button class="go wide" id="lgo">Entrenar</button>'
+  :`<div class="road" style="margin-top:14px">${LV.map((n,i)=>{const g=ref(i,ev,q)[0];return`<div class="${i<at?'ok':i==at?'on':''}"><b>${n}</b>${i<at?'Superado':CH[i]+'<br>Oro '+(real(i,ev,q)?'':'estimado ')+f(g)}</div>`}).join('')}</div>
+  <p style="margin-top:12px">Empiezas en el Nacional. Los tres primeros van al Europeo y los tres primeros del Europeo, al Mundial. Si no te clasificas, vuelves al Nacional.</p><button class="go wide" id="lgo">${at?'Competir en el '+LV[at]:'Empezar en el Nacional'}</button>`);
  if(!cb)seg('smd',['Competición','Entrenar'],'md',()=>level(ev));
- LV.forEach((n,i)=>$('lv'+i).onclick=()=>{S.lv=i;save();start(cb?'comb':pr?'prac':'comp',ev)})}
+ $('lgo').onclick=()=>{S.lv=pr?0:at;save();start(cb?'comb':pr?'prac':'comp',ev)}}
 $('lout').onclick=()=>{$('lvl').hidden=true;$('menu').hidden=false;mode='menu';menu();$('menu').scrollTop=top0};
 function menu(){
  seg('scat',['Hombres','Mujeres'],'cat');

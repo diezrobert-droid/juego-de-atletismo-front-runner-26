@@ -33,7 +33,7 @@ GitHub Actions compila la app para el simulador en cada cambio y guarda una capt
 ## Modo carrera
 
 Diez semanas por temporada para entrenar, descansar o competir en un control y lograr la mínima.
-Los dos primeros del Nacional pasan al Europeo y los tres primeros del Europeo, al Mundial.
+Los tres primeros del Nacional pasan al Europeo y los tres primeros del Europeo, al Mundial.
 Los ajustes están en `www/index.html`: `minOf` (mínimas), `gain` (mejora por sesión) y `kTop` (techo del atleta).
 
 ## Azar
@@ -49,3 +49,7 @@ El 400 m vallas y el 400 m del decatlón se dibujan en el óvalo (`oval`); `mete
 ## Atletas invitados
 
 `GUEST` añade atletas con su propia marca a la final nacional masculina.
+
+## Recorrido por prueba
+
+Fuera del modo carrera, cada prueba empieza en el Nacional; los tres primeros pasan al Europeo y de ahí al Mundial (`adv`, plaza guardada en `S.q`).
