@@ -335,6 +335,28 @@ Fuente: [Wikipedia](https://en.wikipedia.org/wiki/Villa_de_Madrid_Indoor_Meeting
 | Martillo | 70,50 / 62,50 | 70,50 / 65,00 |
 | Jabalina | 70,00 / 51,00 | 74,50 / 52,50 |
 
+## Premios económicos (`PZ`)
+
+Por prueba individual, consultados el 1 de enero de 2027. El juego suma todo en euros a 1 € = 1,16 $ (el cambio con el que ESPN pasó 50.000 € a 58.000 $ en agosto de 2026).
+
+| Competición | 1.º | 2.º | 3.º | Siguientes | Fuente |
+|---|---|---|---|---|---|
+| Mitin de Madrid | 3.000 $ | 1.500 $ (e) | 1.000 $ (e) | 750, 500 y 250 $ (e) | [World Athletics](https://worldathletics.org/competitions/world-athletics-indoor-tour/news/world-athletics-indoor-tour-to-expand-in-2021): mínimo de 7.000 $ por prueba en la categoría oro y 3.000 $ al ganador |
+| Mundial en pista cubierta | 40.000 $ | 20.000 $ | 10.000 $ | 8.000, 6.000 y 4.000 $ | [World Athletics](https://worldathletics.org/competitions/world-athletics-indoor-championships/kujawypomorze26/key-info) |
+| Liga Diamante, mitin | 10.000 $ | 6.000 $ | 4.000 $ | 3.000, 2.500, 2.000, 1.500 y 1.000 $ | [Liga](https://www.diamondleague.com/about/prize-money/) y [bet365](https://news.bet365.com/en-gb/article/diamond-league-prize-money/2026090311565268293) |
+| Liga Diamante, final | 30.000 $ | 12.000 $ | 7.000 $ | 4.000, 2.500, 2.000, 1.500 y 1.000 $ | Las mismas |
+| Juegos de París | 50.000 $ y 94.000 € | 48.000 € | 30.000 € | – | [World Athletics](https://worldathletics.org/news/press-releases/world-athletics-introduces-prize-money-for-olympic-gold-medallists) (dólares) y [El Español](https://www.elespanol.com/deportes/juegos-olimpicos/20240813/dividen-medallistas-espanoles-millones-premios-maria-perez-galardonada/877662679_0.html) (premio español) |
+| Mundial | 70.000 $ | 35.000 $ | 22.000 $ | 16.000, 11.000, 7.000, 6.000 y 5.000 $; 100.000 $ por el récord del mundo | [World Athletics](https://worldathletics.org/competitions/world-athletics-championships/world-athletics-championships-tokyo-2025-7190593/event-info/key-info) |
+| Ultimate | 150.000 $ | 75.000 $ | 40.000 $ | 25.000, 16.000, 14.000, 12.000, 10.000, 9.000 $ y de 8.000 a 2.000 $ hasta el 16.º | [World Athletics](https://worldathletics.org/competitions/world-athletics-ultimate-championship/2026/news/press-releases/500-days-ultimate-championship-finals-rundown-qualified-athletes) y [bet365](https://news.bet365.com/en-gb/article/world-athletics-ultimate-championship-prize-money/2026090720455577887) |
+
+- (e): estimado. El reparto suma los 7.000 $ mínimos.
+- Mundial, 7.º y 8.º: las fuentes leídas solo dan en dólares hasta el sexto. 6.000 y 5.000 $ cuadran con la bolsa oficial: 44 pruebas de 172.000 $ y 5 relevos de 186.000 $ son 8.498.000 $.
+- Ultimate, del 11.º al 15.º: las fuentes dan de 8.000 a 2.000 $ entre el 10.º y el 16.º; se baja de 1.000 en 1.000.
+- Récord del mundo en el Mundial: el extra se cobra si la marca se hace en la final, no en rondas previas.
+- Europeo: [no paga por puesto](https://www.irishtimes.com/sport/athletics/2026/08/17/mark-english-misses-out-on-bonus-money-despite-gold-medal-but-lucrative-races-await/), solo una [corona de oro de 50.000 €](https://wtop.com/news/2026/08/top-performers-at-european-track-and-field-championships-to-each-get-50000-euro-bonus/) a la mejor actuación de cada grupo de pruebas. Como el juego no simula los demás concursos, se da al ganar igualando o mejorando el récord del campeonato de partida.
+- Campeonatos de España: las normas de 2026 mencionan premios económicos, pero no se ha encontrado la cuantía. No se paga nada.
+- La Liga paga más en las pruebas Diamond+ (20.000 $ por mitin y 60.000 $ en la final), que cambian en cada mitin. El juego usa siempre la tarifa normal.
+
 ## Marcas personales de la presentación (`PBR`)
 
 - Españoles: mejor marca con viento legal (hasta +2,0 m/s) de [mundoatletismo.es](https://mundoatletismo.es/ranking/2026/pista/absoluta/hombres/), que publica las listas de la RFEA (datos del 29/12/2026). En pértiga, altura, longitud, triple y peso cuenta también la pista cubierta. Cada marca va con su prueba (`nombre@prueba`).
