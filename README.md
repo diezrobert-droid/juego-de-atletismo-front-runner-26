@@ -37,7 +37,7 @@ Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada in
 
 ## Carreras: números al azar
 
-En todas las carreras salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,42; en vallas, 0,47; en todas las vallas y en 60, 100, 200 y 400 m, 0,04 menos) o menos vale el 100 %; cada centésima de más quita un punto. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
+En todas las carreras salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,40; en vallas, 0,45; en todas las vallas y en 60, 100, 200 y 400 m, 0,04 menos) o menos vale el 100 %; cada centésima de más quita un punto. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
 
 ## Vallas y vuelta a la pista
 
