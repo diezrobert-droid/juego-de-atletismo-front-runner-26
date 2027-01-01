@@ -245,7 +245,7 @@ const wnd=w=>(w>=0?'+':'−')+Math.abs(w).toFixed(1).replace('.',',')+' m/s';
 let S={cat:0,lv:0,md:0,snd:1,pb:{},cur:null,car:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('fdp1')||'{}'))}catch(e){}
 // puesta a cero de récords personales: se aplica una sola vez en cada dispositivo (S.v)
-const reset=()=>{if(S.v>=2)return;S.v=2;S.pb={};S.b={};if(S.car)S.car.pb=null;if(S.cur?.K)S.cur.K.pb=null};
+const reset=()=>{if(S.v>=3)return;S.v=3;S.pb={};S.b={};if(S.car)S.car.pb=null;if(S.cur?.K)S.cur.K.pb=null};
 reset();
 // En la app de iPhone el progreso va además a UserDefaults: iOS puede vaciar localStorage.
 const NAT=self.Capacitor?.isNativePlatform?.()?self.Capacitor.Plugins:null;
