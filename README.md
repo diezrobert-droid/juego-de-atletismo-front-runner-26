@@ -39,4 +39,4 @@ Los ajustes están en `www/index.html`: `minOf` (mínimas), `gain` (mejora por s
 ## Azar
 
 Cada competición sortea las condiciones del día (`DAYS`), la forma de los rivales (`form`) y las ausencias (`cast`).
-Cada intento cambia el ritmo de carrera, el ángulo ideal y las sensaciones (`newAtt`). En la carrera hay imprevistos semanales (`WEEK`).
+Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada intento cambia también el ritmo, el ángulo ideal y las sensaciones (`newAtt`). En la carrera hay imprevistos semanales (`WEEK`).

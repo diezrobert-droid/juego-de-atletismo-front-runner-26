@@ -44,10 +44,10 @@ main h2{font-size:28px;margin:24px 0 10px}
 #hud{position:absolute;top:0;left:0;right:0;display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));background:var(--ink);color:#fff}
 #hud div{flex:1;line-height:1.15;font-size:14px}#hud b{display:block;font-size:21px}
 #hud button{background:#1d4a54;color:#fff;font-size:16px;padding:4px 12px;min-height:44px}
-#pads{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto}
-#pads button{height:104px;font-size:27px;touch-action:none;-webkit-touch-callout:none;line-height:1.1;box-shadow:0 5px 0 #0b2e3644}
-#pads small{display:block;font:14px Saira,sans-serif}
-#ps{background:#fff}#pa{background:var(--sun)}
+#pads{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr 1.6fr;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto}
+#pads button{-webkit-tap-highlight-color:transparent;height:104px;font-size:27px;touch-action:none;-webkit-touch-callout:none;line-height:1.1;box-shadow:0 5px 0 #0b2e3644}
+#pads .n{font-size:40px;padding:0}#p1{background:#fff}#p2{background:#8fd8ea}#p3{background:#ffb27d}#pads small{display:block;font:14px Saira,sans-serif}
+#pa{background:var(--sun)}
 #pads button.dn{transform:translateY(4px);box-shadow:none}
 #sheet{position:absolute;left:0;right:0;bottom:0;max-height:64%;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));max-width:640px;margin:auto}
 #sheet h2{font-size:26px;line-height:1.05}
@@ -90,7 +90,7 @@ tr.me{background:var(--sun)}tr.cut{opacity:.55}
 <div id="game" hidden>
  <canvas id="cv" aria-label="Estadio"></canvas>
  <div id="hud"><div><b id="hn"></b><span id="hs"></span></div><button id="snd"></button><button id="quit">Salir</button></div>
- <div id="pads"><button id="ps">Zancada<small>Espacio o ←</small></button><button id="pa"><span id="pan">Batida</span><small>Intro o →</small></button></div>
+ <div id="pads"><button id="p1" class="n" aria-label="Zancada 1">1<small>Tecla 1</small></button><button id="p2" class="n" aria-label="Zancada 2">2<small>Tecla 2</small></button><button id="p3" class="n" aria-label="Zancada 3">3<small>Tecla 3</small></button><button id="pa"><span id="pan">Batida</span><small>Espacio o Intro</small></button></div>
  <div id="sheet" aria-live="polite"></div>
 </div>
 <script>
@@ -102,22 +102,22 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // lo/hi: marca con técnica nula / perfecta [hombres, mujeres]; wr: récord mundial
 const EV={
  pole:{n:'Pértiga',k:'vert',n1:13,i:[.44,.27],act:'Clavar',lo:[2.8,2.2],hi:[6.5,5.22],wr:[6.31,5.06],opt:72,max:100,rate:125,aw:22,gauge:'Flexión',stride:1.9,end:-3.2,
-  help:['Pulsa <b>Zancada</b> cuando cada círculo llegue a la línea.','En el rombo, mantén <b>Clavar</b> para doblar la pértiga y suelta en la zona amarilla.','En el aire, pulsa <b>Clavar</b> en los dos rombos: giro y empuje.']},
+  help:['Pulsa <b>1</b>, <b>2</b> o <b>3</b>, según el número del círculo, cuando llegue a la línea.','En el rombo, mantén <b>Clavar</b> para doblar la pértiga y suelta en la zona amarilla.','En el aire, pulsa <b>Clavar</b> en los dos rombos: giro y empuje.']},
  high:{n:'Altura',k:'vert',n1:10,i:[.48,.33],act:'Batida',lo:[1.35,1.2],hi:[2.53,2.17],wr:[2.45,2.10],opt:52,max:80,rate:105,aw:15,gauge:'Ángulo',stride:1.7,end:-.95,
-  help:['Pulsa <b>Zancada</b> al ritmo de la carrera.','En el rombo, mantén <b>Batida</b> y suelta con el ángulo en la zona amarilla.','Pulsa <b>Batida</b> otra vez sobre el listón para arquear la espalda.']},
+  help:['Pulsa <b>1</b>, <b>2</b> o <b>3</b>, según el número del círculo, cuando llegue a la línea.','En el rombo, mantén <b>Batida</b> y suelta con el ángulo en la zona amarilla.','Pulsa <b>Batida</b> otra vez sobre el listón para arquear la espalda.']},
  long:{n:'Longitud',k:'jump',n1:12,i:[.44,.27],act:'Batida',lo:[4.6,3.8],hi:[9.2,7.75],wr:[8.95,7.52],opt:21,max:45,rate:60,aw:11,gauge:'Ángulo',stride:1.9,end:0,
-  help:['Pulsa <b>Zancada</b> al ritmo de la carrera.','En la tabla, mantén <b>Batida</b> y suelta en la zona amarilla. Si te pasas de la línea, es nulo.','Pulsa <b>Batida</b> justo antes de caer para estirar las piernas.']},
+  help:['Pulsa <b>1</b>, <b>2</b> o <b>3</b>, según el número del círculo, cuando llegue a la línea.','En la tabla, mantén <b>Batida</b> y suelta en la zona amarilla. Si te pasas de la línea, es nulo.','Pulsa <b>Batida</b> justo antes de caer para estirar las piernas.']},
  triple:{n:'Triple salto',k:'jump',n1:12,i:[.44,.28],act:'Batida',lo:[10.5,8.5],hi:[18.8,16.15],wr:[18.29,15.74],opt:16,max:40,rate:55,aw:10,gauge:'Ángulo',stride:1.9,end:0,
-  help:['Pulsa <b>Zancada</b> al ritmo de la carrera.','En la tabla, mantén <b>Batida</b> y suelta en la zona amarilla.','Pulsa <b>Batida</b> en cada apoyo del brinco y el paso, y otra vez al caer.']},
+  help:['Pulsa <b>1</b>, <b>2</b> o <b>3</b>, según el número del círculo, cuando llegue a la línea.','En la tabla, mantén <b>Batida</b> y suelta en la zona amarilla.','Pulsa <b>Batida</b> en cada apoyo del brinco y el paso, y otra vez al caer.']},
  shot:{n:'Peso',k:'spin',n1:5,i:[.6,.4],act:'Lanzar',lo:[10,8.5],hi:[24.3,23.3],wr:[23.56,22.63],opt:38,max:70,rate:85,aw:15,gauge:'Ángulo',
-  help:['Pulsa <b>Zancada</b> en cada medio giro, cuando el círculo llegue a la línea.','En el rombo, mantén <b>Lanzar</b> con la aguja dentro del sector.','Suelta con el ángulo en la zona amarilla.']},
+  help:['Pulsa <b>1</b>, <b>2</b> o <b>3</b>, según el número del círculo, cuando llegue a la línea.','En el rombo, mantén <b>Lanzar</b> con la aguja dentro del sector.','Suelta con el ángulo en la zona amarilla.']},
  disc:{n:'Disco',k:'spin',n1:6,i:[.6,.36],act:'Lanzar',lo:[30,28],hi:[78.5,79.5],wr:[75.56,76.80],opt:36,max:70,rate:85,aw:14,gauge:'Ángulo',
-  help:['Pulsa <b>Zancada</b> en cada medio giro.','En el rombo, mantén <b>Lanzar</b> con la aguja dentro del sector.','Suelta en la zona amarilla. El viento en contra ayuda al disco.']},
+  help:['En cada medio giro pulsa <b>1</b>, <b>2</b> o <b>3</b>, según el número del círculo.','En el rombo, mantén <b>Lanzar</b> con la aguja dentro del sector.','Suelta en la zona amarilla. El viento en contra ayuda al disco.']},
  hammer:{n:'Martillo',k:'spin',n1:9,i:[.62,.3],act:'Lanzar',lo:[38,32],hi:[90,86],wr:[86.74,82.98],opt:43,max:75,rate:90,aw:14,gauge:'Ángulo',
-  help:['Cuatro giros cada vez más rápidos: pulsa <b>Zancada</b> en cada medio giro.','En el rombo, mantén <b>Lanzar</b> con la aguja dentro del sector.','Suelta con el ángulo en la zona amarilla.']},
+  help:['Cuatro giros cada vez más rápidos: pulsa <b>1</b>, <b>2</b> o <b>3</b>, según el círculo.','En el rombo, mantén <b>Lanzar</b> con la aguja dentro del sector.','Suelta con el ángulo en la zona amarilla.']},
  jav:{n:'Jabalina',k:'jav',n1:11,i:[.46,.3],act:'Lanzar',lo:[38,28],hi:[102,75],wr:[98.48,72.28],opt:35,max:70,rate:85,aw:13,gauge:'Ángulo',stride:1.9,end:0,
-  help:['Pulsa <b>Zancada</b> al ritmo de la carrera.','En el rombo, mantén <b>Lanzar</b> antes del arco. Si lo pisas, es nulo.','Suelta con el ángulo en la zona amarilla.']}};
-const race=(n,n1,i,b,w,h)=>({n,k:'race',n1,i,b,w,h,act:h?'Valla':'Final',stride:2,help:h?['Tres zancadas y valla: pulsa <b>Zancada</b> en los círculos.','Pulsa <b>Valla</b> en cada rombo para pasar el obstáculo.']:['Pulsa <b>Zancada</b> cuando cada círculo llegue a la línea.','Pulsa <b>Final</b> en el último rombo para meter el pecho en meta.']});
+  help:['Pulsa <b>1</b>, <b>2</b> o <b>3</b>, según el número del círculo, cuando llegue a la línea.','En el rombo, mantén <b>Lanzar</b> antes del arco. Si lo pisas, es nulo.','Suelta con el ángulo en la zona amarilla.']}};
+const race=(n,n1,i,b,w,h)=>({n,k:'race',n1,i,b,w,h,act:h?'Valla':'Final',stride:2,help:h?['Tres zancadas y valla: pulsa <b>1</b>, <b>2</b> o <b>3</b>, según el círculo.','Pulsa <b>Valla</b> en cada rombo para pasar el obstáculo.']:['Pulsa <b>1</b>, <b>2</b> o <b>3</b>, según el número del círculo, cuando llegue a la línea.','Pulsa <b>Final</b> en el último rombo para meter el pecho en meta.']});
 Object.assign(EV,{r100:race('100 m',30,[.42,.27],10.1,13.6),r400:race('400 m',36,[.42,.32],45,62),r1500:race('1500 m',42,[.46,.31],240,340),h110:race('110 m vallas',40,[.34,.3],13.2,19.5,1),
  r200:race('200 m',32,[.42,.28],22,31),r800:race('800 m',38,[.45,.31],121,170),h100:race('100 m vallas',40,[.35,.31],12.4,19,1)});
 EV.tvel=race('Series de velocidad',20,[.42,.27],6.6,9.2);EV.tfue=race('Multisaltos',20,[.38,.32],7.8,11,1);
@@ -266,8 +266,10 @@ let G=null,A=null,mode='menu',padH=130;
 const judge=(e,w)=>{const a=Math.abs(e)/w;return a>=1?0:a<.22?1:1-((a-.22)/.78)**1.3};
 const word=q=>q>=.9?'Perfecto':q>=.55?'Bien':q>0?'Justo':'Fuera de ritmo';
 function newAtt(){
- const e=EV[G.ev],b=[],j=day().j,tp=rnd(.92,1.08),sw=rnd(0,6.3),ch=2+Math.random()*(e.n1-3)|0;let t=0,cg=1;
- for(let i=0;i<e.n1;i++){const u=i/(e.n1-1);b.push({t,y:e.h?(i%4==3?'a':'s'):i==e.n1-1?'a':'s',h:null});if(i==ch)cg=Math.random()<.5?.93:1.08;t+=Math.max(.25,mix(e.i[0],e.i[1],Math.sqrt(u))*tp*cg*(1+(.05*Math.sin(i*1.3+sw)+rnd(-.045,.045))*j))}
+ // zancadas: botón 1, 2 o 3 al azar (nunca tres iguales seguidos) y espera corta, media o larga entre ellas
+ const e=EV[G.ev],b=[],j=day().j,tp=rnd(.94,1.08);let t=0;
+ for(let i=0;i<e.n1;i++){const u=i/(e.n1-1),y=e.h?(i%4==3?'a':'s'):i==e.n1-1?'a':'s';let n=0;if(y=='s')do n=1+Math.random()*3|0;while(b[i-1]?.n==n&&b[i-2]?.n==n);
+  b.push({t,y,n,h:null});t+=Math.max(i==e.n1-2?.42:.34,mix(e.i[0],e.i[1],Math.sqrt(u))*tp*([.9,1.25,1.7][Math.random()*3|0]+rnd(-.1,.1)*j))}
  A={opt:Math.round(e.opt+rnd(-.45,.45)*e.aw),lk:cl(g0()*.008,-.02,.02),ev:G.ev,e,b,t:-1.7,ph:'run',stray:0,last:b[b.length-1].t,fb:[],f:0,aim:0,msg:'',mt:9,wind:G.wind,bar:G.hs?G.hs[G.hx]:0,done:0,fall:0,clk:0};
  cam.x=e.k=='spin'?0:e.k=='race'?0:-e.n1*e.stride;camGoal(1);
 }
@@ -277,7 +279,7 @@ const rq=(upto=1e9)=>{let a=0,w=0;A.b.forEach((b,i)=>{if((b.y=='s'||A.e.k=='race
 const rate=(b,e,w)=>{b.h=judge(e,w);say(b.h>0&&b.h<.55?(e<0?'Pronto':'Tarde'):word(b.h),b.h);tone(b.h>=.9?880:b.h>.5?620:240,.09);if(b.h>=.55)buzz(b.h>=.9?'MEDIUM':'LIGHT')};
 function hitIn(list,t,y){let g=null;list.forEach((b,i)=>{if(b.h==null&&b.y==y){const e=t-b.t;if(Math.abs(e)<.24&&(!g||Math.abs(e)<Math.abs(g.e)))g={b,e}}});return g}
 let lastT=0;const lag=()=>Math.min(.03,(performance.now()-lastT)/1000);
-function stride(){if(!A||mode!='play'||A.ph!='run'||A.t<-.3)return;const g=hitIn(A.b,A.t+lag(),'s');if(g)rate(g.b,g.e,win());else{A.stray++;say('Fuera de ritmo',0)}}
+function stride(n){if(!A||mode!='play'||A.ph!='run'||A.t<-.3)return;const g=hitIn(A.b,A.t+lag(),'s');if(g&&g.b.n!=n){g.b.h=0;say('Era el '+g.b.n,0);tone(240,.09)}else if(g)rate(g.b,g.e,win());else{A.stray++;say('Fuera de ritmo',0)}}
 function act(){
  if(!A||mode!='play')return;const w=win(),k=A.e.k;
  if(A.ph=='fly'){const g=hitIn(A.fb,A.f+lag(),'a');if(g)rate(g.b,g.e,w*1.05);return}
@@ -295,7 +297,7 @@ const lerp=(v,p)=>{const x=[.2,.45,.7,1];let i=0;while(i<2&&p>x[i+1])i++;return 
 const power=(k,ev)=>{const t=EV[ev].k,v=t=='race'?.8:t=='spin'||t=='jav'?.3:.55;return cl((.85*(k.vel*v+k.fue*(1-v))+.15*k.tec)/100,.1,1)};
 const fresh=k=>.96+.04*k.en/100;
 const kTop=(k,ev,cat,comb)=>{const h=EV[ev].hi[cat],p=power(k,ev);return fresh(k)*(comb?h*lerp([.7,.82,.89,.94],p):Math.min(h,lerp([ref(0,ev,cat)[3]*.95,ref(0,ev,cat)[0]*1.05,Math.min(h,ref(1,ev,cat)[0]*1.05),h],p)))};
-const win=()=>day().a*(G.K?(G.K.t=='nac'?.165:G.K.t=='eur'?.145:G.K.t=='mun'?.125:.175)*(.92+.33*G.K.tec/100):WIN[G.lv]);
+const win=()=>1.1*day().a*(G.K?(G.K.t=='nac'?.165:G.K.t=='eur'?.145:G.K.t=='mun'?.125:.175)*(.92+.33*G.K.tec/100):WIN[G.lv]);
 // marca con técnica perfecta: acorde a cada campeonato, algo por encima del oro real
 const top=(ev,cat,lv,comb)=>{const h=EV[ev].hi[cat];return comb?h*[.83,.91,.95][lv]:lv==2?h:Math.min(h,ref(lv,ev,cat)[0]*[1.08,1.05][lv])};
 const quick=e=>e.b*(G.K?lerp([1.15,1.08,1.045,1.025],power(G.K,G.ev)):(G.m=="comb"?[1.08,1.045,1.025]:[1.05,1.02,1])[G.lv]);
@@ -410,7 +412,7 @@ function overlay(h){
  // carril de ritmo
  if((A.ph=='run'||A.ph=='aim'||A.ph=='fly'&&A.fb.length)){const y=H-padH-34,x0=Math.max(56,W*.2),v=Math.min(300,W*.62),fly=A.ph=='fly',t=fly?A.f:A.ph=='aim'?A.last:A.t,l=fly?A.fb:A.b;
   c.fillStyle='#0b2e36';c.fillRect(0,y-26,W,52);c.fillStyle='#1d4a54';const w=win()*v;c.fillRect(x0-w,y-26,w*2,52);c.fillStyle='#fff';c.fillRect(x0-2,y-26,4,52);
-  l.forEach(b=>{const x=x0+(b.t-t)*v;if(x<-20||x>W+20)return;const d=b.y=='a',r=d?15:12;c.fillStyle=b.h==null?(d?'#ffd92e':'#fff'):b.h>=.55?'#7ee08a':b.h>0?'#f2a65a':'#e8283c';if(b.h!=null&&x<x0-90)return;c.beginPath();if(d){c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath()}else c.arc(x,y,r,0,7);c.fill()})}
+  l.forEach(b=>{const x=x0+(b.t-t)*v;if(x<-20||x>W+20)return;const d=b.y=='a',r=d?15:17;c.fillStyle=b.h==null?(d?'#ffd92e':[,'#fff','#8fd8ea','#ffb27d'][b.n]):b.h>=.55?'#7ee08a':b.h>0?'#f2a65a':'#e8283c';if(b.h!=null&&x<x0-90)return;c.beginPath();if(d){c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath()}else c.arc(x,y,r,0,7);c.fill();if(!d){c.font='800 24px "Saira Condensed",sans-serif';c.textAlign='center';c.fillStyle='#0b2e36';c.fillText(b.n,x,y+1)}})}
  if(A.mt<.7&&A.msg){c.globalAlpha=cl((.7-A.mt)*4);tag(Math.max(80,W*.2+24),H-padH-80-(calm?0:A.mt*14),A.msg,A.mq>=.9?'#ffd92e':A.mq>0?'#fff':'#e8283c',A.mq>0?'#0b2e36':'#fff');c.globalAlpha=1}
  if(A.t<0&&A.ph=='run'){c.font='800 44px "Saira Condensed",sans-serif';c.fillStyle='#0b2e36';c.textAlign='center';c.fillText(A.t<-.9?'Preparados':'¡Ya!',W/2,Math.max(160,gy*.42))}
 }
@@ -554,10 +556,10 @@ $('cb').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)C
 $('goc').onclick=()=>{wake();career()};$('cout').onclick=()=>{$('career').hidden=true;$('menu').hidden=false;G=null;mode='menu';menu()};
 /* ---------- controles ---------- */
 const bind=(el,dn,up)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('dn');wake();dn()});for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>{el.classList.remove('dn');up&&up()});el.addEventListener('contextmenu',e=>e.preventDefault())};
-bind($('ps'),stride);bind($('pa'),act,rel);
-const KS=['Space','ArrowLeft','KeyA'],KA=['Enter','ArrowRight','KeyL'];
-addEventListener('keydown',e=>{if(mode!='play')return;const s=KS.includes(e.code),a=KA.includes(e.code);if(s||a){e.preventDefault();if(e.repeat)return;$(s?'ps':'pa').classList.add('dn');s?stride():act()}});
-addEventListener('keyup',e=>{const s=KS.includes(e.code),a=KA.includes(e.code);if(s||a){$(s?'ps':'pa').classList.remove('dn');if(a)rel();if(mode=='play')e.preventDefault()}});
+for(const n of[1,2,3])bind($('p'+n),()=>stride(n));bind($('pa'),act,rel);
+const KA=['Enter','Space','ArrowRight','KeyL'],nk=c=>+(/^(?:Digit|Numpad)([123])$/.exec(c)?.[1]||0);
+addEventListener('keydown',e=>{if(mode!='play')return;const s=nk(e.code),a=KA.includes(e.code);if(s||a){e.preventDefault();if(e.repeat)return;$(s?'p'+s:'pa').classList.add('dn');s?stride(s):act()}});
+addEventListener('keyup',e=>{const s=nk(e.code),a=KA.includes(e.code);if(s||a){$(s?'p'+s:'pa').classList.remove('dn');if(a)rel();if(mode=='play')e.preventDefault()}});
 /* pausa si se cambia de ventana a mitad de intento: se repite sin gastarlo */
 const lost=()=>{if(mode=='play'&&A&&A.ph!='done'&&A.ph!='fly')pre()};addEventListener('blur',lost);document.addEventListener('visibilitychange',()=>{if(document.hidden)lost()});
 /* ---------- menú ---------- */
