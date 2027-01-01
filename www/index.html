@@ -725,7 +725,7 @@ function rel(){
 }
 function foul(why){A.ph='done';A.why=why;A.mark=null;A.done=0;A.fx=A.e.k=='spin'?0:(phase()-A.b.length+1)*A.e.stride+A.e.end;tone(130,.5,.15,'sawtooth');buzz('ERROR',1)}
 function land(m){A.ph='done';A.done=0;if(m!=null&&A.e.k!='race')m=Math.floor(m*100+1e-6)/100;A.mark=m;const o=m!=null;tone(o?523:150,.25);buzz(o?'SUCCESS':'ERROR',1);if(o){const g=A.e.k=='race'?.6:m/A.e.wr[G.cat];crowd(g>.9?.5:g>.75?.28:.14,g>.9?2.6:1.5)}}
-const vq=()=>{const n=A.fb.length,s=A.fb.reduce((a,b)=>a+(b.h||0),0)/n;return G.ev=='high'?(.45*A.r+.2*A.pq+.2*A.aq+.15*s)*(.5+.5*A.r):(.4*A.r+.15*A.pq+.2*A.aq+.25*s)*(.5+.5*A.r)};
+const vq=()=>{const n=A.fb.length,s=A.fb.reduce((a,b)=>a+(b.h||0),0)/n;return G.ev=='high'?Math.min(1,1.01*(.45*A.r+.2*A.pq+.2*A.aq+.15*s)*(.5+.5*A.r)):(.4*A.r+.15*A.pq+.2*A.aq+.25*s)*(.5+.5*A.r)};
 function step(dt){
  A.mt+=dt;const e=A.e;
  if(A.ph=='run'){const o=phase();A.t+=dt;if(A.t>0&&Math.floor(phase())>Math.floor(o))tone(95,.05,.07,'sine');
