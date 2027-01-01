@@ -141,6 +141,8 @@ La técnica de cada intento (0-100 %) se convierte en marca con una escala únic
 - **Repetir** (`FEE`): de 20.000 € en los Juegos a 2.000 € en Madrid. Una etapa empezada y abandonada cuenta como hecha (`se.e`).
 - **Energía** (`se.en`, 0 a 100, por prueba): baja al competir (`COST`) y se recupera algo tras cada etapa o al saltarse una. Por debajo de 70 baja el margen al pulsar (hasta un 20 %) y la marca (hasta un 2 %).
 - **Compras** (`SHOP`): fisioterapeuta, nutricionista, entrenador y material (`S.kit`). Dan energía o margen al pulsar, nunca marca: el 98 % sigue siendo el récord del mundo.
+- **Psicólogo** (`se.ps`, `clm`): el primer fallo de cada intento o carrera vale 0,6 en vez de 0. **Suplementos** (`se.su`): 10 menos de gasto en la próxima competición. **Altura** (`se.al`): energía a 100 y 6 % más de margen en el próximo gran campeonato (`BIG`); solo se contrata justo antes de uno.
+- **Lesiones** (`risk`, `se.inj`): posibles si se empieza con menos de 30 de energía, con hasta un 35 % de riesgo al terminar. Se curan al saltarse una etapa, al pagar el tratamiento o con la temporada nueva. Lesionado no se puede competir, pero sí entrenar.
 - Los entrenamientos y las competiciones de control no cuestan nada.
 
 ## Rondas
