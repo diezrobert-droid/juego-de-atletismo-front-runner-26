@@ -35,3 +35,8 @@ GitHub Actions compila la app para el simulador en cada cambio y guarda una capt
 Diez semanas por temporada para entrenar, descansar o competir en un control y lograr la mínima.
 Los dos primeros del Nacional pasan al Europeo y los tres primeros del Europeo, al Mundial.
 Los ajustes están en `www/index.html`: `minOf` (mínimas), `gain` (mejora por sesión) y `kTop` (techo del atleta).
+
+## Azar
+
+Cada competición sortea las condiciones del día (`DAYS`), la forma de los rivales (`form`) y las ausencias (`cast`).
+Cada intento cambia el ritmo de carrera, el ángulo ideal y las sensaciones (`newAtt`). En la carrera hay imprevistos semanales (`WEEK`).

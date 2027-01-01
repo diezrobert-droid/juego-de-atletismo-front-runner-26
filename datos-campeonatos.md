@@ -1,7 +1,7 @@
 # Marcas de referencia por nivel
 
 Oro, plata, bronce y octavo puesto. La «e» indica una estimación; lo demás son resultados reales.
-En el juego están en la constante `REF` de `index.html`. Los nombres del podio son adaptaciones (constante `STARS`) y el resto son inventados.
+En el juego están en la constante `REF` de `index.html`. Los rivales son atletas reales con el nombre adaptado (constante `CAST`); no hay nombres inventados.
 
 ## Nacional: Campeonato de España, Málaga 2026
 
@@ -44,3 +44,7 @@ En el juego están en la constante `REF` de `index.html`. Los nombres del podio 
 | Martillo | 84,70 · 82,77e · 82,69e · 76,50e | 80,51 · 77,60 · 77,10 · 72,50e |
 | Jabalina | 88,16 · 87,38 · 86,67 · 82,00e | 65,12 · 64,64e · 63,58e · 60,00e |
 | Decatlón / heptatlón | 8804 · 8784 · 8703 · 8200e | 6888 · 6714 · 6581 · 6250e |
+
+## Pista cubierta, Valencia 2026
+
+Oros usados como comparación en el nivel nacional: pértiga 5,50 y 4,35; longitud 8,19 y 6,62; triple femenino 13,36; peso 19,07 y 16,89.
