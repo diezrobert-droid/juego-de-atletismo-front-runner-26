@@ -303,3 +303,53 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 - **c**: sin contrastar en la página del campeonato.
 - Fuentes: reglamentos de la RFEA para los campeonatos de España y Wikipedia en inglés para los demás.
 - Reglas del juego, no de la realidad: la vigencia de dos temporadas, la medalla en el Europeo, el Mundial (también en pista cubierta) o los Juegos para entrar en la Liga Diamante y la entrada al Ultimate con la mínima de los Juegos. El Ultimate real no tiene mínima: entran campeones y ranking.
+
+## 800 y 1500 m
+
+Consultado el 1 de enero de 2027. Oro, plata, bronce y último puesto de la final; «e», estimación.
+
+| 800 m | Hombres | Mujeres |
+|---|---|---|
+| España, Málaga 2026 | 1:46,73 / 1:46,85 / 1:47,35 / 1:48,25 | 2:01,14 / 2:01,55 / 2:01,56 / 2:04,73 |
+| Europa, Birmingham 2026 | 1:45,26 / 1:45,62 / 1:45,71 / 1:46,60e | 1:54,81 / 1:55,01 / 1:55,54 / 2:00,17 |
+| Mundo, Tokio 2025 | 1:41,86 / 1:41,90 / 1:41,95 / 1:42,77 | 1:54,62 / 1:54,90 / 1:54,91 / 1:57,30 |
+| Juegos, París 2024 | 1:41,19 / 1:41,20 / 1:41,50 / 1:43,84 | 1:56,72 / 1:57,15 / 1:57,42 / 1:58,79 |
+| Mitin de Madrid 2026 | 1:46,00e / 1:46,60e / 1:47,00e / 1:48,50e | 1:59,97 / 2:00,68 / 2:00,69 / 2:02,09 |
+| España en pista cubierta, Valencia 2026 | 1:45,62 / 1:46,33 / 1:47,08 / 1:49,50e | 2:01,30 / 2:01,86 / 2:02,12 / 2:06,80e |
+| Mundo en pista cubierta, Toruń 2026 | 1:44,24 / 1:44,38 / 1:44,66 / 1:45,90e | 1:55,30 / 1:56,64 / 1:58,36 / 2:02,00e |
+| Ultimate, Budapest 2026 | 1:41,91 / 1:42,28 / 1:42,44 / 1:43,14 | 1:55,88 / 1:56,26 / 1:56,74 / 1:59,50 |
+
+| 1500 m | Hombres | Mujeres |
+|---|---|---|
+| España, Málaga 2026 | 3:47,54 / 3:47,65 / 3:47,96 / 3:50,50 | 4:16,09 / 4:16,50 / 4:16,62 / 4:24,72 |
+| Europa, Birmingham 2026 | 3:35,70 / 3:36,16 / 3:36,24 / 3:37,37 | 4:07,78 / 4:08,80 / 4:09,22 / 4:11,72 |
+| Mundo, Tokio 2025 | 3:34,10 / 3:34,12 / 3:34,25 / 3:35,38 | 3:52,15 / 3:54,92 / 3:55,16 / 3:58,09 |
+| Juegos, París 2024 | 3:27,65 / 3:27,79 / 3:27,80 / 3:30,74 | 3:51,29 / 3:52,56 / 3:52,61 / 3:57,52 |
+| Mitin de Madrid 2026 | 3:37,00e / 3:37,60e / 3:38,20e / 3:41,00e | 4:02,37 / 4:03,59 / 4:04,39 / 4:11,88 |
+| España en pista cubierta, Valencia 2026 | 3:43,80 / 3:44,04 / 3:44,26 / 3:47,62 | 4:17,12 / 4:17,25 / 4:18,88 / 4:25,12 |
+| Mundo en pista cubierta, Toruń 2026 | 3:39,63 / 3:40,06 / 3:40,26 / 3:42,46 | 3:58,53 / 3:59,45 / 3:59,68 / 4:04,05 |
+| Ultimate, Budapest 2026 | 3:29,35 / 3:29,68 / 3:30,73 / 3:31,47 | 3:57,55 / 3:57,72 / 3:58,16 / 3:59,40 |
+
+Liga Diamante 2026, marca del ganador (donde solo hubo milla o 1000 m no hay dato y el juego estima con la media):
+
+- 800 m, hombres: Shanghái 1:43,85, Rabat 1:42,98, Roma 1:43,66, Estocolmo 1:42,70, Oslo 1:42,08, París 1:41,84, Eugene 1:43,68, Londres 1:42,19, Lausana 1:42,19, Zúrich 1:41,76, Final 1:41,80.
+- 800 m, mujeres: Rabat 1:56,56, Estocolmo 1:53,98, Doha 1:57,98, París 1:53,80, Eugene 1:56,19, Londres 1:56,21, Lausana 1:55,33, Zúrich 1:53,70, Final 1:54,75.
+- 1500 m, hombres: Rabat 3:30,35, Estocolmo 3:30,11, París 3:28,00, Silesia 3:30,77, Zúrich 3:31,71, Final 3:30,14.
+- 1500 m, mujeres: Shanghái 3:55,56, Xiamen 3:57,26, Rabat 3:58,25, Roma 3:58,63, Estocolmo 4:00,68, Doha 3:59,89, París 3:55,65, Silesia 3:55,06, Zúrich 4:03,27, Final 3:54,05.
+
+| Récords | España | Cto. España | Europa | Cto. Europa | Cto. Mundo | Juegos | Mundial p. c. | Mundo |
+|---|---|---|---|---|---|---|---|---|
+| 800 m | 1:42,04 / 1:57,45 | 1:45,01 / 2:00,12 | 1:41,11 / 1:53,28 | 1:43,49 / 1:54,81 | 1:41,86 / 1:54,62 | 1:40,91 / 1:53,43 | 1:42,67 / 1:55,30 | 1:40,91 / 1:53,28 |
+| 1500 m | 3:28,76 / 3:57,75 | 3:33,44 / 4:02,75 | 3:26,73 / 3:51,95 | 3:31,95 / 3:56,91 | 3:27,65 / 3:51,95 | 3:27,65 / 3:51,29 | 3:32,77 / 3:54,86 | 3:26,00 / 3:48,68 |
+
+| Mínimas | España | Europeo | Mundial | Juegos | España p. c. | Mundial p. c. |
+|---|---|---|---|---|---|---|
+| 800 m | 1:47,50 / 2:06,00 | 1:44,80 / 1:59,80 | 1:44,50 / 1:59,00 | 1:44,70 / 1:59,30 | 1:49,75 / 2:08,50 | 1:45,90 / 2:00,90 |
+| 1500 m | 3:42,00 / 4:20,00 | 3:33,50 / 4:03,50 | 3:33,00 / 4:01,50 | 3:33,50 / 4:02,50 | 3:49,00 / 4:28,00 | 3:36,00 / 4:06,00 |
+
+- Fuentes: boletines de la RFEA [de Málaga](https://atletismorfea.es/sites/default/files/2026-07/2026esp_29.pdf), [de Valencia](https://atletismorfea.es/sites/default/files/2026-03/2026esp_09.pdf) y [de Madrid](https://atletismorfea.es/sites/default/files/2026-02/2026esp_06_0.pdf), [mejores marcas del Campeonato de España](https://www.rfeacontent.es/records/almmctoabs.htm), [rankings de mundoatletismo.es](https://www.mundoatletismo.es) y las páginas de cada prueba, récord y atleta en Wikipedia en inglés.
+- En Madrid los hombres corrieron 1000 m (récord de Europa de Mohamed Attaoui, 2:14,52) y no hubo 1500 m: esas marcas son estimadas. Los 800 m femeninos de Madrid unen las dos finales.
+- Las finales de 800 m de Toruń y de Valencia femenina tuvieron seis atletas o menos; en la masculina de Valencia solo constan tres. En ellas, el octavo puesto es estimado. También lo es el de los hombres en Birmingham.
+- Finales tácticas: varias se ganaron más despacio que la mínima del propio campeonato (por ejemplo, 3:47,54 en Málaga, con una mínima de 3:42,00). Con esos tiempos, quien tuviera la mínima ganaría siempre. Por eso `fst` lleva a los rivales a ritmo de mínima, con el oro un 0,8 % por debajo. El juego sigue mostrando la marca real del oro.
+- Marcas personales (`PBR`): la mejor publicada en la ficha del atleta, en las listas de todos los tiempos o en las de inscritos. En unos pocos atletas del Europeo es la mejor que consta en la página de la prueba y puede no ser su marca personal.
+- Quedan fuera dos atletas menores de 18 años y los que no tienen marca publicada o elegibilidad clara con España.

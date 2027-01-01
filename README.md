@@ -1,6 +1,6 @@
 # Grand Slam Field
 
-Juego de atletismo: 100 m, 200 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, con una temporada de hasta 15 etapas por prueba.
+Juego de atletismo: 100, 200, 800 y 1500 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, con una temporada de hasta 15 etapas por prueba.
 
 - `www/`: el juego. Se abre `www/index.html` en cualquier navegador.
 - `ios/`: proyecto de iPhone, hecho con Capacitor 8.
@@ -41,7 +41,7 @@ En las carreras hasta 400 m salen números (1, 2 o 3) en sitios al azar de la pa
 
 ## 800, 1000 y 1500 m: ritmo, resistencia y cambio
 
-Solo se corren dentro de las combinadas. Hay dos mandos: «Ritmo», que se mantiene para subir el esfuerzo y se suelta para bajarlo, y «Cambio», que se usa una vez.
+Los 800 y los 1500 m son pruebas propias, para hombres y mujeres, y también se corren dentro de las combinadas; los 1000 m, solo en el heptatlón en pista cubierta. Hay dos mandos: «Ritmo», que se mantiene para subir el esfuerzo y se suelta para bajarlo, y «Cambio», que se usa una vez.
 
 - La aguja debe ir dentro de la zona verde, que se mueve con el grupo (`pace`). Por debajo se pierde tiempo; por encima se gasta resistencia.
 - El cambio gasta la resistencia que quede. Lo ideal es lanzarlo `KT` segundos (4,5) antes del final: antes, el corredor se vacía; después, le sobran fuerzas.
@@ -55,6 +55,8 @@ El 400 m vallas y el 400 m del decatlón se dibujan en el óvalo (`oval`); `mete
 ## Atletas invitados
 
 `GUEST` añade atletas con su propia marca a la final nacional masculina.
+
+Si la final real fue táctica y más lenta que la mínima, `fst` lleva a los rivales a ritmo de mínima.
 
 ## Temporada por prueba
 
