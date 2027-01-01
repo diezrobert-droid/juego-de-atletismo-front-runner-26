@@ -44,7 +44,7 @@ main h2{font-size:28px;margin:24px 0 10px}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 #hud{position:absolute;top:0;left:0;right:0;display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));background:var(--ink);color:#fff}
 #hud div{flex:1;line-height:1.15;font-size:14px}#hud b{display:block;font-size:21px}
-#hud button{background:#1d4a54;color:#fff;font-size:16px;padding:4px 12px;min-height:44px}
+#ck{font:800 30px "Saira Condensed",sans-serif!important;color:var(--sun)}#hud button{background:#1d4a54;color:#fff;font-size:16px;padding:4px 12px;min-height:44px}
 #pads{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr 1.6fr;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto}
 #pads button{-webkit-tap-highlight-color:transparent;height:104px;font-size:27px;touch-action:none;-webkit-touch-callout:none;line-height:1.1;box-shadow:0 5px 0 #0b2e3644}
 #pads .n{font-size:40px;padding:0}#p1{background:#fff}#p2{background:#8fd8ea}#p3{background:#ffb27d}#pads small{display:block;font:14px Saira,sans-serif}
@@ -59,7 +59,12 @@ main h2{font-size:28px;margin:24px 0 10px}
 .tries .best{background:var(--sun)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 td{padding:4px 6px;font-variant-numeric:tabular-nums}td:last-child{text-align:right;font-weight:600}td:first-child{width:2em}
-tr.me{background:var(--sun)}tr.cut{opacity:.55}
+tr.me{background:var(--sun)}
+#lbest{font-size:17px}#lbest td:first-child{width:auto;font-weight:600}#lbest tr+tr td{border-top:1px solid #0b2e361f}#lbest td{padding:8px 6px}
+.card{overflow-x:auto;margin-top:8px;overscroll-behavior-x:contain}.card table{margin:0;width:auto;min-width:100%}.card th{font-size:13px;padding:4px 5px;text-align:center;white-space:nowrap}
+.card td{text-align:center;font-weight:700;padding:5px;font-size:14px;white-space:nowrap;border-top:1px solid #0b2e361f;width:auto}.card td:first-child,.card th:first-child{position:sticky;left:0;background:#fff;text-align:left;width:136px;min-width:136px;max-width:136px;white-space:normal;letter-spacing:0;font-weight:400;line-height:1.2;box-shadow:1px 0 0 #0b2e3633}
+.card tr.me td:first-child{background:var(--sun)}.card small{display:block;font-size:13px}.card .now{background:var(--soft)}.card tr.me .now{background:#ffcb00}
+.x{color:#c4162c}.o{color:#0b6b2e}.key{font-size:13px;margin-top:6px}tr.cut{opacity:.55}
 #goc{color:var(--ink);display:block;width:100%;text-align:left;margin-bottom:18px;padding:14px 18px;border-radius:14px;font-size:28px;line-height:1.1}#goc small{display:block;font:600 15px/1.35 Saira,sans-serif;margin-top:2px}
 #career,#lvl{height:100%;overflow-y:auto;background:#fff}
 .ctop{background:var(--sky)}.ctop>div,.cb{max-width:760px;margin:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
@@ -92,7 +97,7 @@ tr.me{background:var(--sun)}tr.cut{opacity:.55}
 <div id="career" hidden><div id="ctop" class="ctop"><div><section><button id="cout">Inicio</button><h1 id="ch"></h1><p id="cs"></p></section><canvas id="cc" aria-hidden="true"></canvas></div></div><div id="cb" class="cb"></div></div>
 <div id="game" hidden>
  <canvas id="cv" aria-label="Estadio"></canvas>
- <div id="hud"><div><b id="hn"></b><span id="hs"></span></div><button id="snd"></button><button id="quit">Salir</button></div>
+ <div id="hud"><div><b id="hn"></b><span id="hs"></span></div><b id="ck"></b><button id="snd"></button><button id="quit">Salir</button></div>
  <div id="pads"><button id="p1" class="n" aria-label="Zancada 1">1<small>Tecla 1</small></button><button id="p2" class="n" aria-label="Zancada 2">2<small>Tecla 2</small></button><button id="p3" class="n" aria-label="Zancada 3">3<small>Tecla 3</small></button><button id="pa"><span id="pan">Batida</span><small>Espacio o Intro</small></button></div>
  <div id="sheet" aria-live="polite"></div>
 </div>
@@ -192,10 +197,13 @@ const wnd=w=>(w>=0?'+':'−')+Math.abs(w).toFixed(1).replace('.',',')+' m/s';
 /* ---------- guardado ---------- */
 let S={cat:0,lv:0,md:0,snd:1,pb:{},cur:null,car:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('fdp1')||'{}'))}catch(e){}
+// puesta a cero de récords personales: se aplica una sola vez en cada dispositivo (S.v)
+const reset=()=>{if(S.v>=2)return;S.v=2;S.pb={};S.b={};if(S.car)S.car.pb=null;if(S.cur?.K)S.cur.K.pb=null};
+reset();
 // En la app de iPhone el progreso va además a UserDefaults: iOS puede vaciar localStorage.
 const NAT=self.Capacitor?.isNativePlatform?.()?self.Capacitor.Plugins:null;
 const save=()=>{const v=JSON.stringify(S);try{localStorage.setItem('fdp1',v)}catch(e){}NAT?.Preferences?.set({key:'fdp1',value:v}).catch(()=>{})};
-const restore=async()=>{try{const v=(await NAT?.Preferences?.get({key:'fdp1'}))?.value;if(v&&mode=='menu'){Object.assign(S,JSON.parse(v));menu()}}catch(e){}};
+const restore=async()=>{try{const v=(await NAT?.Preferences?.get({key:'fdp1'}))?.value;if(v&&mode=='menu'){const d=JSON.parse(v);Object.assign(S,d);S.v=d.v;reset();save();menu()}}catch(e){}};
 const buzz=(style,note)=>{(note?NAT?.Haptics?.notification({type:style}):NAT?.Haptics?.impact({style}))?.catch(()=>{})};
 /* ---------- sonido ---------- */
 let ac;
@@ -206,10 +214,11 @@ const crowd=(v,d=1.6)=>{if(!ac||!S.snd)return;const n=ac.sampleRate*d|0,b=ac.cre
 // pose: giro, tronco, brazoD, antebrazoD, brazoI, antebrazoI, musloD, piernaD, musloI, piernaI (grados; 0 = abajo, + = delante)
 const P={stand:[0,2,-8,12,10,25,4,0,-6,-8],off:[0,-3,-55,30,115,165,-28,-34,88,0],hang:[0,-14,150,165,195,205,-12,-75,12,-60],sit:[0,38,78,82,70,76,88,74,82,66],
  arch:[96,-26,-15,-20,-25,-30,-18,-88,-10,-80],load:[0,-14,-95,-88,85,100,-22,-60,38,12],rel:[0,22,148,140,-40,20,-30,-62,34,4],win:[0,-4,165,175,195,185,14,0,-14,-14],
- plant:[0,-6,172,178,150,165,-25,-32,85,0],inv:[-168,8,170,172,165,170,8,2,-4,-8],over:[-262,46,150,120,40,20,38,20,28,8],back:[-90,30,60,80,50,70,40,10,30,0],hurdle:[0,38,-50,30,95,100,-55,-130,98,84]};
+ plant:[0,-6,172,178,150,165,-25,-32,85,0],inv:[-168,8,170,172,165,170,8,2,-4,-8],over:[-262,46,150,120,40,20,38,20,28,8],back:[-90,30,60,80,50,70,40,10,30,0],set:[0,80,6,2,12,8,72,-40,28,-72],hurdle:[0,38,-50,30,95,100,-55,-130,98,84]};
 const pm=(a,b,k)=>a.map((v,i)=>mix(v,b[i],cl(k)));
 const runP=(ph,big=1)=>{const a=ph*Math.PI,s=Math.sin(a),q=Math.cos(a),r=12+44*s*big,l=12-44*s*big;return[0,9,-50*s,-50*s+88,50*s,50*s+88,r,r-14-80*Math.max(0,q)*big,l,l-14-80*Math.max(0,-q)*big]};
-const KITS=[{top:'#ffd92e',sh:'#0b2e36',sk:'#c98458',sk2:'#a4633c',hair:'#2b1a14'},{top:'#2e6fd0',sh:'#fff',sk:'#8a5636',sk2:'#6b3f25',hair:'#17100c'},{top:'#fff',sh:'#c22f4d',sk:'#e9b48f',sk2:'#c98d66',hair:'#b9772f'},{top:'#1d8f6a',sh:'#0b2e36',sk:'#d79c72',sk2:'#b1764d',hair:'#3a2116'}];
+const KITS=[{top:'#ffd92e',sh:'#0b2e36',sk:'#c98458',sk2:'#a4633c',hair:'#2b1a14'},{top:'#2e6fd0',sh:'#fff',sk:'#8a5636',sk2:'#6b3f25',hair:'#17100c'},{top:'#fff',sh:'#c22f4d',sk:'#e9b48f',sk2:'#c98d66',hair:'#b9772f'},{top:'#1d8f6a',sh:'#0b2e36',sk:'#d79c72',sk2:'#b1764d',hair:'#3a2116'},
+ {top:'#7a3fb0',sh:'#fff',sk:'#6f452b',sk2:'#55331f',hair:'#120c09'},{top:'#16262b',sh:'#8fd8ea',sk:'#e3a983',sk2:'#c28660',hair:'#4a2c18'},{top:'#ff9ec2',sh:'#16262b',sk:'#a4683f',sk2:'#82502f',hair:'#1c120d'},{top:'#8fe3f0',sh:'#1d56a8',sk:'#5f3b25',sk2:'#472b1b',hair:'#0f0a08'}];
 let c,W,H,gy; // lienzo activo
 const R=Math.PI/180;
 function fig(x,y,s,p,o={}){ // y = suelo, salvo o.hip
@@ -257,8 +266,7 @@ function ground(k){
  const w=cam.s*5;let i=Math.floor((cam.x-W*cam.cx/cam.s)/5);c.fillStyle='#6cc25d';
  for(let x=X(i*5);x<W;x+=w,i++)if(i%2==0){c.beginPath();c.moveTo(x,hz);c.lineTo(x+w,hz);c.lineTo(x+w*1.15-30,H);c.lineTo(x-w*.0-30,H);c.fill()}
  const band=(a,b,col)=>{c.fillStyle=col;const l=Math.max(-5,X(a)),r=Math.min(W+5,X(b));if(r>l)c.fillRect(l,gy-16,r-l,38)};
- if(k=='race'){c.fillStyle='#d9482f';c.fillRect(0,hz+4,W,96);c.fillStyle='#fff';for(let j=0;j<5;j++)c.fillRect(0,hz+4+j*24,W,2)}
- else if(k!='spin'){band(-999,k=='jump'?1:k=='jav'?0:k=='high'?3:.3,'#d9482f');c.fillStyle='#ffffffcc';const r=Math.min(W,X(k=='high'?3:k=='jump'?1:0));if(r>0){c.fillRect(0,gy-16,r,2);c.fillRect(0,gy+20,r,2)}}
+ if(k!='spin'){band(-999,k=='jump'?1:k=='jav'?0:k=='high'?3:.3,'#d9482f');c.fillStyle='#ffffffcc';const r=Math.min(W,X(k=='high'?3:k=='jump'?1:0));if(r>0){c.fillRect(0,gy-16,r,2);c.fillRect(0,gy+20,r,2)}}
 }
 const tag=(x,y,t,bg='#0b2e36',fg='#fff')=>{c.font='800 15px "Saira Condensed",sans-serif';const w=c.measureText(t).width+12;c.fillStyle=bg;c.fillRect(x-w/2,y-11,w,22);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y+1)};
 const shadow=(x,w)=>{c.fillStyle='#0b2e3640';c.beginPath();c.ellipse(X(x),gy+3,w*cam.s,5,0,0,7);c.fill()};
@@ -275,7 +283,7 @@ function impl(ev,x,y,ang,s,halo){c.save();c.translate(x,y);if(halo){c.fillStyle=
  else{if(ev=='hammer')line([0,0],[-1.1*m,0],2,'#0b2e36');c.fillStyle='#33474d';c.beginPath();c.arc(0,0,.11*m,0,7);c.fill();c.fillStyle='#b9c8cc';c.beginPath();c.arc(-.03*m,-.04*m,.035*m,0,7);c.fill()}
  c.restore()}
 /* ---------- intento ---------- */
-let G=null,A=null,mode='menu',padH=130;
+let G=null,A=null,mode='menu',padH=130,hudH=64;
 const judge=(e,w)=>{const a=Math.abs(e)/w;return a>=1?0:a<.22?1:1-((a-.22)/.78)**1.3};
 const word=q=>q>=.9?'Perfecto':q>=.55?'Bien':q>0?'Justo':'Fuera de ritmo';
 function newAtt(){
@@ -288,7 +296,7 @@ function newAtt(){
 }
 const say=(m,q=1)=>{A.msg=m;A.mt=0;A.mq=q};
 const phase=(t=A.t)=>{const b=A.b;if(t<0)return t<-.5?0:0;for(let i=1;i<b.length;i++)if(t<b[i].t)return i-1+(t-b[i-1].t)/(b[i].t-b[i-1].t);return b.length-1+(t-A.last)/A.e.i[1]};
-const rq=(upto=1e9)=>{let a=0,w=0;A.b.forEach((b,i)=>{if((b.y=='s'||A.e.k=='race')&&b.t<=upto){const k=1+i/A.b.length;w+=k;a+=k*(b.h||0)}});return w?cl(a/w-A.stray*.05):.6};
+const rq=(upto=1e9)=>{let a=0,w=0;A.b.forEach((b,i)=>{if((b.y=='s'||A.e.k=='race')&&b.t<=upto&&(upto>1e8||b.h!=null)){const k=1+i/A.b.length;w+=k;a+=k*(b.h||0)}});return w?cl(a/w-A.stray*.05):.6};
 const rate=(b,e,w)=>{b.h=judge(e,w);say(b.h>0&&b.h<.55?(e<0?'Pronto':'Tarde'):word(b.h),b.h);tone(b.h>=.9?880:b.h>.5?620:240,.09);if(b.h>=.55)buzz(b.h>=.9?'MEDIUM':'LIGHT')};
 function hitIn(list,t,y){let g=null;list.forEach((b,i)=>{if(b.h==null&&b.y==y){const e=t-b.t;if(Math.abs(e)<.24&&(!g||Math.abs(e)<Math.abs(g.e)))g={b,e}}});return g}
 let lastT=0;const lag=()=>Math.min(.03,(performance.now()-lastT)/1000);
@@ -341,7 +349,9 @@ function step(dt){
  A.mt+=dt;const e=A.e;
  if(A.ph=='run'){const o=phase();A.t+=dt;if(A.t>0&&Math.floor(phase())>Math.floor(o))tone(95,.05,.07,'sine');
   A.b.forEach(b=>{if(b.h==null&&A.t-b.t>(e.h?.24:.2)&&(b!==A.b[A.b.length-1]||e.k=='race')){b.h=0;say(b.y=='a'&&e.h?'¡Valla!':'Sin pulsar',0)}});
-  if(e.k=='race'){const est=time(rq(A.t));A.est=est;A.clk=cl(A.t/A.last)*est;if(A.t>A.last+(e.h?.25:.21)){const v=Math.ceil(time(rq())*100-1e-6)/100;A.clk=A.est=v;land(v)}}
+  if(e.k=='race'){const J=A.b.filter(b=>b.h!=null).length/A.b.length,to=time(mix(.75,rq(A.t),J));A.end=A.last+.95;
+   A.est=A.est?A.est+(to-A.est)*(1-Math.exp(-dt*(J==1?10:2.5))):to;A.rc=A.clk=Math.max(A.clk,cl(A.t/A.end)*A.est);
+   if(A.t>=A.end){const v=Math.ceil(time(rq())*100-1e-6)/100,l=Math.max(v,...rivs().map(q=>q.t||0));A.rc=A.clk=A.est=v;A.spd=Math.max(v/A.end,(l-v)/2.4);A.wait=Math.max(1.3,(l-v)/A.spd+1);land(v)}}
   else if(A.t>A.last+(e.k=='jump'||e.k=='jav'?.12:.24))foul(e.k=='spin'?'Nulo: no has soltado a tiempo':e.k=='vert'?'Nulo: no has saltado':'Nulo: te has pasado de la línea')}
  else if(A.ph=='aim'){A.aim+=dt;if(A.aim*e.rate>=e.max)rel()}
  else if(A.ph=='fly'){const p=A.f;A.f+=dt;A.fb.forEach(b=>{if(b.h==null&&A.f-b.t>.19)b.h=0});
@@ -353,7 +363,7 @@ function step(dt){
    else if(G.ev=='triple')land(A.seg[0]+A.seg[1]+A.seg[2]-A.gap+A.wind*.05+(A.hi-A.lo)*.05*((l.h||0)-1));
    else if(e.k=='vert'){A.why=A.ok?'':'Listón al suelo';land(A.ok?A.bar:null)}
    else land(A.mark)}}
- else{A.done+=dt;if(A.ok===false)A.fall=cl(A.fall+dt*1.6);if(A.done>1.3&&mode=='play')finish()}
+ else{A.done+=dt;if(A.ok===false)A.fall=cl(A.fall+dt*1.6);if(A.e.k=='race')A.rc+=dt*A.spd;if(A.done>(A.wait||1.3)&&mode=='play')finish()}
 }
 /* posición del atleta y artefacto */
 const flight=(u,d,ap,h0=0)=>[d*u,h0*(1-u)+4*ap*u*(1-u)];
@@ -390,35 +400,74 @@ function camGoal(k){
  cam.x+=(gx-cam.x)*(k==1||A.ph=='run'?1:k);cam.s+=(gs-cam.s)*k;cam.cx+=(gc-cam.cx)*k}
 const ev0=e=>e=='jav'?22:36;
 const imp=()=>{const u=A.ph=='done'?1:cl(A.f/A.T),d=A.mark,ap=d*Math.tan(A.ang*R)/4.4;const q=flight(u,d,ap,1.9),h=.01,r=flight(u+h,d,ap,1.9);return[q[0],Math.max(.08,q[1]),Math.atan2(r[1]-q[1],r[0]-q[0])]};
-// ---- vuelta a la pista (400 m y 400 m vallas): vista del óvalo entero, salida y meta al final de la recta
-const R2D=180/Math.PI,OV=()=>A.ev=='h400'||A.ev=='r400';
-const meters=ph=>{const n=A.b.length-1;if(!A.e.h)return 400*cl(ph/n);return ph<=3?15*Math.max(0,ph):ph<=39?45+(ph-3)*8.75:360+40*cl((ph-39)/(n-39))}; // 1.ª valla a 45 m, 35 m entre vallas
+// ---- carreras: los ocho atletas, cada uno en su calle. El 100 m y las vallas cortas van en recta; el resto, en el óvalo
+const DIST={r100:100,h100:100,h110:110,r200:200,r400:400,h400:400,r800:800,r1500:1500},OV=()=>(DIST[A.ev]||100)>=200;
+const HUR={h110:[13.72,9.14],h100:[13,8.5],h400:[45,35],tfue:[14,20]},NH=()=>A.b.filter(b=>b.y=='a').length; // primera valla y distancia entre vallas
+const R2D=180/Math.PI;
+// rivales con su tiempo real; en decatlón y heptatlón se saca de los puntos que van a sumar
+function rivs(){if(A.fl)return A.fl;const ln=[4,2,5,1,6,0,7];if(G.m=='prac'||!G.riv)return A.fl=[];
+ return A.fl=G.riv.slice(0,7).map((v,i)=>{let t=v.l?.[0];if(G.m=='comb'){const[a,b,k]=CMB[G.cat].p[A.ev],z=v.l[G.ci];t=z>0?r2(b-(z/a)**(1/k)):null}return{n:v.n,t,ln:ln[i],kt:i+1}})}
+// metros recorridos cuando se lleva la fracción x del tiempo final
+function dist(x){const D=(DIST[A.ev]||100),end=A.end||A.last+.95;if(x<=0)return 0;
+ if(x>1)return D+D/end/1.5*(1-Math.exp(-1.5*(x-1)*end));
+ if(!A.e.h)return D*(x-.05*(1-Math.exp(-20*x)))/.95;
+ const ph=phase(x*end),[a,b]=HUR[A.ev];const n=NH()-1,z=3+4*n,l=a+n*b;return ph<=3?a*ph/3:ph<=z?a+(ph-3)*b/4:l+(D-l)*(ph-z)/(phase(end)-z)}
+function field(){const D=(DIST[A.ev]||100),end=A.end||A.last+.95,rc=A.t<0?0:A.rc||0,mk=(q,t)=>{const x=rc/t;return{...q,m:dist(x),x,ph:phase(x*end),in:x>=1}};
+ const l=rivs().map(q=>{if(q.t!=null)return mk(q,q.t);const z=mk(q,(A.est||1)*1.02),L=D*.5;if(z.m>L){z.m=L+D*.05*(1-Math.exp(-(z.m-L)/(D*.05)));z.out=1}z.in=false;return z});
+ const m=mk({n:me(),me:1,ln:3,kt:0,t:A.ph=='done'?A.mark:null},A.est||1);l.push(m);
+ const fin=l.filter(q=>q.in&&q.t!=null).sort((a,b)=>a.t-b.t);l.forEach(q=>q.p=q.in&&q.t!=null?fin.findIndex(z=>z.t==q.t)+1:1+l.filter(z=>!z.out&&(z.in&&!q.in||z.m>q.m+.001)).length);
+ A.pos=l.length>1?m.p:0;return l}
+const short=n=>{const w=n.replace(/ [A-Z]{3}$/,'').split(' ');return w.length>1?w.slice(1).join(' '):n};
+// postura de cada corredor: salida, zancada, paso de valla y frenada tras la meta
+function runner(q,x,y,s,flip,band){const D=(DIST[A.ev]||100),end=A.end||1;let p=A.t<0?(D<=400&&A.t>-1.5?P.set:P.stand):runP(q.ph+(A.e.h||q.me?0:q.ln*.37)),u=0;
+ if(A.e.h&&A.t>0){const[a,b]=HUR[A.ev],d=q.m-a-b*cl(Math.round((q.m-a)/b),0,NH()-1);if(Math.abs(d)<band){u=1-(d/band)**2;p=pm(p,P.hurdle,u*1.5)}}
+ if(q.in){const t=(q.x-1)*end;p=pm(p,q.me||q.p<4?P.win:P.stand,t*1.1-.2)}else if(q.out)p=pm(p,P.stand,(q.m/D-.5)*40);
+ c.fillStyle=q.me?'#ffd92ecc':'#0b2e3640';c.beginPath();c.ellipse(x,y,s*(q.me?.62:.5),s*.15,0,0,7);c.fill();
+ fig(x,u?y-(1+.38*u)*s:y+s*.03,s,p,{kit:KITS[q.kt],w:G.cat,flip,hip:u>0,sway:Math.sin(A.t*18+q.ln)*14});
+ if(q.me){const ty=y-s*(u?2.6:A.t<0?1.5:2.05);c.fillStyle='#0b2e36';c.beginPath();c.moveTo(x-7,ty-8);c.lineTo(x+7,ty-8);c.lineTo(x,ty+2);c.closePath();c.fill()}}
+const low8=()=>H-padH-66-hudH<260; // pantalla apaisada: el reloj pasa a la cabecera
+function straight(){
+ const D=(DIST[A.ev]||100),B=H-padH-62,lo=low8(),av=B-hudH,lh=Math.min(36,(av*(lo?.84:.66))/8),b=B-(lo?4:22),t=b-8*lh,s=lh*(lo?1.25:1.12),f=field(),on=f.filter(q=>!q.out);
+ const a0=Math.min(...on.map(q=>q.m)),a1=Math.max(...on.map(q=>q.m)),pg=Math.min(W/24,26),pw=cl((W-150)/(a1-a0+3),5,pg),k=A.cw==null?1:.08;
+ A.cw=mix(A.cw??pw,pw,k);A.cm=mix(A.cm??0,(a0+a1)/2,A.cm==null?1:.2);const px=A.cw,PX=m=>W*.5+(m-A.cm)*px;
+ cam.x=A.cm*.6;cam.s=px;
+ if(lo){c.fillStyle='#5fb552';c.fillRect(0,0,W,H)}else{sky(t-10,0,Math.min(170,t-hudH-26));c.fillStyle='#5fb552';c.fillRect(0,t-10,W,H)}
+ c.fillStyle='#d9482f';c.fillRect(0,t,W,8*lh);c.fillStyle='#ffffff2e';c.fillRect(0,t+3*lh,W,lh);
+ c.fillStyle='#fff';for(let i=0;i<=8;i++)c.fillRect(0,t+i*lh-1,W,2);
+ c.textBaseline='middle';
+ for(let m=0;m<=D;m+=10){const x=PX(m);if(x<-30||x>W+30)continue;c.fillStyle='#ffffff55';if(m&&m<D)c.fillRect(x-1,t,2,8*lh);if(!lo){c.fillStyle='#0b2e36';c.font='600 14px Saira,sans-serif';c.textAlign='center';c.fillText(m==D?'Meta':m?m+' m':'Salida',x,b+11)}}
+ for(const m of[0,D]){const x=PX(m);if(x<-20||x>W+20)continue;c.fillStyle='#fff';c.fillRect(x-(m?4:2),t,m?8:4,8*lh);if(m){c.fillStyle='#0b2e36';for(let i=0;i<16;i++)c.fillRect(x-4+(i%2)*4,t+i*lh/2,4,lh/2)}}
+ f.sort((p,q)=>p.ln-q.ln);
+ for(let l=0;l<8;l++){const y=t+(l+.86)*lh,q=f.find(z=>z.ln==l);
+  if(q){c.font=(q.me?'800':'600')+' 14px "Saira Condensed",sans-serif';c.textAlign='left';c.fillStyle='#fff';c.fillText((l+1)+' '+short(q.n),6,t+(l+.52)*lh)}
+  if(A.e.h)for(let i=0;i<NH();i++){const[a,g]=HUR[A.ev],x=PX(a+g*i);if(x<-20||x>W+20)continue;const h=(G.cat?.84:1.07)*s*.8,hit=l==3&&A.b[3+4*i].h===0;if(hit)line([x,y],[x+h,y-2],4,'#fff');else{line([x,y],[x,y-h],2,'#0b2e36');line([x-4,y-h-2],[x+4,y-h+2],5,l==3?(A.b[3+4*i].h>0?'#7ee08a':'#ffd92e'):'#fff')}}
+  if(q){const x=PX(q.m);runner(q,x,y,s*(q.me?1.08:1),false,2);
+   if(q.in&&q.t!=null)tag(W-50,t+(l+.5)*lh,q.p+'.º '+fmt(A.ev,q.t),q.me?'#ffd92e':'#0b2e36',q.me?'#0b2e36':'#fff');else if(q.out)tag(W-50,t+(l+.5)*lh,'Se para','#fff','#0b2e36')}}
+ A.ui={m:lo?[W/2,t-2]:[W/2,hudH+76]};overlay()}
 function oval(){
- const e=A.e,n=A.b.length-1,T=100,B=H-padH-74,hw=Math.min(W,900)/2-16,ry=Math.max(42,Math.min((B-T)/2,170)),cx=W/2,cy=(T+B)/2+6,rx=Math.min(ry*.85,hw*.5),L=hw-rx,lw=ry*.055,sz=cl(ry*.16,11,24);
- const pos=(m,ln)=>{const u=cl(m/400),q=ln*lw,X1=rx-q,Y1=ry-q;let a;
+ const e=A.e,D=(DIST[A.ev]||100),lo=low8(),T=hudH+(lo?16:72),B=H-padH-72,hw=Math.min(W,900)/2-12,ry=Math.max(42,Math.min((B-T)/2,190)),cx=W/2,cy=(T+B)/2+4,rx=Math.min(ry*.9,hw*.78),L=hw-rx,lw=Math.min(rx,ry)*.083,sz=cl(lw*1.65,12,27),off=(400-D%400)%400;
+ const pos=(m,ln)=>{const u=((m+off)%400)/400,q=ln*lw,X1=rx-q,Y1=ry-q;let a;
   if(u<.289){a=-90+180*u/.289;return[cx+L+X1*Math.cos(a/R2D),cy-Y1*Math.sin(a/R2D),u>.1445]}
   if(u<.5)return[cx+L-2*L*(u-.289)/.211,cy-Y1,true];
   if(u<.789){a=90+180*(u-.5)/.289;return[cx-L+X1*Math.cos(a/R2D),cy-Y1*Math.sin(a/R2D),u<.6445]}
   return[cx-L+2*L*(u-.789)/.211,cy+Y1,false]};
  const ring=(q,col)=>{const X1=rx-q,Y1=ry-q;c.beginPath();c.ellipse(cx+L,cy,X1,Y1,0,-Math.PI/2,Math.PI/2);c.ellipse(cx-L,cy,X1,Y1,0,Math.PI/2,Math.PI*1.5);c.closePath();if(col){c.fillStyle=col;c.fill()}else c.stroke()};
  c.fillStyle='#6cc25d';c.fillRect(0,0,W,H);c.fillStyle='#62b653';for(let i=0;i<W;i+=70)c.fillRect(i,0,35,H);
- ring(-4,'#fff');ring(-1,'#d9482f');c.strokeStyle='#ffffff99';c.lineWidth=1;for(let i=1;i<8;i++)ring(i*lw);ring(8*lw,'#fff');ring(8*lw+3,'#6cc25d');
- c.fillStyle='#fff';c.fillRect(cx+L-2,cy+ry-8*lw,4,8*lw);
- const me=3.5; // calle 4
- if(e.h)for(let i=0;i<10;i++){const m=45+35*i,b=A.b[3+4*i];for(let l=0;l<8;l++){const mine=l==3,a=pos(m,l+.08),z=pos(m,l+.92),hit=mine&&b.h===0;if(mine){line([a[0],a[1]-(hit?0:5)],[z[0],z[1]-(hit?0:5)],hit?3:5,hit?'#7d2415':b.h>0?'#7ee08a':'#ffd92e')}else line(a,z,2,'#ffffffcc')}}
- const ph=Math.max(0,phase()),pm0=A.ph=='done'?400:meters(ph),run=[{m:pm0,l:me,me:1}];
- const el=(A.est||0),ot=[0,5,7];
- if(G.m!='prac')ot.forEach((l,i)=>{const t=G.m=='comp'?G.riv[[0,2,4][i]]?.l[0]:quick(e)*(1+.018*i);if(t&&A.t>0)run.push({m:Math.min(400,400*(pm0/400*el+(A.ph=='done'?A.done*3:0))/t),l:l+.5,kt:1+i%3});else if(t)run.push({m:0,l:l+.5,kt:1+i%3})});
- run.map(q=>({...q,p:pos(q.m,q.l)})).sort((a,b)=>(a.me||0)-(b.me||0)||a.p[1]-b.p[1]).forEach(q=>{const[x,y,f]=q.p;let p=A.t<0?P.stand:q.me?runP(ph):runP(q.m/9),u=0;
-  if(e.h){const d=q.m-45-35*cl(Math.round((q.m-45)/35),0,9);if(Math.abs(d)<6){u=1-(d/6)**2;p=pm(p,P.hurdle,u*1.5)}}
-  if(q.me&&A.ph=='done')p=pm(p,P.win,A.done*1.5);
-  c.fillStyle=q.me?'#ffd92ecc':'#0000002e';c.beginPath();c.ellipse(x,y,sz*(q.me?.6:.45),sz*.2,0,0,7);c.fill();
-  fig(x,u?y-(1+.35*u)*sz*(q.me?1.35:.9):y,sz*(q.me?1.35:.9),p,{kit:KITS[q.kt||0],w:G.cat,flip:f,hip:u>0});
-  if(q.me){const ty=y-sz*(u?3.4:2.85);c.fillStyle='#0b2e36';c.beginPath();c.moveTo(x-7,ty-8);c.lineTo(x+7,ty-8);c.lineTo(x,ty+2);c.closePath();c.fill()}});
- c.textAlign='center';c.textBaseline='middle';c.fillStyle='#0b2e36';c.font='600 15px Saira,sans-serif';const hn=A.b.filter((b,i)=>b.y=='a'&&i<=ph+.01).length;
- c.fillText(Math.round(pm0)+' m'+(e.h?' · Valla '+Math.min(hn,10)+'/10':''),cx,cy+24);A.oy=cy;overlay()}
+ ring(-4,'#fff');ring(-1,'#d9482f');ring(3*lw,'#e3674f');ring(4*lw,'#d9482f');c.strokeStyle='#ffffff99';c.lineWidth=1;for(let i=1;i<8;i++)ring(i*lw);ring(8*lw,'#fff');ring(8*lw+3,'#6cc25d');
+ for(let i=0;i<16;i++){c.fillStyle=i%2?'#0b2e36':'#fff';c.fillRect(cx+L-3,cy+ry-8*lw+i*lw/2,6,lw/2)}
+ if(off){const a=pos(0,0),z=pos(0,8);line(a,z,3,'#fff')}
+ if(e.h)for(let i=0;i<10;i++){const m=45+35*i,b=A.b[3+4*i];for(let l=0;l<8;l++){const mine=l==3,a=pos(m,l+.08),z=pos(m,l+.92),hit=mine&&b.h===0;if(mine){line([a[0],a[1]-(hit?0:5)],[z[0],z[1]-(hit?0:5)],hit?3:5,hit?'#7d2415':b.h>0?'#7ee08a':'#ffd92e')}else line([a[0],a[1]-3],[z[0],z[1]-3],2,'#fff')}}
+ const f=field(),mine=f.find(q=>q.me);
+ f.map(q=>({...q,pt:pos(q.m,q.ln+.5)})).sort((a,b)=>a.pt[1]-b.pt[1]).forEach(q=>runner(q,q.pt[0],q.pt[1]+sz*.2,sz*(q.me?1.2:1),q.pt[2],6));
+ c.textAlign='center';c.textBaseline='middle';c.fillStyle='#0b2e36';c.font='600 15px Saira,sans-serif';
+ const hn=A.b.filter(b=>b.y=='a'&&b.h!=null).length;if(A.t>=0&&A.ph=='run'){c.fillText(Math.round(Math.min(D,mine.m))+' m',cx,cy-(e.h?10:0));if(e.h)c.fillText('Valla '+hn+'/10',cx,cy+10)}
+ // llegada: puesto y tiempo de cada atleta según van entrando
+ const fin=f.filter(q=>q.in&&q.t!=null).sort((a,b)=>a.t-b.t);
+ if(fin.length){const rh=lo?Math.min(17,(B-hudH)/8.4):20,w=Math.min(W-24,232),x=lo?10:cx-w/2,y=lo?hudH+4:T-8;c.fillStyle='#0b2e36';c.fillRect(x,y,w,8*rh+8);
+  fin.forEach((q,i)=>{const yy=y+4+(i+.5)*rh;if(q.me){c.fillStyle='#ffd92e';c.fillRect(x,yy-rh/2,w,rh)}c.fillStyle=q.me?'#0b2e36':'#fff';c.font='600 15px "Saira Condensed",sans-serif';c.textAlign='left';c.fillText(q.p+'.º '+q.n,x+30,yy+1);c.textAlign='right';c.fillText(fmt(A.ev,q.t),x+w-8,yy+1);c.fillStyle='#fff';c.fillRect(x+9,yy-6,14,12);c.fillStyle=KITS[q.kt].top;c.fillRect(x+10,yy-5,12,10)})}
+ A.ui={m:[cx,cy+(e.h?32:24)]};overlay()}
 function draw(){
- if(OV())return oval();
+ if(A.e.k=='race')return OV()?oval():straight();
  const e=A.e,k=e.k;sky(gy-34,A.ph=='done'&&A.mark);ground(k=='vert'?G.ev:k);
  const b=body(),o={w:G.cat,flip:b.flip,hip:b.y!=null,sway:Math.sin(A.t*18)*14},s=cam.s;let front=null;
  if(k=='jump'){const p0=G.ev=='long'?1:G.cat?9:11;if(p0>1){c.fillStyle='#d9482f';c.fillRect(X(0),gy-16,(p0)*s,38)}
@@ -431,10 +480,6 @@ function draw(){
    else{c.fillStyle='#fff';c.fillRect(X(0),gy-6,.12*s,12)}}flags()}
  if(G.ev=='high'){mats(.35,3.2,.7);front=bar(0,A.bar,A.fall)}
  if(G.ev=='pole'){mats(.5,3.6,.8);c.fillStyle='#33474d';c.fillRect(X(-.7),gy-4,.7*s,8);front=bar(.45,A.bar,A.fall)}
- if(k=='race'){const n=A.b.length-1;
-  [[-.045,1,-20],[.02,2,-8]].forEach(([d,kt,dy])=>{const pr=cl(A.t/A.last+.0,0,1.05),rt=G.m=='comp'&&G.riv[kt==1?0:3]?.l?.[0],x=b.x+(rt?cl(((A.est||rt)/rt-1)*n*2,-9,9)*pr:-(rq(A.t)-.62)*pr*9+d*40*pr),ph=x/2;c.save();c.translate(0,dy);let y=null,p=A.t<0?P.stand:runP(ph+.4);if(e.h){const i=Math.round((ph-3)/4)*4+3,q=ph-i;if(i>=0&&i<=n&&Math.abs(q)<.7){const v=1-(q/.7)**2;p=pm(p,P.hurdle,v*1.6);y=Y(1+.42*v)}}fig(X(x),y??gy,s*.96,p,{kit:KITS[kt],w:G.cat,hip:y!=null});c.restore()});
-  if(e.h)A.b.forEach((q,i)=>{if(q.y=='a'){const x=X(i*2),h=G.ev=='h400'?(G.cat?.76:.91):G.cat?.84:1.07,f=q.h===0?1:0;if(x>-60&&x<W+60){if(f){line([x,gy+8],[x+h*s*.8,gy+4],5,'#fff')}else{line([x-8,gy+12],[x-8,gy+12-h*s],3,'#0b2e36');line([x-14,gy+14-h*s],[x+6,gy+2-h*s],7,'#fff')}}}});
-  const fx=X(n*2);if(fx<W+40){c.fillStyle='#fff';c.fillRect(fx,gy-30,5,96);tag(fx,gy-120,'Meta')}}
  shadow(b.x,.35);
  if(front&&b.x<.2){front();front=null}
  const y=b.y!=null?Y(b.y):gy+2;
@@ -455,13 +500,15 @@ function overlay(h){
   c.fillStyle='#fffffff0';c.beginPath();c.moveTo(x,y);c.arc(x,y,r,0,a(e.max),true);c.fill();c.fillStyle='#ffd92e';c.beginPath();c.moveTo(x,y);c.arc(x,y,r,a(A.opt-w),a(A.opt+w),true);c.fill();
   line([x,y],[x+Math.cos(a(v))*r*1.08,y+Math.sin(a(v))*r*1.08],5,'#e8283c');tag(x+r*.5,y+18,e.gauge+' '+Math.round(v)+(pole?' %':'°'))}
  if(e.k=='spin'&&(A.ph=='run'||A.ph=='aim')){const r=46,x=W-r-16,y=132+r*.2+20,a=A.ph=='aim'?(A.t-A.last)/.15*.8:(phase()-A.b.length+1)*Math.PI;c.fillStyle='#fffffff0';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle='#6cc25d';c.beginPath();c.moveTo(x,y);c.arc(x,y,r,-Math.PI/2-.8,-Math.PI/2+.8);c.fill();line([x,y],[x+Math.sin(a)*r*.9,y-Math.cos(a)*r*.9],5,'#e8283c');c.fillStyle='#0b2e36';c.beginPath();c.arc(x,y,6,0,7);c.fill()}
- if(e.k=='race'){c.font='800 34px "Saira Condensed",sans-serif';const t=fmt(A.ev,Math.max(0,A.clk));c.fillStyle='#0b2e36';const oy=OV()?A.oy-36:76;c.fillRect(W/2-66,oy,132,46);c.fillStyle='#ffd92e';c.textAlign='center';c.fillText(t,W/2,oy+24)}
+ const ui=e.k=='race'?A.ui:null;
+ if(ui){const t=fmt(A.ev,Math.max(0,A.clk)),ps=A.pos&&A.t>0?A.pos+'.º':'';if(low8())$('ck').textContent=t+(ps?' · '+ps:'');else{$('ck').textContent='';const w=ps?190:132,x=W/2-w/2,y=hudH+10;c.font='800 34px "Saira Condensed",sans-serif';c.textAlign='center';c.fillStyle='#0b2e36';c.fillRect(x,y,132,46);c.fillStyle='#ffd92e';c.fillText(t,x+66,y+25);if(ps){c.fillRect(x+132,y,58,46);c.fillStyle='#0b2e36';c.fillText(ps,x+161,y+25)}}}
  // carril de ritmo
  if((A.ph=='run'||A.ph=='aim'||A.ph=='fly'&&A.fb.length)){const y=H-padH-34,x0=Math.max(56,W*.2),v=Math.min(300,W*.62),fly=A.ph=='fly',t=fly?A.f:A.ph=='aim'?A.last:A.t,l=fly?A.fb:A.b;
   c.fillStyle='#0b2e36';c.fillRect(0,y-26,W,52);c.fillStyle='#1d4a54';const w=win()*v;c.fillRect(x0-w,y-26,w*2,52);c.fillStyle='#fff';c.fillRect(x0-2,y-26,4,52);
   l.forEach(b=>{const x=x0+(b.t-t)*v;if(x<-20||x>W+20)return;const d=b.y=='a',r=d?15:17;c.fillStyle=b.h==null?(d?'#ffd92e':[,'#fff','#8fd8ea','#ffb27d'][b.n]):b.h>=.55?'#7ee08a':b.h>0?'#f2a65a':'#e8283c';if(b.h!=null&&x<x0-90)return;c.beginPath();if(d){c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath()}else c.arc(x,y,r,0,7);c.fill();if(!d){c.font='800 24px "Saira Condensed",sans-serif';c.textAlign='center';c.fillStyle='#0b2e36';c.fillText(b.n,x,y+1)}})}
- if(A.mt<.7&&A.msg){c.globalAlpha=cl((.7-A.mt)*4);tag(OV()?W/2:Math.max(80,W*.2+24),OV()?A.oy+50:H-padH-80-(calm?0:A.mt*14),A.msg,A.mq>=.9?'#ffd92e':A.mq>0?'#fff':'#e8283c',A.mq>0?'#0b2e36':'#fff');c.globalAlpha=1}
- if(A.t<0&&A.ph=='run'&&mode=='play'){c.font='800 44px "Saira Condensed",sans-serif';c.fillStyle='#0b2e36';c.textAlign='center';c.fillText(A.t<-.9?'Preparados':'¡Ya!',W/2,OV()?A.oy-62:Math.max(160,gy*.42))}
+ if(A.mt<.7&&A.msg){c.globalAlpha=cl((.7-A.mt)*4);tag(ui?ui.m[0]:Math.max(80,W*.2+24),ui?ui.m[1]:H-padH-80-(calm?0:A.mt*14),A.msg,A.mq>=.9?'#ffd92e':A.mq>0?'#fff':'#e8283c',A.mq>0?'#0b2e36':'#fff');c.globalAlpha=1}
+ if(ui&&A.t<0&&mode=='play')tag(...ui.m,A.t<-.9?'Preparados':'¡Ya!','#ffd92e','#0b2e36');
+ else if(A.t<0&&A.ph=='run'&&mode=='play'){c.font='800 44px "Saira Condensed",sans-serif';c.fillStyle='#0b2e36';c.textAlign='center';c.fillText(A.t<-.9?'Preparados':'¡Ya!',W/2,Math.max(160,gy*.42))}
 }
 /* ---------- competición ---------- */
 const g0=()=>rnd(-1,1)+rnd(-1,1)+rnd(-1,1); // ~normal, sd 1
@@ -481,7 +528,7 @@ const GUEST={h400:[['Robert Diez',49.5],['Darío Ortega',50.99]],long:[['Robert 
 function rivals(){const e=EV[G.ev],q=ref(G.lv,G.ev,G.cat),sd=e.k=='vert'?.007:e.k=='jump'?.008:.014;
  const ct=G.K?.t=='ctl',gs=G.lv==0&&!G.cat&&!ct&&GUEST[G.ev]||[],field=[...gs,...(ct?mixed(cast(0,G.ev,G.cat)):cast(G.lv,G.ev,G.cat)).map((n,i)=>[n,slot(q,i)])];
  if(e.k=='race'){const ad=windy(G.ev)?1-.004*G.wind:1;return field.slice(0,7).map(([n,v])=>({n,l:[Math.random()<.02?null:r2(Math.max(v*(ct?1.025:1)/half(form(.008))*ad,e.wr[G.cat]*.997))]}))}
- return field.map(([n,v])=>{const t=Math.min(v*(ct?.93:1)*form(sd),EV[G.ev].wr[G.cat]*1.005);if(e.k=='vert'){const l=G.hs.filter(h=>h<=t+.006);return{n,a:l.length?l[l.length-1]:null,f:Math.random()*3|0}}
+ return field.map(([n,v])=>{const t=Math.min(v*(ct?.93:1)*form(sd),EV[G.ev].wr[G.cat]*1.005);if(e.k=='vert'){const l=G.hs.filter(h=>h<=t+.006);return{n,c:vcard(l.length)}}
   const k=Math.random()*6|0;return{n,l:Array.from({length:6},(_,j)=>j==k?r2(t):Math.random()<.24?null:r2(t*(1-rnd(.004,e.k=='jump'?.045:.07))))}})}
 // reparto habitual de puntos por prueba en decatlón y heptatlón
 const SHARE=[[.108,.113,.095,.096,.107,.114,.095,.11,.085,.077],[.165,.155,.13,.145,.15,.125,.13]];
@@ -493,48 +540,64 @@ const nTry=()=>G.m=='comb'?3:6;
 function best(){if(!G)return 0;if(G.hs)return G.clr;const a=G.att.filter(v=>v!=null);return a.length?(low(G.ev)?Math.min(...a):Math.max(...a)):null}
 const keep=()=>{if(G?.K){if(G.K.t!='tr'&&S.car)S.car.g=G.fin?null:G;return save()}S.cur=G&&G.m!='prac'&&!G.end?G:null;save()};
 function hud(){const e=EV[G.ev],k=e.k;$('hn').textContent=(G.m=='comb'?CMB[G.cat].n+' '+(G.ci+1)+'/'+CMB[G.cat].l.length+': ':'')+e.n;
- const a=[];if(G.K)a.push({tr:'Entrenamiento',ctl:'Control',nac:'Nacional',eur:'Europeo',mun:'Mundial'}[G.K.t]);if(k=='vert'&&G.K?.t=='tr')a.push('Listón '+fmt(G.ev,G.hs[G.hx]));else if(k=='vert')a.push('Listón '+fmt(G.ev,G.hs[G.hx]),'Intento '+(G.fails+1)+'/3');else if(k!='race'&&G.K?.t!='tr')a.push(G.m=='prac'?'Entrenamiento':'Intento '+Math.min(nTry(),G.att.length+1)+'/'+nTry());if(k=='jump'||k=='jav'||G.ev=='disc'||G.m!='comb'&&windy(G.ev))a.push('Viento '+wnd(G.wind));if(G.m=='comb')a.push(G.pts.reduce((x,y)=>x+y,0)+' puntos');$('hs').textContent=a.join(' · ');$('snd').textContent=S.snd?'Sonido sí':'Sonido no'}
-function sheet(h){const s=$('sheet');s.innerHTML=h;s.hidden=false;s.scrollTop=0;$('pads').hidden=true;const bs=[...s.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);setTimeout(()=>{bs.forEach(b=>b.disabled=false);if(!s.contains(document.activeElement))s.querySelector('.go')?.focus({preventScroll:true})},350)}
+ const a=[];if(G.K)a.push({tr:'Entrenamiento',ctl:'Control',nac:'Nacional',eur:'Europeo',mun:'Mundial'}[G.K.t]);if(k=='vert'&&G.K?.t=='tr')a.push('Listón '+fmt(G.ev,G.hs[G.hx]));else if(k=='vert')a.push('Listón '+fmt(G.ev,G.hs[G.hx]),'Intento '+Math.min(3,G.fails+1)+'/3','Nulos '+mine().reduce((x,v)=>x+nx(v),0));else if(k!='race'&&G.K?.t!='tr')a.push(G.m=='prac'?'Entrenamiento':'Intento '+Math.min(nTry(),G.att.length+1)+'/'+nTry());if(k=='jump'||k=='jav'||G.ev=='disc'||G.m!='comb'&&windy(G.ev))a.push('Viento '+wnd(G.wind));if(G.m=='comb')a.push(G.pts.reduce((x,y)=>x+y,0)+' puntos');$('hs').textContent=a.join(' · ');$('snd').textContent=S.snd?'Sonido sí':'Sonido no';$('ck').textContent=''}
+function sheet(h){const s=$('sheet');s.innerHTML=h;s.hidden=false;s.scrollTop=0;const cd=s.querySelector('.card');if(cd)cd.scrollLeft=1e4;$('pads').hidden=true;const bs=[...s.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);setTimeout(()=>{bs.forEach(b=>b.disabled=false);if(!s.contains(document.activeElement))s.querySelector('.go')?.focus({preventScroll:true})},350)}
 function pre(){mode='pre';if(G.K?.t=='tr'&&G.hs){const t=kTop(G.K,G.ev,G.cat)*.86;G.hx=Math.max(0,G.hs.filter(h=>h<=t).length-1)}newAtt();hud();keep();const e=EV[G.ev],v=e.k=='vert',first=!G.att.length&&!(v&&G.tot);
- sheet(`<h2>${v?'Listón a '+fmt(G.ev,G.hs[G.hx]):first?e.n:'Intento '+(G.att.length+1)}</h2>${!first||G.m=='prac'?'':'<p><b>'+day().n+'.</b> '+day().t+'</p>'}${first?'<ol>'+e.help.map(h=>'<li>'+h+'</li>').join('')+'</ol>':v&&best()?'<p>Tu mejor salto: '+fmt(G.ev,best())+'</p>':''}
- <div class="row">${v&&G.K?.t!='tr'&&G.hx<G.hs.length-1?'<button data-a="pass">Pasar a '+fmt(G.ev,G.hs[G.hx+1])+'</button>':''}${v&&!G.K&&G.m=='prac'&&G.hx?'<button data-a="low">Bajar a '+fmt(G.ev,G.hs[G.hx-1])+'</button>':''}<button class="go" data-a="go">Empezar</button></div>`)}
+ sheet(`<h2>${v?'Listón a '+fmt(G.ev,G.hs[G.hx]):first?e.n:'Intento '+(G.att.length+1)}</h2>${!first||G.m=='prac'?'':'<p><b>'+day().n+'.</b> '+day().t+'</p>'}${first?'<ol>'+e.help.map(h=>'<li>'+h+'</li>').join('')+'</ol>':v&&G.K?.t!='tr'?miss()+(G.m=='comp'?'':own()):''}
+ <div class="row">${v&&G.K?.t!='tr'&&G.hx<G.hs.length-1?'<button data-a="pass">Pasar a '+fmt(G.ev,G.hs[G.hx+1])+'</button>':''}${v&&!G.K&&G.m=='prac'&&G.hx?'<button data-a="low">Bajar a '+fmt(G.ev,G.hs[G.hx-1])+'</button>':''}<button class="go" data-a="go">Empezar</button></div>${v&&!first&&G.m=='comp'&&G.K?.t!='tr'?rows(table()):''}`)}
 function go(){wake();newAtt();$('sheet').hidden=true;$('pads').hidden=false;$('pan').textContent=A.e.act;document.activeElement?.blur();size();mode='play';hud()}
 function pbCheck(m){const k=G.cat+G.ev,o=S.pb[k],lo=EV[G.ev].k=='race';if(m==null||(windy(G.ev)&&G.wind>2&&G.m!='comb'))return'';if(o==null||(lo?m<o:m>o)){S.pb[k]=m;const w=EV[G.ev].wr?.[G.cat];return w&&(lo?m<w:m>w)?'Supera el récord mundial.':'Nueva marca personal.'}return''}
 function finish(){
  if(G.K?.t=='tr')return trained();mode='res';const e=EV[G.ev],m=A.mark,note=pbCheck(m);let next='Siguiente intento',end=false,extra='';
  if(e.k=='vert'){G.tot++;const h=G.hs[G.hx];G.log.push([h,m!=null]);if(m!=null){G.clr=h;G.lastF=G.fails;G.fails=0;if(G.hx<G.hs.length-1)G.hx++;else end=true;next='Siguiente altura'}else{G.fails++;if(G.fails>=3){if(G.m=='prac')G.fails=0;else end=true}}
-  const by={};G.log.forEach(([h,o])=>by[h]=(by[h]||'')+(o?'O':'X'));extra='<div class="tries">'+Object.keys(by).sort((a,b)=>a-b).slice(-6).map(h=>`<i class="${+h==G.clr?'best':''}">${fmt(G.ev,+h)} ${by[h]}</i>`).join('')+'</div>'}
+  extra=G.m=='comp'?'':own()}
  else{G.att.push(m);if(G.m!='prac'){if(e.k=='race'||G.att.length>=nTry())end=true;else if(G.m=='comp'&&G.att.length==3&&table().findIndex(r=>r.me)>7){end=true;G.cut=1}}
   if(e.k!='race')extra='<div class="tries">'+G.att.slice(-6).map(v=>`<i class="${v!=null&&v==best()?'best':''}">${fmt(G.ev,v)}</i>`).join('')+'</div>'}
  const w=windy(G.ev)&&G.m!='comb'&&m!=null||e.k=='jump'&&m!=null?'Viento '+wnd(G.wind)+(G.wind>2?', no vale como récord personal. ':'. '):'';
  const tip=m!=null||A.f?(A.r!=null?`Ritmo ${Math.round(A.r*100)} %, ${e.gauge.toLowerCase()} ${Math.round(A.ang)}${G.ev=='pole'?' %':'°'}${A.gap&&(e.k=='jump'||e.k=='jav')?', a '+Math.round(A.gap*100)+' cm de la línea':''}.${Math.abs(A.lk)>.007?(A.lk>0?' Buenas sensaciones: +':' Piernas pesadas: −')+(Math.abs(A.lk)*100).toFixed(1).replace('.',',')+' %.':''}`:e.k=='race'?`Ritmo ${Math.round(rq()*100)} %.`:''):'';
  const done=end?(G.m=='comb'?closeEv():null):null;
- if(!end){G.wind=newWind()}else if(G.m!='comb'){G.end=1;if(G.m=='comp')adv(table().findIndex(r=>r.me),best()==null)}keep();hud();
- const tb=G.m=='comp'?(end?'':rows(table())):'';
+ if(!end){G.wind=newWind()}else if(G.m!='comb'){G.end=1;if(G.m=='comp')adv(pos(table()),best()==null,best())}keep();hud();
+ const tb=G.m=='comp'?(end&&!G.hs?'':rows(table())):'';
  sheet(`<div class="big">${m==null&&e.k=='vert'?(A.why.startsWith('Nulo')?'Nulo':'Derribo'):fmt(G.ev,m)}</div><p>${m==null?(w=>w[0].toUpperCase()+w.slice(1))(A.why.replace('Nulo: ',''))+'. ':''}${note?'<b>'+note+'</b> ':''}${w}${tip}</p>${done!=null?'<p>'+(best()!=null?'Mejor marca: '+fmt(G.ev,e.k=='race'?m:best())+'. ':'')+'<b>'+done+' puntos</b></p>':''}${extra}
  <div class="row"><button class="go" data-a="${end?(G.m=='comb'?'cnext':'final'):'pre'}">${end?'Ver clasificación':next}</button></div>${tb}`)}
 const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt()+';'),me=()=>G.K?esc(G.K.name):'Tú';
-function table(){const n=G.att.length;let r;
- if(G.hs){const top=G.end?99:G.hs[G.hx];r=G.riv.map(v=>({n:v.n,b:v.a!=null&&v.a<=top?v.a:v.a!=null?G.hs.filter(h=>h<=top).pop():null,s:-v.f}));r.push({n:me(),me:1,b:G.clr,s:-G.lastF})}
- else{const f=l=>l.filter(v=>v!=null).sort((a,b)=>b-a);r=G.riv.map(v=>{const l=f(v.l.slice(0,n));return{n:v.n,b:l[0]??null,s:l[1]||0,all:v}});const l=f(G.att);r.push({n:me(),me:1,b:l[0]??null,s:l[1]||0});
+// pértiga y altura: tarjeta de cada atleta, una casilla por altura (O, XO, XXO, XXX o – si la pasa)
+function vcard(k){const last=k-1,from=Math.max(0,last-4-(Math.random()*4|0));return G.hs.map((h,i)=>{const u=Math.random();return i>k||i<from?i>k?'':'–':i==k?'XXX':i==last?(u<.45?'O':u<.77?'XO':'XXO'):i>from&&u<.1?'–':u<.8?'O':u<.94?'XO':'XXO'})}
+const mine=()=>G.hs.map((h,i)=>{const l=G.log.filter(z=>z[0]==h).map(z=>z[1]?'O':'X').join('');return i<G.hx&&!l.includes('O')?l+'–':l});
+const nx=t=>t.split('X').length-1;
+// empates como en el reglamento: menos nulos en la última altura superada; después, menos nulos en total hasta ella
+function vrow(n,c,me){let b=-1;c.forEach((v,i)=>{if(v.includes('O'))b=i});return{n,me,c,b:b<0?null:G.hs[b],x1:b<0?0:nx(c[b]),x2:c.slice(0,b+1).reduce((a,v)=>a+nx(v),0)}}
+function vtable(){const now=G.end?99:G.hx,tr=G.end?0:mine()[G.hx].length,r=G.riv.map(v=>{if(!v.c)v.c=vcard(G.hs.filter(h=>v.a!=null&&h<=v.a).length);return vrow(v.n,v.c.map((t,i)=>i<now?t:i==now?(t=='–'?'':t.slice(0,tr)):''))});r.push(vrow(me(),mine(),1));
+ const cmp=(a,b)=>(b.b||0)-(a.b||0)||a.x1-b.x1||a.x2-b.x2;r.sort(cmp);r.forEach((v,i)=>{v.p=i&&!cmp(r[i-1],v)?r[i-1].p:i});r.forEach(v=>v.tie=r.filter(z=>z.p==v.p).length>1);return r}
+const pos=t=>{const i=t.findIndex(r=>r.me);return t[i].p??i};
+const marks=t=>t.replace(/X+/g,'<span class="x">$&</span>').replace('O','<span class="o">O</span>');
+function card(t){const ix=G.hs.map((h,i)=>i).filter(i=>i==G.hx&&!G.end||t.some(r=>/[XO]/.test(r.c[i])));
+ return`<div class="card" tabindex="0" role="region" aria-label="Saltos y nulos por altura"><table><tr><th>Atleta</th>${ix.map(i=>`<th class="${i==G.hx&&!G.end?'now':''}">${fmt(G.ev,G.hs[i]).replace(/\s*m$/,'')}</th>`).join('')}</tr>${t.map(r=>`<tr class="${r.me?'me':''}"><td>${r.p+1}. ${r.n}<small>${r.b==null?'Sin marca':fmt(G.ev,r.b)+', '+r.x2+(r.x2==1?' nulo':' nulos')}</small></td>${ix.map(i=>`<td class="${i==G.hx&&!G.end?'now':''}">${marks(r.c[i])}</td>`).join('')}</tr>`).join('')}</table></div><p class="key">O válido, X nulo, – altura pasada. Si hay empate, gana quien tiene menos nulos en su última altura superada y, si sigue igual, menos nulos en total hasta ella.</p>`}
+const own=()=>{const c=mine();return'<div class="tries">'+G.hs.map((h,i)=>[h,c[i]]).filter(z=>/[XO]/.test(z[1])).slice(-6).map(([h,t])=>`<i class="${h==G.clr?'best':''}">${fmt(G.ev,h)} ${marks(t)}</i>`).join('')+'</div>'};
+const miss=()=>{const c=mine(),a=nx(c[G.hx]),b=c.reduce((x,v)=>x+nx(v),0);return`<p><b>Nulos a ${fmt(G.ev,G.hs[G.hx])}: ${a}. En total: ${b}.</b>${G.fails>a?' Con '+(3-G.fails)+(3-G.fails==1?' nulo':' nulos')+' más quedas fuera.':''}</p>`};
+function table(){if(G.hs)return vtable();const n=G.att.length;let r;
+ {const f=l=>l.filter(v=>v!=null).sort((a,b)=>b-a);r=G.riv.map(v=>{const l=f(v.l.slice(0,n));return{n:v.n,b:l[0]??null,s:l[1]||0,all:v}});const l=f(G.att);r.push({n:me(),me:1,b:l[0]??null,s:l[1]||0});
   if(n>3){const at3=[...G.riv.map(v=>({v,b:f(v.l.slice(0,3))[0]||0}))].sort((a,b)=>b.b-a.b).slice(7).map(z=>z.v);r.forEach(z=>{if(at3.includes(z.all)){z.b=f(z.all.l.slice(0,3))[0]??null;z.cut=1}})}}
  return r.sort((a,b)=>(a.cut||0)-(b.cut||0)||(low(G.ev)?(a.b??1e9)-(b.b??1e9):(b.b||0)-(a.b||0))||b.s-a.s)}
-const rows=(t,f=v=>v.b==null?'Sin marca':fmt(G.ev,v.b))=>'<table>'+t.map((r,i)=>`<tr class="${r.me?'me':r.cut?'cut':''}"><td>${i+1}</td><td>${r.n}</td><td>${f(r)}</td></tr>`).join('')+'</table>';
+const rows=(t,f)=>t[0].c?card(t):rows0(t,f),rows0=(t,f=v=>v.b==null?'Sin marca':fmt(G.ev,v.b))=>'<table>'+t.map((r,i)=>`<tr class="${r.me?'me':r.cut?'cut':''}"><td>${i+1}</td><td>${r.n}</td><td>${f(r)}</td></tr>`).join('')+'</table>';
 // oros confirmados del Campeonato de España en pista cubierta, Valencia 2026
 const VAL={pole:[5.5,4.35],long:[8.19,6.62],triple:[0,13.36],shot:[19.07,16.89]};
 const versus=(ev,m)=>{if(G.K?.t=='ctl'||m==null||!real(G.lv,ev,G.cat))return'';const q=ref(G.lv,ev,G.cat),f=v=>ev=='comb'?v+' puntos':fmt(ev,v);return` En ${CH[G.lv]} el oro fue ${f(q[0])}${(low(ev)?m<q[0]:m>q[0])?': tu marca lo habría ganado':''}.${G.lv==0&&VAL[ev]?.[G.cat]?' En pista cubierta, en Valencia, '+f(VAL[ev][G.cat])+'.':''}`};
 const BACK='<button class="go" data-a="menu">Seguir con la carrera</button>';
 // los tres primeros pasan al campeonato siguiente; si no, se vuelve al Nacional. S.q guarda la plaza conseguida por prueba
-function adv(p,none){if(G.K||G.adv)return;const k=G.cat+(G.m=='comb'?'comb':G.ev),ok=!none&&p<3;S.q??={};if(ok&&G.lv<2)S.q[k]=G.lv+1;else delete S.q[k];
+function adv(p,none,m){if(G.K||G.adv)return;const k=G.cat+(G.m=='comb'?'comb':G.ev),B=(S.b??={})[k]??=[],o=B[G.lv];
+ // mejor resultado en cada campeonato: manda el puesto y, a igual puesto, la marca
+ if(!none&&(!o||p<o[0]||p==o[0]&&(low(k.slice(1))?m<o[1]:m>o[1])))B[G.lv]=[p,m];
+ const ok=!none&&p<3;S.q??={};if(ok&&G.lv<2)S.q[k]=G.lv+1;else delete S.q[k];
  G.adv={up:ok&&G.lv<2,t:G.lv==2?(ok&&!p?(G.cat?'¡Campeona':'¡Campeón')+' del mundo!':'Fin del recorrido en el Mundial.'):ok?(G.cat?'¡Clasificada':'¡Clasificado')+' para el '+LV[G.lv+1]+'!':'Solo pasan los tres primeros. Vuelves al Nacional.'};save()}
 const advMsg=()=>G.adv?'<p class="msg">'+G.adv.t+'</p>':'',advBtn=()=>G.K?BACK:(G.adv?.up?'<button class="go" data-a="up">Ir al '+LV[G.lv+1]+'</button>':'<button class="go" data-a="again">Empezar en el Nacional</button>')+'<button data-a="menu">Elegir prueba</button>';
 const place=p=>['Oro','Plata','Bronce'][p]||(p+1)+'.º puesto';
-function final(){mode='res';const t=table(),p=t.findIndex(r=>r.me),none=best()==null,kr=G.K?result(p,best()):'';if(!none&&p<3)crowd(.5,3);
+function final(){mode='res';const t=table(),p=pos(t),tie=t.find(r=>r.me).tie,none=best()==null,kr=G.K?result(p,best()):'';if(!none&&p<3)crowd(.5,3);
  const wr=EV[G.ev].wr[G.cat],beat=!none&&(low(G.ev)?best()<wr:best()>wr);
- sheet(`<div class="big">${none?'Sin marca':place(p)}</div><p>${G.cut?'Solo los ocho primeros tienen mejora tras el tercer intento. ':''}${EV[G.ev].n}, ${G.K?.t=='ctl'?'control de clasificación':'nivel '+LV[G.lv].toLowerCase()}.${beat?' Mejor que el récord mundial real.':''}${versus(G.ev,best())}</p>${kr}${advMsg()}<div class="row">${advBtn()}</div>${rows(t)}`)}
+ sheet(`<div class="big">${none?'Sin marca':place(p)+(tie?p==1?' compartida':' compartido':'')}</div><p>${G.cut?'Solo los ocho primeros tienen mejora tras el tercer intento. ':''}${EV[G.ev].n}, ${G.K?.t=='ctl'?'control de clasificación':'nivel '+LV[G.lv].toLowerCase()}.${beat?' Mejor que el récord mundial real.':''}${versus(G.ev,best())}</p>${kr}${advMsg()}<div class="row">${advBtn()}</div>${rows(t)}`)}
 function closeEv(){const e=EV[G.ev],m=e.k=='race'?G.att[0]:best(),p=pts(G.cat,G.ev,m);G.pts.push(p);G.mk.push(m);G.wait=1;return p}
 function cnext(){mode='res';const L=CMB[G.cat].l,n=G.pts.length,sum=l=>l.slice(0,n).reduce((a,b)=>a+b,0),mine=sum(G.pts),t=[...G.riv.map(r=>({n:r.n,b:sum(r.l)})),{n:me(),me:1,b:mine}].sort((a,b)=>b.b-a.b),p=t.findIndex(r=>r.me),fin=n>=L.length;let msg='',kr='';
- if(fin){const k=G.cat+'comb';if(!S.pb[k]||mine>S.pb[k]){S.pb[k]=mine;msg=' Nueva marca personal.'}msg+=versus('comb',mine);G.end=1;keep();if(p<3)crowd(.5,3);if(G.K)kr=result(p,mine);else{adv(p,!mine);kr=advMsg()}}
+ if(fin){const k=G.cat+'comb';if(!S.pb[k]||mine>S.pb[k]){S.pb[k]=mine;msg=' Nueva marca personal.'}msg+=versus('comb',mine);G.end=1;keep();if(p<3)crowd(.5,3);if(G.K)kr=result(p,mine);else{adv(p,!mine,mine);kr=advMsg()}}
  sheet(`<h2>${fin?place(p)+' en '+CMB[G.cat].n.toLowerCase():'Tras '+n+' de '+L.length+' pruebas'}</h2><p class="big">${mine} puntos</p><p>${msg}</p>${kr}<div class="tries">${G.pts.map((v,i)=>`<i>${EV[L[i]].n} ${G.mk[i]==null?'sin marca':fmt(L[i],G.mk[i])}, ${v}</i>`).join('')}</div>
  <div class="row">${fin?advBtn():`<button class="go" data-a="cgo">${n==(G.cat?4:5)?'Segundo día: ':'Siguiente: '}${EV[L[n]].n}</button>`}</div>${rows(t,r=>r.b)}`)}
 const ACT={go,pre,final,cnext,menu:toMenu,up(){S.lv=G.lv+1;start(G.m,G.ev)},again(){S.lv=0;start(G.m,G.ev)},pass(){G.hx++;pre()},low(){G.hx--;G.fails=0;pre()},cgo(){G.wait=0;G.ci++;setEv(CMB[G.cat].l[G.ci]);pre()}};
@@ -620,7 +683,7 @@ const lost=()=>{if(mode=='play'&&A&&A.ph!='done'&&A.ph!='fly')pre()};addEventLis
 /* ---------- menú ---------- */
 const DPR=()=>Math.min(2,devicePixelRatio||1);
 function fit(cv){const r=cv.getBoundingClientRect(),d=DPR();if(cv.width!=Math.round(r.width*d)||cv.height!=Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);W=r.width;H=r.height}
-function size(){if($('game').hidden)return;fit($('cv'));padH=$('pads').hidden?130:$('pads').offsetHeight;gy=Math.max(H*.4,Math.min(H*.66,H-padH-105))}
+function size(){if($('game').hidden)return;fit($('cv'));padH=$('pads').hidden?130:$('pads').offsetHeight;hudH=$('hud').offsetHeight;gy=Math.max(H*.4,Math.min(H*.66,H-padH-105))}
 const ICON={r100:'#ffd92e',h110:'#a5dfe8',h100:'#f6b7a9',h400:'#bfe3b6',pole:'#a5dfe8',high:'#ffd92e',long:'#e8cf97',triple:'#f6b7a9',shot:'#bfe3b6',hammer:'#a5dfe8',jav:'#ffd92e',disc:'#f6b7a9'};
 function icon(cv,ev,cat=S.cat){fit(cv);const s=54,g=H-14,x=W/2,o={w:cat};c.fillStyle=ICON[ev];c.fillRect(0,0,W,H);c.fillStyle=ev=='long'||ev=='triple'?'#d5b877':'#d9482f';if(ev=='shot'||ev=='disc'||ev=='hammer')c.fillStyle='#6cc25d';c.fillRect(0,g,W,20);let h;
  if(low(ev)){if(ev!='r100'){const a=ev=='h400'?30:42;line([x+18,g],[x+18,g-a],4,'#0b2e36');line([x+2,g-a],[x+34,g-a],8,'#fff');fig(x+2,g-a-6,s,P.hurdle,{...o,hip:1})}else fig(x,g,s,runP(.35),o)}
@@ -636,13 +699,15 @@ const seg=(id,l,k,f=menu)=>{$(id).innerHTML=l.map((t,i)=>`<button id="${id}${i}"
 // pantalla de cada prueba: recorrido Nacional, Europeo, Mundial
 let pick=null,top0=0;
 function level(ev){
- if(mode=='menu')top0=$('menu').scrollTop;pick=ev;mode='level';A=null;G=null;$('menu').hidden=$('game').hidden=true;$('lvl').hidden=false;const q=S.cat,cb=ev=='comb',f=v=>cb?v+' puntos':fmt(ev,v),pb=S.pb[q+ev];
+ if(mode=='menu')top0=$('menu').scrollTop;const nw=mode!='level';pick=ev;mode='level';A=null;G=null;$('menu').hidden=$('game').hidden=true;$('lvl').hidden=false;const q=S.cat,cb=ev=='comb',f=v=>cb?v+' puntos':fmt(ev,v),pb=S.pb[q+ev];
  $('lh').textContent=cb?CMB[q].n:EV[ev].n;$('lp').textContent=['Hombres','Mujeres'][q]+'. '+(pb?'Tu marca: '+f(pb)+'.':'Sin marca aún.');icon($('lc'),cb?'jav':ev,q);
  const pr=!cb&&S.md,at=S.q?.[q+ev]||0;
  $('lb').innerHTML=(cb?'':'<div class="seg" id="smd" role="group" aria-label="Modo"></div>')+(pr?'<p style="margin-top:14px">Intentos libres, sin rivales.</p><button class="go wide" id="lgo">Entrenar</button>'
   :`<div class="road" style="margin-top:14px">${LV.map((n,i)=>{const g=ref(i,ev,q)[0];return`<div class="${i<at?'ok':i==at?'on':''}"><b>${n}</b>${i<at?'Superado':CH[i]+'<br>Oro '+(real(i,ev,q)?'':'estimado ')+f(g)}</div>`}).join('')}</div>
+  <h2>Tu mejor resultado</h2><table id="lbest">${LV.map((n,i)=>{const b=S.b?.[q+ev]?.[i];return`<tr><td>${n}</td><td>${b?place(b[0]):'Sin resultado'}</td><td>${b?f(b[1]):'–'}</td></tr>`}).join('')}</table>
   <p style="margin-top:12px">Empiezas en el Nacional. Los tres primeros van al Europeo y los tres primeros del Europeo, al Mundial. Si no te clasificas, vuelves al Nacional.</p><button class="go wide" id="lgo">${at?'Competir en el '+LV[at]:'Empezar en el Nacional'}</button>`);
  if(!cb)seg('smd',['Competición','Entrenar'],'md',()=>level(ev));
+ if(nw)$('lvl').scrollTop=0;
  $('lgo').onclick=()=>{S.lv=pr?0:at;save();start(cb?'comb':pr?'prac':'comp',ev)}}
 $('lout').onclick=()=>{$('lvl').hidden=true;$('menu').hidden=false;mode='menu';menu();$('menu').scrollTop=top0};
 function menu(){
@@ -666,6 +731,6 @@ function loop(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=performance.now(
  else if(A){size();if(mode=='play')step(dt);if(A){camGoal(1-Math.exp(-dt*(A.e.k=='spin'||A.e.k=='jav'?16:7)));draw()}}
  requestAnimationFrame(loop)}
 menu();requestAnimationFrame(loop);restore();
-self.__t={GUEST,kTop,minOf,power,get S(){return S},career,CAST,form,ref,top,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
+self.__t={setEv,go,rivs,field,DIST,vrow,vtable,card,GUEST,kTop,minOf,power,get S(){return S},career,CAST,form,ref,top,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
 }
 </script></body></html>

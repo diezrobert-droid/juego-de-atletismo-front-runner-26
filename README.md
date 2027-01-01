@@ -53,3 +53,15 @@ El 400 m vallas y el 400 m del decatlón se dibujan en el óvalo (`oval`); `mete
 ## Recorrido por prueba
 
 Fuera del modo carrera, cada prueba empieza en el Nacional; los tres primeros pasan al Europeo y de ahí al Mundial (`adv`, plaza guardada en `S.q`).
+
+## Nulos en altura y pértiga
+
+Cada atleta tiene una tarjeta con una casilla por altura (`vcard`, `mine`). `vtable` desempata por nulos en la última altura superada y después por nulos totales hasta ella; si siguen iguales, comparten puesto.
+
+## Mejor resultado por campeonato
+
+`S.b` guarda puesto y marca de cada prueba en Nacional, Europeo y Mundial. `reset` pone los récords personales a cero una sola vez por dispositivo (`S.v`).
+
+## Carreras con ocho calles
+
+`field` coloca a cada atleta según la fracción de su propio tiempo que lleva el reloj, así que cruza la meta cuando el reloj marca su marca. `straight` dibuja la recta (100 m y vallas cortas) y `oval` el resto. En combinadas el tiempo de los rivales sale de los puntos que suman (`rivs`).
