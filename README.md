@@ -133,9 +133,15 @@ La longitud de combinadas lleva un extra de marca por nivel (en `rel`) y más ma
 
 La técnica de cada intento (0-100 %) se convierte en marca con una escala única por prueba (`scale` y `M` en `www/index.html`), igual en todas las etapas: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y **98 % el récord del mundo**. El peso lleva su propia escala (`SCQ`), más suave en los niveles medios, y con un 98 % da al menos 23,50 m en hombres. Los márgenes de pulsación también son iguales. Solo cambian los rivales. En los cuatro saltos la técnica se multiplica por 1,01 (`vq` en altura y pértiga; `A.Q` en longitud y triple), para que sean un 1 % más fáciles. En altura y pértiga, además, los fallos restan solo un 55 % (`vq`): ayuda a quien comete fallos pequeños sin acercar el récord del mundo. El viento, el día y las sensaciones mueven un poco la marca. En combinadas, un 98 % en todas las pruebas suma el récord mundial (con 2 o 3 puntos de diferencia por redondeo).
 
-## Premios
+## Dinero, viajes y energía
 
-Cada puesto con premio real suma dinero (`PZ` y `prize`; se guarda en `S.mo[sexo+prueba][etapa]=[dólares, euros, veces]`). Sale en el resultado, en la portada (botón «Premios», con el desglose) y en la página de la prueba. Importes, fuentes y estimaciones en `datos-campeonatos.md`.
+- **Saldo** (`S.eu`): uno para todas las pruebas. Empieza con 12.000 € (`BECA`) y puede bajar a −30.000 € (`DEBT`) solo por viajes, para que nunca te quedes sin competir.
+- **Premios** (`PZ`, `prize`): los reales de cada competición. Cada etapa paga una vez por temporada; al repetir solo se cobra la mejora (`se.pz`). Fuentes en `datos-campeonatos.md`.
+- **Viajes** (`TRIP`): desplazamiento, hotel y comidas de cada etapa. Precios inventados, orientativos.
+- **Repetir** (`FEE`): de 20.000 € en los Juegos a 2.000 € en Madrid. Una etapa empezada y abandonada cuenta como hecha (`se.e`).
+- **Energía** (`se.en`, 0 a 100, por prueba): baja al competir (`COST`) y se recupera algo tras cada etapa o al saltarse una. Por debajo de 70 baja el margen al pulsar (hasta un 20 %) y la marca (hasta un 2 %).
+- **Compras** (`SHOP`): fisioterapeuta, nutricionista, entrenador y material (`S.kit`). Dan energía o margen al pulsar, nunca marca: el 98 % sigue siendo el récord del mundo.
+- Los entrenamientos y las competiciones de control no cuestan nada.
 
 ## Rondas
 

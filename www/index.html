@@ -103,6 +103,7 @@ tr.me{background:var(--sun)}
 @media(hover:none){#pads small{display:none}}
 @media(max-height:520px){#pads button{height:66px;font-size:21px}#pads small{display:none}#sheet{max-height:84%}.cer~table,.cer+p{display:none}#hud{flex-wrap:nowrap}#rc{order:0;flex:none;display:grid;grid-template-columns:auto auto;gap:3px 12px;border:0;padding:0;font-size:13px}#pod{position:absolute;top:100%;left:0;right:0;background:var(--hud);padding:3px 12px 4px;border:0;min-height:26px;font-size:13px}#pod u{display:flex;gap:6px}}
 #lb .seg{display:inline-flex}#lb .seg button{color:#fff}#lb .seg{background:var(--ink)}#lb .seg button[aria-pressed=true]{color:var(--ink)}
+.enr{height:16px;border-radius:8px;background:#0b2e3626;overflow:hidden;margin:4px 0 8px}.enr i{display:block;height:100%}.shp{list-style:none;padding:0;margin:8px 0 18px}.shp li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #0b2e3626}.shp span{display:block;font-size:15px}.shp button{flex:none;min-width:104px}.st button small{display:block;font-size:13px;margin:0}
 .card .ms,.ms{display:inline!important;font-size:13px;opacity:.8}</style></head><body>
 <div id="menu">
  <div id="hero"><canvas id="hc" aria-hidden="true"></canvas><div><h1>Grand Slam Field</h1><p>Carreras, saltos, lanzamientos y combinadas.</p></div></div>
@@ -406,7 +407,7 @@ try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY())||'{}'))}catch(e){}
 // puesta a cero de récords personales: se aplica una sola vez en cada dispositivo (S.v)
 // S.pb: marcas de las pruebas sueltas. S.pc: las hechas dentro de una combinada, que son de otro atleta y no se mezclan
 // Al subir S.v, cada dispositivo empieza de cero una sola vez: marcas, récords, medallas, temporadas y partida a medias. Se conservan los ajustes
-const reset=()=>{if(S.v>=4)return;for(const k of['car','b','m','se','mq','rc','rr','nr','rp','mo'])delete S[k];Object.assign(S,{v:4,pb:{},pc:{},b:{},cur:null})};
+const reset=()=>{if(S.v>=4)return;for(const k of['car','b','m','se','mq','rc','rr','nr','rp','mo','eu','kit'])delete S[k];Object.assign(S,{v:4,pb:{},pc:{},b:{},cur:null})};
 reset();
 // lo que ya hiciste en el Ultimate también cuenta para MEult. En las pruebas con viento no: no se sabe si la marca era legal
 const oldU=()=>{for(const k in S.b||{}){const ev=k.slice(1),m=S.b[k]?.[8]?.[1],v=REC[ev]?.[46]?.[+k[0]];if(!m||!v||/^(r100|r200|h100|h110|long|triple)$/.test(ev))continue;const L=low(ev),o=S.rc?.[k]?.[46]??v;if(L?m<o:m>o)((S.rc??={})[k]??={})[46]=m}};oldU();
@@ -414,7 +415,7 @@ const oldU=()=>{for(const k in S.b||{}){const ev=k.slice(1),m=S.b[k]?.[8]?.[1],v
 const NAT=self.Capacitor?.isNativePlatform?.()?self.Capacitor.Plugins:null;
 const put=(k,o)=>{const v=JSON.stringify(o);try{localStorage.setItem(k,v)}catch(e){}NAT?.Preferences?.set({key:k,value:v}).catch(()=>{})};
 const save=()=>put(KEY(),S),saveJ=()=>put('fdpJ',J);
-const restore=async()=>{const g=async k=>{const v=(await NAT?.Preferences?.get({key:k}))?.value;return v?JSON.parse(v):null};try{const j=await g('fdpJ');if(j?.l?.length>=J.l.length){J=Object.assign(J,j);J.c=J.l[0]?.id??null}const d=await g(KEY());if(d&&mode=='menu'){Object.assign(S,d);S.v=d.v;reset();oldU();save();menu()}}catch(e){}};
+const restore=async()=>{const g=async k=>{const v=(await NAT?.Preferences?.get({key:k}))?.value;return v?JSON.parse(v):null};try{const j=await g('fdpJ');if(j?.l?.length>=J.l.length){J=Object.assign(J,j);J.c=J.l[0]?.id??null}const d=await g(KEY());if(d&&mode=='menu'){Object.assign(S,d);S.v=d.v;if(d.eu==null)delete S.eu;reset();purse();oldU();save();menu()}}catch(e){}};
 const buzz=(style,note)=>{(note?NAT?.Haptics?.notification({type:style}):NAT?.Haptics?.impact({style}))?.catch(()=>{})};
 /* ---------- sonido ---------- */
 let ac;
@@ -737,7 +738,7 @@ function newAtt(){
 }
 /* ---------- carreras: números al azar por la pantalla ---------- */
 // segundos de juego de cada carrera; FULL = tiempo por número que vale el 100 %, con algo más de margen en vallas y algo menos en todas las vallas y en 60, 100, 200 y 400 m (cada centésima de más quita 1,4 puntos); MISS = límite por número
-const DUR={h60:10,h100:13,h110:13,h400:17,r60:9,r100:12,r200:13,r400:15,r800:55,r1000:60,r1500:80},HARD=()=>!!A.e.h||['r60','r100','r200','r400'].includes(A.ev),FULL=()=>(A.e.h?.36:.33)-(HARD()?.04:0),MISS=()=>HARD()?1:1.15,qT=d=>cl(1-1.4*Math.max(0,d-FULL())),fast=()=>!!A&&A.e.k=='race';
+const DUR={h60:10,h100:13,h110:13,h400:17,r60:9,r100:12,r200:13,r400:15,r800:55,r1000:60,r1500:80},HARD=()=>!!A.e.h||['r60','r100','r200','r400'].includes(A.ev),FULL=()=>(A.e.h?.36:.33)-(HARD()?.04:0)+.25*(fxw()-1),MISS=()=>HARD()?1:1.15,qT=d=>cl(1-1.4*Math.max(0,d-FULL())),fast=()=>!!A&&A.e.k=='race';
 function sprint(){const T=DUR[A.ev]-.95,k=T/A.last;A.b.forEach(b=>{b.t*=k;b.h=b.y=='a'?null:1});A.last=T;A.tg=null;A.hs=[];A.nt=.05;A.pops=[];if(A.e.sf)A.sf={n:.6,g:.6,v:0,s:1,x:0,dr:0,lp:0,em:rnd(.88,1.15)}}
 // Medio fondo. n: esfuerzo (0-1); g: el que pide la barra; s: resistencia; x: parte recorrida; em: cómo gasta hoy el cuerpo; dr: a rebufo
 // Velocidad .62+.6n (hasta KV en el final); el gasto crece con el cubo del esfuerzo. En el último KF de la carrera esforzarse sale más barato: con KS de resistencia se llega a tope hasta la meta
@@ -760,7 +761,7 @@ const ideal=()=>{const f=A.sf;return f.x>.985?null:f.x>1-KF-.02?aim(f,Math.max(f
 const late=()=>{const f=A.sf,E=A.last+.95,N=vRef(f.em);if(f.x>=1)return(A.t-(f.x-1)/f.u)/E-1;
  const x=f.x,r1=Math.max(0,1-KF-x),r2=Math.min(KF,1-x),n1=aim(f,Math.min(x,1-KF),f.s),s2=r1>0?f.s-burn(f,0)*n1**3*r1*N/vOf(n1,0):f.s,xf=Math.max(x,1-KF+.001),n2=aim(f,xf,Math.max(0,s2));
  return Math.max(0,A.t)/E+.05*Math.exp(-20*Math.max(0,A.t)/E)+N*(r1/vOf(n1,0)+r2/vOf(n2,xf))*(1-.05*Math.exp(-20*Math.max(0,A.t)/E))-1};
-const paceQ=fin=>cl(1-CQ*(fin?late():A.sf.lp));
+const paceQ=fin=>cl(1-CQ/fxw()*(fin?late():A.sf.lp));
 const effort=v=>{if(A?.sf&&A.ph=='run')A.sf.g=cl(v)};
 const avg=()=>{const l=A.hs.slice();if(A.tg&&A.t-A.tg.t>.7)l.push(qT(A.t-A.tg.t));return l.length?cl(l.reduce((a,b)=>a+b,0)/l.length-A.stray*.05):.6};
 const tgR=()=>low8()?34:42,tgXY=g=>{const r=tgR()+8,w=Math.min(W,560),y0=low8()?hudH+r:Math.max(hudH+70+r,H*.42),y1=H-r-10;return[W/2-w/2+r+g.u*(w-2*r),y0+g.v*(y1-y0)]};
@@ -801,15 +802,16 @@ const M=(ev,cat,q)=>{const v=scale(ev,cat);let i=0;q=cl(q);while(i<5&&q>QA[i+1])
 const inv=(cat,ev,z)=>{const[a,b,k]=CB(cat).p[ev],d=(Math.max(0,z)/a)**(1/k),t=EV[ev].k;return t=='race'?b-d:t=='jump'||t=='vert'?(b+d)/100:b+d};
 // combinadas: cada prueba aporta su parte del total, así que un 98 % en todas suma el récord mundial
 const Mc=(ev,cat,q)=>inv(cat,ev,M(EK(),cat,q)*SH(cat)[CB(cat).l.indexOf(ev)]);
-const win=()=>.985*day().a*.13;
+// margen y marca según energía, entrenador y material (enroll)
+const fxw=()=>G?.fx?.w||1,fxm=()=>G?.fx?.m||1,win=()=>.985*day().a*.13*fxw();
 // el día, las sensaciones y el viento mueven un poco la marca (también la de los rivales)
 const half=m=>1+(m-1)/2,air=()=>windy(G.ev)?1-.004*G.wind:1;
-const time=q=>{const e=A.e,c0=G.cat;if(!e.hi&&G.m!='comb')return mix(e.w,e.b,q);const t=G.m=='comb'?Mc(G.ev,c0,q):M(G.ev,c0,q);return t/half(day().m*(1+A.lk))*air()};
+const time=q=>{const e=A.e,c0=G.cat;if(!e.hi&&G.m!='comb')return mix(e.w,e.b,q);const t=G.m=='comb'?Mc(G.ev,c0,q):M(G.ev,c0,q);return t/half(day().m*(1+A.lk))*air()/fxm()};
 const ease=()=>{};
 function rel(){
  if(!A||A.ph!='aim')return;const e=A.e,c0=G.cat,w=.967*e.aw*(G.m=='comb'&&G.ev=='long'?1.35:1);
  A.ang=Math.min(e.max,A.aim*e.rate);const d=Math.abs(A.ang-A.opt);A.aq=Math.exp(-((Math.max(0,d-2)/w)**2));A.r=rq();
- {const f=day().m*(1+A.lk);A.m=q=>G.m=='comb'?f*Mc(G.ev,c0,cl(q)):M(G.ev,c0,q)*(G.ev=='shot'?mix(f,Math.max(f,.9975),cl((q-.9)/.08)):f)}// en el peso, lluvia, frío o piernas pesadas dejan de restar al acercarse al 98 %
+ {const f=day().m*(1+A.lk),fm=fxm();A.m=q=>G.m=='comb'?fm*f*Mc(G.ev,c0,cl(q)):fm*M(G.ev,c0,q)*(G.ev=='shot'?mix(f,Math.max(f,.9975),cl((q-.9)/.08)):f)}// en el peso, lluvia, frío o piernas pesadas dejan de restar al acercarse al 98 %
  say(d<=3?'Ángulo perfecto':A.ang<A.opt?(G.ev=='pole'?'Poca flexión':'Ángulo bajo'):(G.ev=='pole'?'Demasiada flexión':'Ángulo alto'),A.aq);
  A.ph='fly';A.f=0;tone(200,.2,.15);
  const P0=A.r*(.55+.45*A.aq),T=t=>({t,y:'a',h:null}),gp=Math.max(0,A.gap-.17)*.1;
@@ -1150,8 +1152,8 @@ function roundEnd(){const go=G.st&&G.riv.filter(inQ).map(v=>v.n);if(go)G.riv.for
  if(go)G.rw.st=go.length+1;G.rw.ok=!!me.q;G.rw.how=me.q;if(G.rw.ok)G.rw.pool=G.pool.filter(v=>inn.some(r=>r.n==v[0]&&!r.me))}
 // reparto habitual de puntos por prueba en decatlón y heptatlón
 const combRivals=()=>{const q=lvl(G.lv,EK(),G.cat);return squad(G.lv,EK(),G.cat,nat(G.lv)?11:indoor()?13:15).map((n,i)=>{const t=slot(q,i)*form(.012);return{n,t:slot(q,i),l:SH(G.cat).map(v=>Math.round(t*v+g0()*38))}})};
-function start(m,ev){AW=null;wake();if(m!='prac'&&S.lv==7)closeDL(S.cat+ev);G={m,cat:S.cat,lv:S.lv,ci:0,pts:[],mk:[]};if(m!='prac'){const k=S.cat+ev;G.q0=MO.filter(l=>MQ[l]&&stK(k).concat(2).includes(l)&&hasMin(k,l));G.e0=euro(k)}G.day=m=='prac'||Math.random()<.35?0:indoor()?4:1+Math.random()*5|0;if(m=='comb'){setEv(CB(G.cat).l[0]);G.riv=combRivals()}
- else{setEv(m=='prac'?ev:evO(ev,G.lv));if(m=='comp'){enter();round()}else G.riv=[]}open()}
+function start(m,ev){AW=null;wake();if(m!='prac'&&S.lv==7)closeDL(S.cat+ev);const k0=S.cat+ev;if(m!='prac'&&!enroll(k0,S.lv))return false;G={m,cat:S.cat,lv:S.lv,ci:0,pts:[],mk:[]};if(m!='prac'){const k=k0;G.fx=fxOf(k);wear(k,S.lv);G.q0=MO.filter(l=>MQ[l]&&stK(k).concat(2).includes(l)&&hasMin(k,l));G.e0=euro(k)}G.day=m=='prac'||Math.random()<.35?0:indoor()?4:1+Math.random()*5|0;if(m=='comb'){setEv(CB(G.cat).l[0]);G.riv=combRivals()}
+ else{setEv(m=='prac'?ev:evO(ev,G.lv));if(m=='comp'){enter();round()}else G.riv=[]}keep();open()}
 function open(){$('menu').hidden=$('lvl').hidden=true;$('game').hidden=false;size();pre()}
 const nTry=()=>G.m=='comb'||qual()?3:6;
 // cortes de un concurso: [intentos hechos, atletas que siguen]. En la Liga Diamante y el Ultimate, 3 intentos para todos, el 4.º para ocho, el 5.º para seis y el 6.º para tres
@@ -1298,21 +1300,42 @@ const DK=k=>dls(k.slice(1),+k[0]);
 const stand=k=>{const t={};for(const d of DK(k).map(l=>sea(k).dl[l]||{}))for(const n in d){const a=t[n]??=[0,0];a[0]+=d[n];if(d[n]==8)a[1]++}return Object.entries(t).map(([n,a])=>({n,me:n=='*',b:a[0],w:a[1]})).sort((a,b)=>b.b-a.b||b.w-a.w).map((q,i)=>({...q,p:i}))};
 // mitin en el que el jugador no compite: se resuelve solo y los rivales suman
 const sim=(k,lv)=>{const cat=+k[0],ev=k.slice(1),q=lvl(lv,ev,cat),L=low(ev),l=squad(lv,ev,cat,8).map((n,i)=>[n,slot(q,i)*(1+g0()*.008)]).sort((a,b)=>L?a[1]-b[1]:b[1]-a[1]);sea(k).dl[lv]=Object.fromEntries(l.map((v,i)=>[v[0],8-i]))};
-const jump=(k,lv)=>{sea(k).r[lv]={s:1};if(lv>9)sim(k,lv)},closeDL=k=>{DK(k).forEach(l=>{if(!sea(k).r[l])jump(k,l)});save()};
+const jump=(k,lv)=>{sea(k).r[lv]={s:1+addE(k,rest(k,1))};if(lv>9)sim(k,lv)},closeDL=k=>{DK(k).forEach(l=>{if(!sea(k).r[l])jump(k,l)});save()};
 // final de la Liga: los siete mejores de la clasificación que no son el jugador
 const finalists=()=>stand(G.cat+G.ev).filter(q=>!q.me).slice(0,7).map(q=>q.n),inF=k=>{const q=stand(k).find(q=>q.me);return!!q&&q.p<8};
 const dlTxt=k=>{const q=stand(k).find(q=>q.me),left=DK(k).filter(l=>!sea(k).r[l]).length,ok=inF(k);return(q?`Vas ${q.p+1}.º en la Liga Diamante, con ${q.b} ${q.b==1?'punto':'puntos'}.`:'Aún no tienes puntos en la Liga Diamante.')+(left?` ${left==1?'Queda':'Quedan'} ${left} ${left==1?'mitin':'mítines'} y a la final van ocho.`:ok?' Estás en la final.':' A la final van los ocho primeros: tú puedes ir con invitación.')};
 // premios reales por puesto, en dólares [0] y euros [1]. Fuentes y avisos en datos-campeonatos.md. Total en euros a 1 € = 1,16 $
 const PZ={2:[[70000,35000,22000,16000,11000,7000,6000,5000]],3:[[50000],[94000,48000,30000]],4:[[3000,1500,1000,750,500,250]],6:[[40000,20000,10000,8000,6000,4000]],7:[[30000,12000,7000,4000,2500,2000,1500,1000]],8:[[150000,75000,40000,25000,16000,14000,12000,10000,9000,8000,7000,6000,5000,4000,3000,2000]],10:[[10000,6000,4000,3000,2500,2000,1500,1000]]},
  pzk=lv=>lv>9?10:lv,mil3=(v,c)=>String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,'.')+'\u00a0'+c,eu=a=>a?a[0]/1.16+a[1]:0,pzt=a=>[a[0]&&mil3(a[0],'$'),a[1]&&mil3(a[1],'€')].filter(Boolean).join(' y '),
- won=k=>Object.values(S.mo?.[k]||{}).reduce((a,v)=>a+eu(v),0),wonAll=()=>Object.keys(S.mo||{}).reduce((a,k)=>a+won(k),0);
+ eur=v=>mil3(v,'€');
+// saldo: un solo monedero para todas las pruebas. Empieza con una beca; quien ya había ganado premios los conserva
+const BECA=12000,purse=()=>{if(S.eu==null)S.eu=Math.round(BECA+Object.values(S.mo||{}).flatMap(o=>Object.values(o)).reduce((a,v)=>a+eu(v),0));delete S.mo};purse();
+// energía de cada prueba (0-100, llena al empezar la temporada): gasto por competición, lo que se recupera después y lo que se recupera al saltarse una etapa
+const COST={0:24,1:24,2:24,3:24,4:14,5:24,6:24,7:16,8:18},costE=(k,l)=>(COST[l]??14)+(k.slice(1)=='comb'?8:0),en=k=>sea(k).en??100,addE=(k,v)=>{const a=en(k),b=cl(Math.round(a+v),0,100);sea(k).en=b;return b-a},rest=(k,s)=>(s?15:8)+(sea(k).nu?6:0),
+ FEE={0:4000,1:10000,2:16000,3:20000,4:2000,5:3000,6:8000,7:12000,8:14000},feeL=l=>FEE[l]??5000,
+ // viaje de cada etapa, para el atleta y su entrenador: desplazamiento, hotel y comidas (orientativo). Lo paga el jugador; si no le llega viaja a crédito, hasta DEBT
+ TRIP={0:[300,600,300],1:[900,2400,1000],2:[3600,4000,1600],3:[700,4500,1500],4:[200,300,150],5:[200,500,250],6:[900,1600,700],7:[500,1200,500],8:[800,1600,600],10:[3200,1200,500],11:[3400,1000,500],12:[500,600,300],13:[500,1000,500],14:[700,1100,600],15:[700,1100,700],16:[2200,1200,500],17:[500,1300,500],18:[3600,1200,700],19:[500,1900,800],20:[500,1500,600],21:[600,1500,800],22:[600,700,350],23:[600,1600,800]},DEBT=-30000,trip=l=>(TRIP[l]||[]).reduce((a,b)=>a+b,0),
+ can=(k,l)=>curOf(k,l)||!fee(k,l)||S.eu>=fee(k,l),
+ // repetir cuesta dinero; una etapa empezada y abandonada cuenta como hecha
+ fee=(k,l)=>{const q=sea(k);return l!=9&&(q.r[l]&&!q.r[l].s||q.e?.[l])?feeL(l):0},
+ SHOP={fi:['Fisioterapeuta',12000,'Recuperas 25 de energía al momento'],nu:['Nutricionista',30000,'Recuperas 6 más de energía tras cada etapa. Toda la temporada'],co:['Entrenador',90000,'Más margen al pulsar. Toda la temporada'],ma:['Material nuevo',15000,'Algo más de margen al pulsar. Dura 8 competiciones']},
+ has=(k,i)=>i=='fi'?en(k)>=100:i=='ma'?(S.kit?.[k]||0)>0:!!sea(k)[i],
+ buy=(k,i)=>{const c=SHOP[i][1];if(S.eu<c||has(k,i))return false;S.eu-=c;i=='fi'?addE(k,25):i=='ma'?(S.kit??={})[k]=8:sea(k)[i]=1;save();return true},
+ // efecto en la competición. w: margen al pulsar; m: marca. Con 70 de energía o más no hay penalización y ninguna compra sube la marca: el 98 % sigue siendo el récord del mundo
+ tired=k=>Math.max(0,(70-en(k))/70),fxOf=k=>({w:(1+(sea(k).co?.08:0)+(has(k,'ma')?.04:0))*(1-.2*tired(k)),m:1-.02*tired(k)}),
+ curOf=(k,l)=>{const g=S.cur;return!!g&&g.lv==l&&g.cat+(g.m=='comb'?'comb':bs(g.ev,g.cat))==k};
+// al empezar: se cierran las etapas anteriores, se paga la repetición y se gastan energía y material
+function enroll(k,l){const q=sea(k),f=fee(k,l);if(f&&S.eu<f)return false;if(l==9)return true;S.eu=f?S.eu-f:Math.max(Math.min(S.eu,DEBT),S.eu-trip(l));const a=stK(k);a.slice(0,Math.max(0,a.indexOf(l))).forEach(x=>{if(!q.r[x])jump(k,x)});
+ if(q.r[l]?.s){addE(k,1-q.r[l].s);delete q.r[l]}(q.e??={})[l]=1;return true}
+const wear=(k,l)=>{if(l==9)return;addE(k,-costE(k,l));if(has(k,'ma'))S.kit[k]--};
 // lo que cobra el jugador: por puesto; 100.000 $ por el récord del mundo en el Mundial; y en el Europeo, que no paga por puesto, 50.000 € de corona de oro por ganar con el récord del campeonato de 2026 o mejor (regla del juego)
-function prize(lv,k,p,m){const t=PZ[pzk(lv)],a=[t?.[0]?.[p]||0,t?.[1]?.[p]||0],x=[],ek=G.m=='comb'?EK():G.ev,e0=REC[ek]?.[3]?.[G.cat];
+function prize(lv,k,p,m,r0){const t=PZ[pzk(lv)],a=[t?.[0]?.[p]||0,t?.[1]?.[p]||0],x=[],ek=G.m=='comb'?EK():G.ev,e0=REC[ek]?.[3]?.[G.cat];
  if(lv==2&&G.tg?.m===m&&G.tg.l.includes('WR')){a[0]+=1e5;x.push('100.000\u00a0$ por el récord del mundo')}
  if(lv==1&&p==0&&e0&&!(windy(ek)&&G.wind>2&&G.m!='comb')&&(low(ek)?m<=e0:m>=e0)){a[1]+=5e4;x.push('corona de oro')}
- if(!a[0]&&!a[1])return'';const o=((S.mo??={})[k]??={})[lv]??=[0,0,0];o[0]+=a[0];o[1]+=a[1];o[2]++;
- return`Premio: ${pzt(a)}${x.length?' ('+x.join(', ')+')':''}. Llevas ganados ${mil3(wonAll(),'€')}.`}
-function adv(p,none,m){if(G.adv)return;const lv=G.lv,k=G.cat+(G.m=='comb'?'comb':bs(G.ev,G.cat)),B=(S.b??={})[k]??=[],o=B[lv],se=sea(k),rt=G.rw?G.rn[G.rd]:'';
+ const q=sea(k),t0=r0&&!r0.s&&!r0.q&&r0.p>=0?[t?.[0]?.[r0.p]||0,t?.[1]?.[r0.p]||0]:[0,0],c=(q.pz??={})[lv]??t0,d=[Math.max(0,a[0]-c[0]),Math.max(0,a[1]-c[1])];q.pz[lv]=[c[0]+d[0],c[1]+d[1]];
+ if(!a[0]&&!a[1])return'';if(!d[0]&&!d[1])return'Ya habías cobrado el premio de esta etapa.';S.eu+=Math.round(eu(d));
+ return`Premio: ${pzt(d)}${c[0]||c[1]?' más que la vez anterior':''}${x.length?' ('+x.join(', ')+')':''}.`}
+function adv(p,none,m){if(G.adv)return;const lv=G.lv,k=G.cat+(G.m=='comb'?'comb':bs(G.ev,G.cat)),B=(S.b??={})[k]??=[],o=B[lv],se=sea(k),r0=se.r[lv],rt=G.rw?G.rn[G.rd]:'';
  // mejor resultado en cada etapa: manda el puesto y, a igual puesto, la marca
  if(!none&&(!o||p<o[0]||p==o[0]&&(low(k.slice(1))?m<o[1]:m>o[1])))B[lv]=[p,m,rt];
  const ok=!none&&p<3&&!G.rw,fm=G.cat?'¡Campeona ':'¡Campeón ';if(ok&&!meet(lv))medal(k,lv,p);
@@ -1320,12 +1343,12 @@ function adv(p,none,m){if(G.adv)return;const lv=G.lv,k=G.cat+(G.m=='comb'?'comb'
  if(lv>9){se.dl[lv]=Object.fromEntries(table().filter(r=>r.b!=null).map((r,i)=>[r.me?'*':r.n,8-(r.p??i)]).filter(v=>v[1]>0));const z=se.dl[lv]['*']||0;t=(p||none?'':'¡Ganas el mitin! ')+(z?`Sumas ${z} ${z==1?'punto':'puntos'}. `:'No sumas puntos. ')+dlTxt(k)}
  else if(ok)t=lv==4||lv==9?p?'':'¡Ganas el mitin!':p?'¡Medalla de '+MED[p]+' en '+el(lv)+'!':fm+CHP[lv]+'!';
  if(G.q0){const w=MO.filter(l=>MQ[l]&&stK(k).concat(2).includes(l)&&hasMin(k,l)&&!G.q0.includes(l)).map(l=>el(l));if(w.length)t+=(t?'<br>':'')+'¡Mínima conseguida para '+w.join(', ').replace(/, ([^,]*)$/,' y $1')+'!';if(!G.e0&&euro(k)&&DK(k).length)t+='<br>Con tu medalla ya puedes entrar en la Liga Diamante.'}
- {const z=none||lv==9?'':prize(lv,k,p,m);if(z)t+=(t?'<br>':'')+z}
+ {const z=none||lv==9?'':prize(lv,k,p,m,r0);if(z)t+=(t?'<br>':'')+z;if(lv!=9){if(!r0||r0.s)addE(k,rest(k));t+=(t?'<br>':'')+`Saldo: ${eur(S.eu)}. Energía: ${en(k)} de 100${en(k)<70?', necesitas recuperarte':''}.`}}
  const nx=after(k,lv);if(nx!=null&&!openTo(k,nx))t+=(t?'<br>':'')+`Lo siguiente es ${el(nx)}, pero aún no puedes entrar. `+minT(k,nx);if(nx==null&&!was)t+=(t?'<br>':'')+`Temporada ${se.n} terminada. ${recap(k)}`;
  G.adv={nx,ok,t,no:nx!=null&&!openTo(k,nx)};save()}
 // medallas de esta temporada
 const recap=k=>{const c=[0,0,0];for(const[l,r]of Object.entries(sea(k).r))if(!r.s&&!r.q&&r.p>=0&&r.p<3&&!meet(+l))c[r.p]++;const a=c.map((v,i)=>v?v+' de '+MED[i]:'').filter(Boolean);return a.length?'Medallas: '+a.join(', ')+'.':'Sin medallas esta vez.'};
-const advMsg=()=>G.adv?.t?'<p class="msg">'+G.adv.t+'</p>':'',advBtn=()=>{const n=G.adv?.no?null:G.adv?.nx;return(G.adv?.no?'<button class="go" data-a="ctl">Buscar la mínima</button>':'')+(n!=null?`<button class="go" data-a="up">Siguiente: ${SN(n)}</button>`:'')+`<button data-a="lvl"${n==null&&!G.adv?.no?' class="go"':''}>Ver temporada</button><button data-a="again">Repetir</button><button data-a="menu">Elegir prueba</button>`};
+const advMsg=()=>G.adv?.t?'<p class="msg">'+G.adv.t+'</p>':'',advBtn=()=>{const n=G.adv?.no?null:G.adv?.nx;return(G.adv?.no?'<button class="go" data-a="ctl">Buscar la mínima</button>':'')+(n!=null?`<button class="go" data-a="up">Siguiente: ${SN(n)} (viaje ${eur(trip(n))})</button>`:'')+`<button data-a="lvl"${n==null&&!G.adv?.no?' class="go"':''}>Ver temporada</button>${(f=>`<button data-a="again"${S.eu<f?' disabled':''}>Repetir${f?' ('+eur(f)+')':''}</button>`)(fee(G.cat+(G.m=='comb'?'comb':bs(G.ev,G.cat)),G.lv))}<button data-a="menu">Elegir prueba</button>`};
 // medallas por prueba: S.m[sexo+prueba][campeonato]=[oros, platas, bronces]. Al estrenarlo se cuenta el mejor puesto ya guardado
 const medal=(k,lv,p)=>{const a=(S.m[k]??=[])[lv]??=[0,0,0];a[p]++};
 if(!S.m){S.m={};for(const k in S.b||{})S.b[k].forEach((b,i)=>{if(b&&b[0]<3&&(!b[2]||b[2]=='Final'))medal(k,i,b[0])})}
@@ -1384,14 +1407,15 @@ const seg=(id,l,k,f=menu)=>{$(id).innerHTML=l.map((t,i)=>`<button id="${id}${i}"
 let pick=null,top0=0;
 function level(ev){
  if(mode=='menu')top0=$('menu').scrollTop;const nw=mode!='level';pick=ev;mode='level';A=null;G=null;$('menu').hidden=$('game').hidden=true;$('lvl').hidden=false;const q=S.cat,cb=ev=='comb',f=v=>cb?v+' puntos':fmt(ev,v),pb=S.pb[q+ev];
- $('lh').textContent=cb?CMB[q].n:EV[ev].n;$('lp').textContent=['Hombres','Mujeres'][q]+'. '+(pb?'Tu marca: '+f(pb)+'.':'Sin marca aún.')+(won(q+ev)?' Premios: '+mil3(won(q+ev),'€')+'.':'');icon($('lc'),cb?'jav':ev,q);
+ $('lh').textContent=cb?CMB[q].n:EV[ev].n;$('lp').textContent=['Hombres','Mujeres'][q]+'. '+(pb?'Tu marca: '+f(pb)+'.':'Sin marca aún.');icon($('lc'),cb?'jav':ev,q);
  const pr=!cb&&S.md;
  $('lb').innerHTML=(cb?'':'<div class="seg" id="smd" role="group" aria-label="Modo"></div>')+(pr?'<p style="margin-top:14px">Intentos libres, sin rivales.</p><button class="go wide" id="lgo">Entrenar</button>'
   :season(ev,f)+(cb?combPB(q):'')+`<h2 style="margin-top:22px">Récords</h2>${recT(ev,f)}${evO(ev,5)!=ev?`<h2>Récords en pista cubierta: ${cb?CMB[q+2].n.toLowerCase():EV[evO(ev,5)].n}</h2>${recT(evO(ev,5),v=>cb?v+' puntos':fmt(evO(ev,5),v),1)}`:REC[ev]?.[10]?'<h2>Récords en pista cubierta</h2>'+recT(ev,f,1):''}<p class="key">Compites por España: si bates una de estas marcas, el récord pasa a ser tuyo. Los rivales también pueden batirlas. Durante la prueba los ves arriba: WR (mundo), ER (Europa), RESP (España) y el del campeonato: CESP (España), ECh (Europa), WCh (Mundial), WICh (Mundial en pista cubierta), OR (Juegos) o MR (mitin).</p>${mrT(ev,f)}
   <p style="margin-top:12px">Tu nivel es el mismo en todas las etapas: con un 98 % de técnica igualas el récord mundial. Lo que cambia son los rivales.</p>`);
  if(!cb)seg('smd',['Competición','Entrenar'],'md',()=>level(ev));
  if(nw)$('lvl').scrollTop=0;
- if(pr)$('lgo').onclick=()=>{S.lv=0;save();start('prac',ev)};else{const on=(d,g)=>$('lb').querySelectorAll('['+d+']').forEach(b=>b.onclick=()=>g(b)),k=q+ev;on('data-l',b=>{const w=b.dataset.w;if(w&&!b.dataset.ok){b.dataset.ok=1;b.textContent='¿Seguro?';const p=document.createElement('span');p.className='mn';p.setAttribute('role','status');p.textContent=w;b.previousElementSibling.append(p);return}S.lv=+b.dataset.l;save();start(cb?'comb':'comp',ev)});
+ if(pr)$('lgo').onclick=()=>{S.lv=0;save();start('prac',ev)};else{const on=(d,g)=>$('lb').querySelectorAll('['+d+']').forEach(b=>b.onclick=()=>g(b)),k=q+ev;on('data-l',b=>{const w=b.dataset.w;if(w&&!b.dataset.ok){b.dataset.ok=1;b.textContent='¿Seguro?';const p=document.createElement('span');p.className='mn';p.setAttribute('role','status');p.textContent=w;b.previousElementSibling.append(p);return}if(curOf(k,+b.dataset.l))return resume();S.lv=+b.dataset.l;save();start(cb?'comb':'comp',ev)});
+  on('data-b',b=>{const i=b.dataset.b,y=$('lvl').scrollTop;if(!buy(k,i))return;tone(880,.08);tone(1320,.14,.08);level(ev);$('lvl').scrollTop=y;});
   on('data-s',b=>{const l=b.dataset.s;if(l.includes(','))l.split(',').forEach(x=>{if(!sea(k).r[x])jump(k,+x)});else jump(k,+l);save();level(ev);$('nx')?.scrollIntoView({block:'nearest'})});
   on('data-n',b=>{if(!b.dataset.ok&&pend(k)!=null){b.dataset.ok=1;b.textContent='Se perderá la actual. Pulsa otra vez';return}S.se[k]={n:sea(k).n+1,r:{},dl:{}};save();level(ev);$('lvl').scrollTop=0})}}
 // marcas propias dentro de las combinadas, aparte de las de las pruebas sueltas
@@ -1400,14 +1424,17 @@ const combPB=q=>{const l=[...new Set(CMB[q].l.concat(CMB[q+2].l))].filter(e=>S.p
 // récords de los mitines por los que pasa la prueba esta temporada: Madrid bajo techo, la Liga Diamante y su final
 const mrT=(ev,f)=>{const q=S.cat,l=isC(ev)?[]:[4,...dls(ev,q),7].map(l=>[l,evO(ev,l)]).filter(([l,e])=>REC[e]?.[CR[l]]?.[q]);return l.length?'<h2>Récords de los mitines por ciudad</h2><table class="lrec">'+l.map(([l,e])=>{const[v,m,o]=recOf(e,q,CR[l]);return`<tr class="${m?'me':''}"><td>${l==4?'Madrid, '+(e!=ev?EV[e].n+' en ':'')+'pista cubierta':l==7?'Bruselas, final':DLM[l-10][0]}${m?' <small>(tuyo)</small>':o?' <small>('+o+')</small>':''}</td><td>${f(v)}</td></tr>`}).join('')+'</table>':''};
 const recT=(ev,f,pc)=>`<table class="lrec">${(pc?[REC[ev]?.[10]?10:5,8,REC[ev]?.[11]?11:2,REC[ev]?.[12]?12:0,9]:[5,6,46,2,0,4,3,1]).filter(i=>i==5||(i>29?REC[ev]?.[i]?.[S.cat]:REC[ev]?.[i])).map(i=>{const[v,m,o]=recOf(ev,S.cat,i);return`<tr class="${m?'me':''}"><td>${['España','Campeonato de España','Europa','Campeonato de Europa','Campeonato del Mundo','Mundo','Juegos',,'Campeonato del Mundo','Campeonato de España','Mundo','Europa','España'][i]??'Ultimate'}${m?' <small>(tuyo)</small>':o?' <small>('+o+')</small>':''}</td><td>${f(v)}</td></tr>`}).join('')}</table>`;
+// energía y compras de la prueba
+const gym=k=>{const e=en(k),t=tired(k),u=S.kit?.[k]||0;return`<h2>Tu cuerpo y tu equipo</h2><div class="enr" role="meter" aria-label="Energía" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${e}"><i style="width:${e}%;background:${e>=70?'#2c8a4b':e>=35?'#e0a100':'#d1321f'}"></i></div><p><b>Energía: ${e} de 100.</b> ${t?'Estás cansado: tienes menos margen al pulsar y la marca baja un '+(2*t).toFixed(1).replace('.',',')+' %.':'Rindes al máximo.'}</p><p>Saldo: <b>${eur(S.eu)}</b></p>
+ <ul class="shp">${Object.entries(SHOP).map(([i,[n,c,d]])=>{const h=has(k,i);return`<li><div><b>${n}</b><span>${i=='ma'&&h?'Te queda para '+u+(u==1?' competición':' competiciones'):d}</span></div><button data-b="${i}"${h||S.eu<c?' disabled':''} aria-label="${n}, ${eur(c)}">${h?(i=='fi'?'A tope':i=='ma'?'En uso':'Contratado'):eur(c)}</button></li>`}).join('')}</ul>`};
 function season(ev,f0){const q=S.cat,k=q+ev,DL=DK(k),se=sea(k),a=stK(k),nx=pend(k),cb=ev=='comb',f=i=>v=>cb?v+' puntos':fmt(evO(ev,i),v),
   res=i=>{const r=se.r[i],b=S.b?.[k]?.[i];return(r?r.s?'No participaste':r.p<0?'Sin marca':`<b>${place(r.p,i)}</b>${r.q?' ('+r.q.toLowerCase()+')':''}, ${f(i)(r.m)}`+(i>9?`, ${se.dl[i]?.['*']||0} p`:''):gone(k,i)?'Ya ha pasado':'Pendiente')+(b&&(!r||r.s||r.p<0||b[0]<r.p)?`<br>Tu mejor: ${place(b[0],i).toLowerCase()}, ${f(i)(b[1])}`:'')},
-  row=(i,n)=>`<li class="st t${THM(i)}${i==nx?' on':''}${se.r[i]?' ok':''}"><i>${n}</i><div><b>${i>9?DLM[i-10][0]:SN(i)}</b><span>${i>9?DLM[i-10][1]:VN(i).replace(/ 20\d\d$/,'')}, ${fe(i)}</span><span>${res(i)}</span>${i<10&&!gone(k,i)&&minT(k,i)?`<span class="mn">${minT(k,i)}</span>`:''}${mset(k,i)?`<span class="ml">${mset(k,i)}</span>`:''}</div><button data-l="${i}"${openTo(k,i)?'':' disabled'}${warn(i)} aria-label="${gone(k,i)?'Cerrada:':se.r[i]&&!se.r[i].s?'Repetir':'Competir en'} ${SN(i)}">${gone(k,i)?'Cerrada':se.r[i]&&!se.r[i].s?'Repetir':'Ir'}</button></li>`,
+  row=(i,n)=>`<li class="st t${THM(i)}${i==nx?' on':''}${se.r[i]?' ok':''}"><i>${n}</i><div><b>${i>9?DLM[i-10][0]:SN(i)}</b><span>${i>9?DLM[i-10][1]:VN(i).replace(/ 20\d\d$/,'')}, ${fe(i)}</span><span>${res(i)}</span>${i<10&&!gone(k,i)&&minT(k,i)?`<span class="mn">${minT(k,i)}</span>`:''}${mset(k,i)?`<span class="ml">${mset(k,i)}</span>`:''}</div><button data-l="${i}"${openTo(k,i)&&can(k,i)?'':' disabled'}${warn(i)} aria-label="${gone(k,i)?'Cerrada:':curOf(k,i)?'Continuar':fee(k,i)?'Repetir por '+eur(fee(k,i)):'Viajar por '+eur(trip(i))+' y competir en'} ${SN(i)}">${gone(k,i)?'Cerrada':curOf(k,i)?'Seguir':fee(k,i)?'Repetir<small>'+eur(fee(k,i))+'</small>':'Ir<small>'+eur(trip(i))+'</small>'}</button></li>`,
   // aviso al adelantarse: etapas abiertas y pendientes que se cerrarían
   warn=i=>{const n=a.slice(0,a.indexOf(i)).filter(l=>!se.r[l]&&openTo(k,l)).length;return n&&openTo(k,i)?` data-w="${n==1?'Se cerrará la etapa anterior que tienes pendiente.':'Se cerrarán '+n+' etapas anteriores que tienes pendientes.'} Pulsa otra vez para competir."`:''},
   rd=i=>cb?CMB[q+(i>4&&i<7?2:0)].l.length+' pruebas':RND(i,low(ev),ev).join(', ').toLowerCase().replace(/, ([^,]*)$/,' y $1'),T=stand(k),me=T.find(r=>r.me),done=a.filter(l=>se.r[l]).length;let n=0;
  const D1=DL.filter(l=>l<21),D2=DL.filter(l=>l>20),real1=i=>{const e=evO(ev,i),r=real(i,e,q),v=f(i)(ref(i,e,q)[0]);return i>9||i==7||i==4?r?`En 2026 se ganó con ${v}.`:`Aquí no se disputó en 2026; nivel estimado para ganar: ${v}.`:`Oro ${r?'real':'estimado'}: ${v}.`};
- return`<div class="nx" id="nx"><p class="sn">Temporada ${se.n}. ${done} de ${a.length} etapas</p>${nx!=null?`<div class="ban b${THM(nx)}"><b>${SN(nx)}</b><span>${VN(nx)}, ${fe(nx)}</span></div><p>${cb?CMB[q+(nx>4&&nx<7?2:0)].n:EV[evO(ev,nx)].n}: ${rd(nx)}. ${real1(nx)}</p>${nx>9||nx==7?`<p>${dlTxt(k)}</p>`:''}${minT(k,nx)?'<p>'+minT(k,nx)+'</p>':''}${PZ[pzk(nx)]?`<p>Premio al ganador: ${pzt([PZ[pzk(nx)][0][0],PZ[pzk(nx)][1]?.[0]||0])}.</p>`:''}<div class="row">${openTo(k,nx)?`<button class="go" data-l="${nx}">Competir</button>`:`<button class="go" data-l="${ctl(k,nx)}">Buscar la mínima</button>`}<button data-s="${nx}">Saltar</button></div>`:`<p><b>¡Temporada completa!</b> ${recap(k)}</p><div class="row"><button class="go" data-n="1">Empezar la temporada ${se.n+1}</button></div>`}</div>
+ return`<div class="nx" id="nx"><p class="sn">Temporada ${se.n}. ${done} de ${a.length} etapas</p>${nx!=null?`<div class="ban b${THM(nx)}"><b>${SN(nx)}</b><span>${VN(nx)}, ${fe(nx)}</span></div><p>${cb?CMB[q+(nx>4&&nx<7?2:0)].n:EV[evO(ev,nx)].n}: ${rd(nx)}. ${real1(nx)}</p>${nx>9||nx==7?`<p>${dlTxt(k)}</p>`:''}${minT(k,nx)?'<p>'+minT(k,nx)+'</p>':''}${fee(k,nx)||curOf(k,nx)?'':`<p>Viaje: <b>${eur(trip(nx))}</b> (${['desplazamiento','hotel','comidas'].map((n,i)=>n+' '+eur(TRIP[nx][i])).join(', ')}).</p>`}${PZ[pzk(nx)]?`<p>Premio al ganador: ${pzt([PZ[pzk(nx)][0][0],PZ[pzk(nx)][1]?.[0]||0])}.</p>`:''}<div class="row">${openTo(k,nx)?`<button class="go" data-l="${nx}"${can(k,nx)?'':' disabled'}>${curOf(k,nx)?'Continuar':fee(k,nx)?'Empezar de nuevo ('+eur(fee(k,nx))+')':'Competir'}</button>`:`<button class="go" data-l="${ctl(k,nx)}">Buscar la mínima</button>`}<button data-s="${nx}">Saltar</button></div>`:`<p><b>¡Temporada completa!</b> ${recap(k)}</p><div class="row"><button class="go" data-n="1">Empezar la temporada ${se.n+1}</button></div>`}</div>${gym(k)}
  <ol class="sea">${a.map(i=>{if(i>9&&i!=DL[0]&&i!=D2[0])return'';n++;if(i<10)return row(i,n);const R=i>20?D2:D1,l=R.filter(x=>se.r[x]&&!se.r[x].s).length,left=R.filter(x=>!se.r[x]&&!gone(k,x)),tb=(D1.some(x=>!se.r[x]&&!gone(k,x))||!D2.length?D1:D2)==R;return`<li class="dl"><details ${R.includes(nx)?'open':''}><summary><i>${n}</i><b>Liga Diamante, ${i>20?'agosto':'mayo a julio'}</b><span>${l} de ${R.length} mítines disputados${tb&&me?', '+(me.p+1)+'.º con '+me.b+(me.b==1?' punto':' puntos'):''}</span></summary>
   ${euro(k)||!left.length?'':'<p><b>'+minT(k,7)+'</b></p>'}<p>En cada mitin, 8 puntos al primero, 7 al segundo y así hasta 1 al octavo. Los ocho primeros van a la final, donde los puntos ya no cuentan: quien gana es campeón de la Liga.</p>${tb&&T.length?`<table class="std"><caption>Clasificación</caption>${T.filter(r=>r.p<8||r.me).map(r=>`<tr class="${r.me?'me':''}${r.p==7?' cut8':''}"><td>${r.p+1}</td><td>${r.me?'Tú ESP':r.n}</td><td>${r.b} p</td></tr>`).join('')}</table>`:''}
   <ol class="sea">${R.map(x=>row(x,DL.indexOf(x)+1)).join('')}</ol>${left.length>1&&euro(k)?`<button class="wide" data-s="${left}">Saltar estos mítines</button>`:''}</details></li>`}).join('')}</ol>
@@ -1418,15 +1445,16 @@ const ctl=(k,l)=>l>4&&l<7&&['r60','h60'].includes(minE(k,l))?4:9;
 const notes=(ev,q)=>{const a=stages(ev,q),o=[];if(!a.includes(5))o.push('pista cubierta');if(!a.some(l=>l>9))o.push('Liga Diamante');if(!a.includes(8))o.push('Ultimate');return o.length?`Esta prueba no entra en: ${o.join(', ')}.`:''};
 $('lout').onclick=()=>{$('lvl').hidden=true;$('menu').hidden=false;mode='menu';menu();$('menu').scrollTop=top0};
 function menu(){
- seg('scat',['Hombres','Mujeres'],'cat');$('pzb').textContent='Premios: '+mil3(wonAll(),'€');
+ seg('scat',['Hombres','Mujeres'],'cat');$('pzb').textContent='Saldo: '+eur(S.eu);
  const q=S.cat,runs=RUN.filter(k=>(only(k)??q)==q);
  // ficha pequeña, para que quepan todas: nombre, tu marca (o el récord mundial) y una etiqueta por campeonato con medalla, del color de la mejor
  const card=k=>{const cb=k=='comb',f=v=>cb?v+' p':fmt(k,v),n=cb?CMB[q].n:EV[k].n,b=S.pb[q+k],w=cb?CMB[q].wr:recOf(k,q,5)[0],md=MO.map(i=>[i,(S.m[q+k]?.[i]||[]).findIndex(v=>v)]).filter(v=>v[1]>=0);
   return`<button id="e-${k}" aria-label="${n}. ${b?'Tu marca '+f(b):'Sin marca aún'}. Récord mundial ${f(w)}.${md.map(([i,m])=>' '+SN(i)+': '+MED[m]+'.').join('')}"><canvas></canvas><span><b>${n}</b>${b?'Tú '+f(b):'WR '+f(w)}</span>${md.length?'<i>'+md.map(([i,m])=>`<em style="background:${['#ffcf3f','#dfe6ea','#dd9a5b'][m]}">${LS[i]}</em>`).join('')+'</i>':''}</button>`};
  $('runs').innerHTML=runs.map(card).join('');$('evs').innerHTML=[...FIELD,'comb'].map(card).join('');
  [...runs,...FIELD,'comb'].forEach(k=>{const b=$('e-'+k);icon(b.firstChild,k);b.onclick=()=>level(k)});
- const r=$('res');r.hidden=!S.cur;if(S.cur){const n=S.cur;r.textContent='Continuar: '+(n.m=='comb'?CMB[n.cat+(n.lv>3?2:0)].n+', prueba '+Math.min(CMB[n.cat+(n.lv>3?2:0)].l.length,n.pts.length+1):EV[n.ev].n)+' ('+SN(n.lv)+(n.rn?.length>1?', '+n.rn[n.rd].toLowerCase():'')+')';r.onclick=()=>{wake();G=S.cur;if(G.rw){$('menu').hidden=true;$('game').hidden=false;newAtt();size();hud();final()}else{open();if(G.wait)cnext()}}}
+ const r=$('res');r.hidden=!S.cur;if(S.cur){const n=S.cur;r.textContent='Continuar: '+(n.m=='comb'?CMB[n.cat+(n.lv>3?2:0)].n+', prueba '+Math.min(CMB[n.cat+(n.lv>3?2:0)].l.length,n.pts.length+1):EV[n.ev].n)+' ('+SN(n.lv)+(n.rn?.length>1?', '+n.rn[n.rd].toLowerCase():'')+')';r.onclick=resume}
  if(calm)hero(.55)}
+function resume(){wake();G=S.cur;if(G.rw){$('menu').hidden=$('lvl').hidden=true;$('game').hidden=false;newAtt();size();hud();final()}else{open();if(G.wait)cnext()}}
 function hero(k){fit($('hc'));gy=H-34;cam.s=Math.min(H/4.2,W/5.6);cam.cx=W>620?.68:.42;cam.x=0;sky(gy-34,0,96);ground('high');mats(.35,3.2,.7);const f=bar(0,1.62,0);
  const v=k*1.15,up=.5,y=v<up?mix(1,1.85,1-(1-v/up)**2):mix(1.85,.95,cl((v-up)/.5)**2),x=mix(-1,1.9,v<up?v/up*.36:.36+cl((v-up)/.5)*.64);
  f();fig(X(x),Y(y),cam.s,v<up?pm(P.off,P.arch,v/up*1.1):pm(P.arch,[125,20,40,50,40,50,60,10,55,5],(v-up)*2.6),{hip:1,flip:v>.1,w:S.cat})}
@@ -1454,12 +1482,17 @@ function ranking(){const q=S.cat,p=jug(),fd=d=>d?(([y,m,x])=>+x+'/'+ +m+'/'+y)(d
 function solo(){if(!J.l.length){const id='j1',R=J.r[id]={};J.l=[{id,k:'fdp1'}];for(const k in S.b||{})for(const i in S.b[k]){const ev=evO(k.slice(1),+i),m=S.b[k][i][1],o=R[k[0]+ev]??={d:{}};if(m&&(!o.a||(low(ev)?m<o.a[0]:m>o.a[0])))o.a=[m,null]}}
  J.c=J.l[0].id;J.l.forEach(x=>{delete x.n;delete x.a});saveJ()}
 $('rkb').onclick=ranking;
-// premios: total, por competición, por prueba y lo que paga cada una
-function prizes(){const C={},K=[];for(const k in S.mo||{}){const w=won(k);if(w)K.push([k,w]);for(const l in S.mo[k]){const c=C[pzk(+l)]??=[0,0,0];S.mo[k][l].forEach((v,i)=>c[i]+=v)}}K.sort((a,b)=>b[1]-a[1]);
- const nm=i=>i==10?'Liga Diamante, mítines':SN(i),O=[4,6,10,3,1,2,7,8],row=(a,b,c='')=>`<tr><td>${a}${c?'<small>'+c+'</small>':''}</td><td>${b}</td></tr>`;
- ext('Premios',`<h2>Total ganado: ${mil3(wonAll(),'€')}</h2>${K.length?'<h2>Por competición</h2><table class="lrec">'+O.filter(i=>C[i]).map(i=>row(nm(i),mil3(eu(C[i]),'€'),(C[i][2]==1?'1 premio, ':C[i][2]+' premios, ')+pzt(C[i]))).join('')+'</table><h2>Por prueba</h2><table class="lrec">'+K.map(([k,w])=>row((k.slice(1)=='comb'?CMB[+k[0]].n:EV[k.slice(1)].n)+', '+['hombres','mujeres'][+k[0]],mil3(w,'€'))).join('')+'</table>':'<p>Aún no has ganado ninguno. Compite y se irán sumando aquí.</p>'}
- <h2>Qué paga cada una</h2><table class="lrec">${O.map(i=>i==1?row(nm(i),'50.000\u00a0€','Solo la corona de oro: ganar igualando o mejorando el récord del campeonato de partida'):row(nm(i),pzt([PZ[i][0][0],PZ[i][1]?.[0]||0]),[1,2].map(j=>(j+1)+'.º: '+(pzt([PZ[i][0][j]||0,PZ[i][1]?.[j]||0])||'nada')).join(', ')+(PZ[i][0].length>3?`. Cobran los ${PZ[i][0].length} primeros`:'')+(i==2?'. Récord del mundo: 100.000\u00a0$ más':''))).join('')}${row('Campeonatos de España','Sin premio','La federación no publica un premio en dinero')}</table>
- <p class="key">Importes reales de 2024, 2025 y 2026, salvo el reparto del segundo al sexto en Madrid, que es estimado. Total en euros a 1 € = 1,16 $. Cobras cada vez que compites.</p>`)}
+// saldo, precios y premios
+function prizes(){const nm=i=>i==10?'Liga Diamante, mítines':SN(i),O=[4,6,10,3,1,2,7,8],row=(a,b,c='')=>`<tr><td>${a}${c?'<small>'+c+'</small>':''}</td><td>${b}</td></tr>`;
+ ext('Saldo',`<h2>Tienes ${eur(S.eu)}</h2><p>Se gana con los premios y se gasta dentro de cada prueba. El saldo es el mismo para todas.</p>
+ <h2>En qué gastar</h2><table class="lrec">${Object.values(SHOP).map(([n,c,d])=>row(n,eur(c),d)).join('')}</table>
+ <p class="key">La energía, el nutricionista, el entrenador y el material son de cada prueba. Por debajo de 70 de energía rindes peor. Saltarte una etapa también te hace descansar.</p>
+ <h2>Viajes</h2><table class="lrec">${[4,5,6,...DLM.map((_,i)=>i+10),0,3,1,7,8].map(i=>row(i>9?'Liga Diamante, '+DLM[i-10][0]:nm(i),eur(trip(i)),['Desplazamiento','hotel','comidas'].map((n,j)=>n+' '+eur(TRIP[i][j])).join(', '))).join('')}</table>
+ <p class="key">Viajas con tu entrenador y lo pagas tú. Si no te llega, viajas a crédito: el saldo puede bajar hasta ${eur(DEBT)}, y desde ahí tu club paga los viajes. Con deuda no puedes comprar ni repetir.</p>
+ <h2>Repetir una etapa</h2><table class="lrec">${[3,2,8,7,1,6,10,0,5,4].map(i=>row(nm(i),eur(feeL(i)))).join('')}</table>
+ <p class="key">Al repetir solo cobras lo que mejores respecto al premio que ya tenías. Una etapa empezada y abandonada también cuenta como hecha.</p>
+ <h2>Qué paga cada una</h2><table class="lrec">${O.map(i=>i==1?row(nm(i),'50.000\u00a0€','Solo la corona de oro: ganar igualando o mejorando el récord del campeonato de partida'):row(nm(i),pzt([PZ[i][0][0],PZ[i][1]?.[0]||0]),[1,2].map(j=>(j+1)+'.º: '+(pzt([PZ[i][0][j]||0,PZ[i][1]?.[j]||0])||'nada')).join(', ')+(PZ[i][0].length>3?`. Cobran los ${PZ[i][0].length} primeros`:'')+(i==2?'. Récord del mundo: 100.000\u00a0$ más':''))).join('')}${row('Campeonatos de España','Sin premio','No se ha encontrado un premio en dinero')}</table>
+ <p class="key">Premios reales de 2024, 2025 y 2026, salvo el reparto del segundo al sexto en Madrid, que es estimado. Se pasan a euros a 1 € = 1,16 $. Los precios de viajes, compras y repeticiones son inventados.</p>`)}
 $('pzb').onclick=prizes;
 /* ---------- bucle ---------- */
 addEventListener('resize',()=>{if(mode=='menu')menu();else if(mode=='level')level(pick);else size()});
