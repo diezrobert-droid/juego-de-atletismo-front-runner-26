@@ -99,7 +99,7 @@ Cada atleta tiene una tarjeta con una casilla por altura (`vcard`, `mine`). `vta
 
 ## Mejor resultado por campeonato
 
-`S.b` guarda puesto y marca de cada prueba en cada campeonato. `reset` pone los récords personales a cero una sola vez por dispositivo (`S.v`).
+`S.b` guarda puesto y marca de cada prueba en cada campeonato. `reset` borra marcas, récords, medallas y temporadas una sola vez por dispositivo; para repetirlo, sube `S.v`.
 
 ## Carreras con ocho calles
 

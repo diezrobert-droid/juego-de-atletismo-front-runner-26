@@ -359,7 +359,8 @@ let S={cat:0,lv:0,md:0,snd:1,pb:{},cur:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('fdp1')||'{}'))}catch(e){}
 // puesta a cero de récords personales: se aplica una sola vez en cada dispositivo (S.v)
 // S.pb: marcas de las pruebas sueltas. S.pc: las hechas dentro de una combinada, que son de otro atleta y no se mezclan
-const reset=()=>{delete S.car;if(!(S.v>=3)){S.v=3;S.pb={};S.b={}}if(!S.pc){S.pc={};for(const k in S.pb)if(['r200','r400','r800','r1000','r1500'].includes(k.slice(1))){S.pc[k]=S.pb[k];delete S.pb[k]}}};
+// Al subir S.v, cada dispositivo empieza de cero una sola vez: marcas, récords, medallas, temporadas y partida a medias. Se conservan los ajustes
+const reset=()=>{if(S.v>=4)return;for(const k of['car','b','m','se','mq','rc','rr','nr'])delete S[k];Object.assign(S,{v:4,pb:{},pc:{},b:{},cur:null})};
 reset();
 // En la app de iPhone el progreso va además a UserDefaults: iOS puede vaciar localStorage.
 const NAT=self.Capacitor?.isNativePlatform?.()?self.Capacitor.Plugins:null;
