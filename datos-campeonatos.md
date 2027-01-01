@@ -372,3 +372,12 @@ Liga Diamante 2026, marca del ganador (donde solo hubo milla o 1000 m no hay dat
 - Finales tácticas: varias se ganaron más despacio que la mínima del propio campeonato (por ejemplo, 3:47,54 en Málaga, con una mínima de 3:42,00). Con esos tiempos, quien tuviera la mínima ganaría siempre. Por eso `fst` lleva a los rivales a ritmo de mínima, con el oro un 0,8 % por debajo. El juego sigue mostrando la marca real del oro.
 - Marcas personales (`PBR`): la mejor publicada en la ficha del atleta, en las listas de todos los tiempos o en las de inscritos. En unos pocos atletas del Europeo es la mejor que consta en la página de la prueba y puede no ser su marca personal.
 - Quedan fuera dos atletas menores de 18 años y los que no tienen marca publicada o elegibilidad clara con España.
+
+## Colores de los clubes
+
+En las competiciones de España cada atleta lleva los colores de su club (`CLN` y `CLC`), sin nombres, escudos ni marcas. Hay 431 atletas con club.
+
+- **Club de cada atleta:** boletines de la RFEA de 2026, [inscritos del Campeonato de España de 2025](https://www.rfeacontent.es/competi/calendario2025/inscritos_Cto.ESP_Absoluto_Tarragona.pdf) y, para el resto, boletines de 2024 y 2025. Puede haber cambios de club posteriores.
+- **Colores vistos en las fotos de esos boletines:** CAICS, VCFV, FCBB, CNIB, ADIZ, NBAPO, INDE, CAPEX, RSOSS, CORB, NERMA, CVCA, CAJJ, FECV y HOKM. INDE son los independientes, que no comparten equipación.
+- **Colores citados en prensa:** SCOZ (amarillo) y TEITF (blanco y azul).
+- **El resto son orientativos:** no se ha encontrado una fuente. Los atletas sin club conocido conservan la equipación genérica.

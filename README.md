@@ -44,11 +44,13 @@ En las carreras hasta 400 m salen números (1, 2 o 3) en sitios al azar de la pa
 Los 800 y los 1500 m son pruebas propias, para hombres y mujeres, y también se corren dentro de las combinadas; los 1000 m, solo en el heptatlón en pista cubierta.
 
 - **Esfuerzo** (`#ef`, `effort`): barra vertical de 0 a 100. La velocidad crece en proporción y el gasto de resistencia, con el cubo del esfuerzo (`pace`). Con teclado, flechas arriba y abajo o 1, 2 y 3.
-- **Resistencia:** la raya blanca (`sRef`) es lo que debería quedar en ese punto. Si se acaba, el corredor se hunde. Lo que gasta cada día cambia un poco (`em`), así que no hay un esfuerzo fijo que valga siempre.
-- **A rebufo:** entre 0,6 y 5 m por detrás de otro atleta se gasta un 28 % menos.
-- **Cambio** (`kick`): una sola vez. Lo ideal es lanzarlo con un 17 % de la carrera por delante (`KF`).
-- `late` compara la llegada con la carrera ideal y `paceQ` lo convierte en técnica. La posición sale de los metros recorridos, no de la técnica.
-- **Dibujo** (`tv`): cámara de televisión en perspectiva, hecha en el lienzo 2D. `at3` da cada punto de la pista en metros (cuerda de 400 o de 200 m), `lanes3` lleva a todos a la calle 1 y los abre para adelantar, y `sfHud` actualiza los mandos. En el 800 al aire libre se sale por calles, con compensación, hasta los 115 m.
+- **Flecha blanca** (`ideal`): el esfuerzo con el que se llega justo al cambio. Se mueve con lo gastado y con el día que tenga el cuerpo (`em`).
+- **Resistencia:** la raya blanca (`sRef`) es lo que debería quedar en ese punto. Si se acaba, el corredor se hunde.
+- **A rebufo:** entre 0,6 y 5 m por detrás de otro atleta se gasta un 20 % menos.
+- **Cambio** (`kick`): una sola vez. Lo ideal es lanzarlo con un 17 % de la carrera por delante (`KF`); el botón se ilumina.
+- `late` compara la llegada con la carrera ideal y `paceQ` lo convierte en técnica. `GS` es la resistencia total y `CQ`, lo que penaliza el retraso.
+- En eliminatorias y semifinales los rivales corren entre un 1 y un 4 % más despacio que en la final.
+- **Dibujo** (`tv`): cámara de televisión en perspectiva, hecha en el lienzo 2D. `at3` da cada punto de la pista en metros, `lanes3` lleva a todos a la calle 1 y los abre para adelantar, y `sfHud` actualiza los mandos.
 
 ## Vallas y vuelta a la pista
 
