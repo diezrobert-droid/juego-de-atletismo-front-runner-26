@@ -39,13 +39,16 @@ Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada in
 
 En las carreras hasta 400 m salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,29; en vallas, 0,32) o menos vale el 100 %; cada centésima de más quita 1,4 puntos (`qT`). Tocar fuera del círculo resta 5 puntos. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
 
-## 800, 1000 y 1500 m: ritmo, resistencia y cambio
+## 800, 1000 y 1500 m: esfuerzo, resistencia y cambio
 
-Los 800 y los 1500 m son pruebas propias, para hombres y mujeres, y también se corren dentro de las combinadas; los 1000 m, solo en el heptatlón en pista cubierta. Hay dos mandos: «Ritmo», que se mantiene para subir el esfuerzo y se suelta para bajarlo, y «Cambio», que se usa una vez.
+Los 800 y los 1500 m son pruebas propias, para hombres y mujeres, y también se corren dentro de las combinadas; los 1000 m, solo en el heptatlón en pista cubierta.
 
-- La aguja debe ir dentro de la zona verde, que se mueve con el grupo (`pace`). Por debajo se pierde tiempo; por encima se gasta resistencia.
-- El cambio gasta la resistencia que quede. Lo ideal es lanzarlo `KT` segundos (4,5) antes del final: antes, el corredor se vacía; después, le sobran fuerzas.
-- `paceQ` da la técnica: 66 % por el ritmo y 34 % por el cambio.
+- **Esfuerzo** (`#ef`, `effort`): barra vertical de 0 a 100. La velocidad crece en proporción y el gasto de resistencia, con el cubo del esfuerzo (`pace`). Con teclado, flechas arriba y abajo o 1, 2 y 3.
+- **Resistencia:** la raya blanca (`sRef`) es lo que debería quedar en ese punto. Si se acaba, el corredor se hunde. Lo que gasta cada día cambia un poco (`em`), así que no hay un esfuerzo fijo que valga siempre.
+- **A rebufo:** entre 0,6 y 5 m por detrás de otro atleta se gasta un 28 % menos.
+- **Cambio** (`kick`): una sola vez. Lo ideal es lanzarlo con un 17 % de la carrera por delante (`KF`).
+- `late` compara la llegada con la carrera ideal y `paceQ` lo convierte en técnica. La posición sale de los metros recorridos, no de la técnica.
+- **Dibujo** (`tv`): cámara de televisión en perspectiva, hecha en el lienzo 2D. `at3` da cada punto de la pista en metros (cuerda de 400 o de 200 m), `lanes3` lleva a todos a la calle 1 y los abre para adelantar, y `sfHud` actualiza los mandos. En el 800 al aire libre se sale por calles, con compensación, hasta los 115 m.
 
 ## Vallas y vuelta a la pista
 
