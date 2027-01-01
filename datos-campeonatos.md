@@ -106,7 +106,9 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 - Los 400, 800 y 1500 m de los combineros salen también de los parciales de sus decatlones y heptatlones, que la misma web publica prueba a prueba.
 - Marcas de los atletas invitados: dato del autor del juego.
 - Extranjeros: fichas de atletas de Wikipedia en [alemán](https://de.wikipedia.org) y en [inglés](https://en.wikipedia.org), más las listas históricas de cada prueba en la inglesa (licencia CC BY-SA), leídas el 1 de enero de 2027. Si difieren, se toma la mejor marca legal. World Athletics no se usa: su web prohíbe reutilizar sus datos sin permiso escrito.
-- Cubren 687 de las 726 inscripciones extranjeras de pruebas individuales y las 162 de carreras de combinadas. El resto lleva «≈».
+- Cubren todas las inscripciones extranjeras: 725 de pruebas individuales y 162 de carreras de combinadas. Ya ninguna lleva «≈».
+- Para completarlas, 31 nombres que no se podían identificar con un atleta real de ese país, o sin marca publicada en Wikipedia, se cambiaron por atletas reales con ficha, casi todos participantes en los Europeos o Mundiales de 2018 a 2026. Gabriel Kehr pasa a competir por Chile, su país.
+- Solo cuentan marcas con viento legal y material absoluto: el 14,46 (+2,4) de la subcampeona de Europa de triple 2026 no vale como marca personal (la suya es 14,07).
 - En 20 de esas 162 no hay marca personal publicada en Wikipedia y se usa el mejor parcial legal en Mundiales, Juegos, Europeos, Juegos de la Commonwealth y Panamericanos (2011-2026): es una marca real, pero puede no ser su mejor marca. Afecta a Harrison Wiliams y Keisuke Ushiró (las cuatro carreras), y a Anik Kalin, Talia Brook, Erica Bugar, Michel Atherlei, Martha Araujo y Camryn Newtón-Smit (200 y 800 m).
 - Dos combineros sin identificar se cambiaron por atletas reales: el holandés de récord nacional 8532 y la francesa bicampeona de Europa de heptatlón (6576).
 
