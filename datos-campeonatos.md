@@ -253,6 +253,53 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 | Jabalina | 84,8 / 65,39 | 83,51 / 61,25 | 98,48 / 72,28 | 90,4 / 67,9 | 92,8 / 71,7 |
 | Combinadas | 8526 / 6372 | 8357 / 6295 | 9126 / 7032 | 8811 / 6848 | 9045 / 7128 |
 
+## Récords de cada mitin de la Liga Diamante (`MRD`)
+
+Fuente: sección «Meeting records» de cada página de Wikipedia, consultada el 1 de enero de 2027: [Shanghái](https://en.wikipedia.org/wiki/Shanghai_Diamond_League), [Xiamen](https://en.wikipedia.org/wiki/Xiamen_Diamond_League), [Rabat](https://en.wikipedia.org/wiki/Meeting_International_Mohammed_VI_d'Athlétisme_de_Rabat), [Roma](https://en.wikipedia.org/wiki/Golden_Gala), [Estocolmo](https://en.wikipedia.org/wiki/Bauhausgalan), [Oslo](https://en.wikipedia.org/wiki/Bislett_Games), [Doha](https://en.wikipedia.org/wiki/Doha_Diamond_League), [París](https://en.wikipedia.org/wiki/Meeting_de_Paris), [Eugene](https://en.wikipedia.org/wiki/Prefontaine_Classic), [Mónaco](https://en.wikipedia.org/wiki/Herculis), [Londres](https://en.wikipedia.org/wiki/London_Athletics_Meet), [Lausana](https://en.wikipedia.org/wiki/Athletissima), [Silesia](https://en.wikipedia.org/wiki/Kamila_Skolimowska_Memorial), [Zúrich](https://en.wikipedia.org/wiki/Weltklasse_Zürich), [Bruselas](https://en.wikipedia.org/wiki/Memorial_Van_Damme).
+
+- Jabalina: modelo actual. Zúrich, pértiga y peso: marcas al aire libre. No se usan marcas anuladas.
+- Contraste: ninguna es peor que la marca del ganador de 2026 (198 comparaciones).
+- El récord es del mitin, no del estadio: algunas marcas se hicieron en otra sede de la misma ciudad o, en Silesia, en Varsovia.
+- El martillo no entra en el juego en estos mitines; se deja aquí como referencia.
+
+**Hombres**
+
+| Prueba | Shanghái | Xiamen | Rabat | Roma | Estocolmo | Oslo | Doha | París | Eugene | Mónaco | Londres | Lausana | Silesia | Zúrich | Bruselas |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 100 m | 9,69 | 9,83 | 9,94 | 9,75 | 9,84 | 9,79 | 9,74 | 9,79 | 9,80 | 9,78 | 9,78 | 9,69 | 9,83 | 9,76 | 9,76 |
+| 200 m | 19,76 | – | 19,69 | 19,70 | 19,77 | 19,77 | 19,67 | 19,65 | 19,52 | 19,46 | 19,47 | 19,50 | 19,83 | 19,52 | 19,26 |
+| 800 m | 1:43,85 | 1:43,20 | 1:42,70 | 1:42,79 | 1:41,73 | 1:42,04 | 1:43,00 | 1:41,54 | 1:42,80 | 1:41,44 | 1:42,00 | 1:41,11 | 1:41,86 | 1:41,24 | 1:41,80 |
+| 1500 m | 3:31,42 | – | 3:30,35 | 3:26,00 | 3:29,30 | 3:27,95 | 3:29,18 | 3:27,49 | 3:28,76 | 3:26,69 | 3:27,62 | 3:27,83 | 3:27,14 | 3:26,45 | 3:26,12 |
+| 110 m vallas | 12,87 | 12,96 | 13,08 | 12,98 | 12,91 | 13,00 | 12,95 | 12,88 | 12,86 | 12,93 | 12,89 | 12,88 | 13,03 | 12,92 | 12,80 |
+| 400 m vallas | 47,27 | 46,72 | 48,25 | 47,07 | 46,54 | 46,52 | 46,86 | 46,93 | 46,39 | 46,51 | 46,61 | 46,67 | 46,28 | 45,80 | 46,70 |
+| Pértiga | 6,12 | 6,24 | 5,86 | 6,15 | 6,28 | 6,15 | 6,02 | 6,13 | 6,23 | 6,07 | 6,03 | 6,21 | 6,26 | 6,25 | 6,12 |
+| Altura | 2,38 | 2,27 | 2,39 | 2,41 | 2,42 | 2,38 | 2,40 | 2,40 | 2,41 | 2,40 | 2,41 | 2,41 | 2,36 | 2,40 | 2,43 |
+| Longitud | 8,61 | 8,46 | 8,38 | 8,61 | 8,59 | 8,53 | 8,41 | 8,66 | 8,74 | 8,61 | 8,58 | 8,56 | 8,13 | 8,65 | 8,65 |
+| Triple salto | 17,24 | 17,51 | 17,10 | 17,96 | 17,93 | 18,01 | 18,06 | 18,06 | 18,11 | 17,82 | 17,78 | 18,06 | 17,53 | 17,80 | 17,74 |
+| Peso | 21,73 | 22,34 | 22,58 | 22,49 | 22,09 | 22,29 | 22,28 | 22,44 | 23,15 | 22,56 | 23,07 | 22,81 | 22,70 | 23,23 | 23,08 |
+| Martillo | – | – | 79,90 | 84,88 | 77,06 | 81,92 | 83,33 | 83,00 | 83,33 | – | 85,60 | 84,48 | 83,48 | 83,24 | 82,26 |
+| Jabalina | 89,21 | – | 89,75 | 92,62 | 90,31 | 92,60 | 93,90 | 91,40 | 89,88 | 90,20 | 90,81 | 90,61 | 97,76 | 92,28 | 90,50 |
+| Disco | 70,58 | – | 70,78 | 70,72 | 70,02 | 70,91 | 70,89 | 70,21 | 71,32 | 69,08 | 71,70 | 70,53 | 72,58 | 71,12 | 71,29 |
+
+**Mujeres**
+
+| Prueba | Shanghái | Xiamen | Rabat | Roma | Estocolmo | Oslo | Doha | París | Eugene | Mónaco | Londres | Lausana | Silesia | Zúrich | Bruselas |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 100 m | 10,64 | 11,33 | 10,83 | 10,75 | 10,75 | 10,75 | 10,76 | 10,67 | 10,54 | 10,62 | 10,75 | 10,60 | 10,66 | 10,65 | 10,72 |
+| 200 m | 22,06 | 21,87 | 21,98 | 21,91 | 21,88 | 21,93 | 21,98 | 21,97 | 21,57 | 21,51 | 21,66 | 22,07 | 21,84 | 21,66 | 21,48 |
+| 800 m | 1:56,64 | – | 1:56,56 | 1:55,69 | 1:53,98 | 1:55,04 | 1:54,98 | 1:53,80 | 1:54,97 | 1:54,60 | 1:54,61 | 1:55,33 | 1:54,74 | 1:53,70 | 1:54,75 |
+| 1500 m | 3:55,56 | 3:50,30 | 3:54,03 | 3:49,11 | 3:57,12 | 3:57,40 | 3:56,60 | 3:49,04 | 3:48,68 | 3:50,07 | 3:54,75 | 3:57,34 | 3:50,62 | 3:52,47 | 3:54,05 |
+| 100 m vallas | 12,25 | 12,14 | 12,28 | 12,24 | 12,33 | 12,49 | 12,35 | 12,21 | 12,24 | 12,20 | 12,20 | 12,27 | 12,19 | 12,09 | 12,20 |
+| 400 m vallas | 53,34 | 53,56 | 52,46 | 52,43 | 52,11 | 52,30 | 52,30 | 53,06 | 51,98 | 51,95 | 51,30 | 52,25 | 51,91 | 52,13 | 52,11 |
+| Pértiga | 4,85 | – | 4,82 | 5,03 | 4,86 | 4,85 | 4,84 | 4,91 | 4,86 | 5,04 | 5,00 | 4,93 | 4,70 | 5,06 | 5,00 |
+| Altura | 2,02 | 2,02 | 2,01 | 2,03 | 2,07 | 2,05 | 2,05 | 2,10 | 2,04 | 2,05 | 2,05 | 2,06 | 2,00 | 2,05 | 2,05 |
+| Longitud | 6,95 | 6,88 | 6,93 | 7,23 | 7,05 | 7,29 | 7,25 | 7,15 | 7,31 | 7,33 | 7,09 | 7,48 | 6,98 | 7,39 | 7,25 |
+| Triple salto | 14,89 | – | 14,96 | 15,29 | 14,83 | 15,11 | 15,15 | 15,12 | 15,35 | 15,31 | 15,27 | 15,52 | 15,18 | 15,48 | 15,14 |
+| Peso | 21,09 | 20,47 | 20,00 | 21,03 | 20,89 | 20,74 | 20,20 | 20,78 | 20,94 | 20,60 | 20,90 | 20,95 | 20,92 | 20,31 | 21,14 |
+| Martillo | – | – | 73,30 | – | – | – | 76,83 | 77,13 | 78,88 | – | – | – | 82,98 | – | – |
+| Jabalina | 66,89 | 71,74 | 64,76 | 68,66 | 68,59 | 69,48 | 67,33 | 68,01 | 67,70 | 69,45 | 68,26 | 68,43 | 67,04 | 69,57 | 68,42 |
+| Disco | 70,88 | 69,80 | 68,75 | 69,21 | 68,77 | 69,78 | 71,38 | 69,04 | 70,68 | 69,30 | 71,72 | 68,96 | 59,42 | 70,20 | 69,84 |
+
 ## Marcas personales de la presentación (`PBR`)
 
 - Españoles: mejor marca con viento legal (hasta +2,0 m/s) de [mundoatletismo.es](https://mundoatletismo.es/ranking/2026/pista/absoluta/hombres/), que publica las listas de la RFEA (datos del 29/12/2026). En pértiga, altura, longitud, triple y peso cuenta también la pista cubierta. Cada marca va con su prueba (`nombre@prueba`).
