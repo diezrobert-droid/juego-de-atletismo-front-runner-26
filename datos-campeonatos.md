@@ -300,6 +300,39 @@ Fuente: sección «Meeting records» de cada página de Wikipedia, consultada el
 | Jabalina | 66,89 | 71,74 | 64,76 | 68,66 | 68,59 | 69,48 | 67,33 | 68,01 | 67,70 | 69,45 | 68,26 | 68,43 | 67,04 | 69,57 | 68,42 |
 | Disco | 70,88 | 69,80 | 68,75 | 69,21 | 68,77 | 69,78 | 71,38 | 69,04 | 70,68 | 69,30 | 71,72 | 68,96 | 59,42 | 70,20 | 69,84 |
 
+## Récords del mitin de Madrid en pista cubierta (`MMD`)
+
+Fuente: [Wikipedia](https://en.wikipedia.org/wiki/Villa_de_Madrid_Indoor_Meeting), consultada el 1 de enero de 2027. La longitud femenina se corrige con el [boletín de la RFEA](https://atletismorfea.es/sites/default/files/2026-02/2026esp_06_0.pdf) de 2026 (6,97; Wikipedia aún da 6,67). No constan los 200 m ni la altura masculina.
+
+| Prueba | Hombres | Mujeres |
+|---|---|---|
+| 60 m | 6,44 | 7,08 |
+| 800 m | 1:45,00 | 1:58,94 |
+| 1500 m | 3:33,69 | 3:57,38 |
+| 60 m vallas | 7,29 | 7,68 |
+| Altura | – | 2,00 |
+| Pértiga | 5,85 | 4,91 |
+| Longitud | 8,41 | 6,97 |
+| Triple salto | 17,52 | 15,43 |
+| Peso | 22,16 | 19,76 |
+
+## Calificaciones de 36 atletas (`EXQ` y `QLO`)
+
+`EXQ` completa el cuadro de los concursos con participantes reales, con el nombre adaptado como los demás. Salen de las páginas de Wikipedia de cada prueba del Europeo de Birmingham 2026 (lista de clasificados), del Mundial de Tokio 2025 y del Europeo de Roma 2024 (resultados de la calificación), por ejemplo [pértiga masculina 2026](https://en.wikipedia.org/wiki/2026_European_Athletics_Championships_%E2%80%93_Men%27s_pole_vault). Consultadas el 1 de enero de 2027. Solo se usan en rondas de más de 24 atletas; las finales directas, la pista cubierta y la Liga Diamante no cambian.
+
+`QLO` es, redondeada, la última marca de la calificación en Roma 2024 (para el Europeo) y en Tokio 2025 (para el Mundial y los Juegos). Del octavo al último, el nivel de los rivales baja poco a poco hasta ella.
+
+| Prueba | Europeo H / M | Mundial y Juegos H / M |
+|---|---|---|
+| Pértiga | 5,25 / 4,10 | 5,40 / 4,25 |
+| Altura | 2,07 / 1,78 | 2,14 / 1,83 |
+| Longitud | 7,35 / 6,26 | 7,45 / 6,05 |
+| Triple salto | 15,50 / 12,95 | 15,70 / 13,20 |
+| Peso | 17,60 / 15,00 | 18,10 / 16,50 |
+| Disco | 57,70 / 52,00 | 56,60 / 54,00 |
+| Martillo | 70,50 / 62,50 | 70,50 / 65,00 |
+| Jabalina | 70,00 / 51,00 | 74,50 / 52,50 |
+
 ## Marcas personales de la presentación (`PBR`)
 
 - Españoles: mejor marca con viento legal (hasta +2,0 m/s) de [mundoatletismo.es](https://mundoatletismo.es/ranking/2026/pista/absoluta/hombres/), que publica las listas de la RFEA (datos del 29/12/2026). En pértiga, altura, longitud, triple y peso cuenta también la pista cubierta. Cada marca va con su prueba (`nombre@prueba`).
