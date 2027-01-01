@@ -106,11 +106,13 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 - Dos excepciones sin marca en 2026: los plusmarquistas de España de triple, hombres (18,18) y mujeres (14,87).
 - Siete decatletas no tienen 1500 m en esas listas: en esa carrera su marca se calcula y lleva «≈».
 - Marcas de los atletas invitados: dato del autor del juego.
-- Extranjeros con fuente: Seville 9,77; K. Thompson 9,75; Lyles 9,79; Bednarek 9,79. El resto no se ha contrastado.
+- Extranjeros: fichas de atletas de Wikipedia en [alemán](https://de.wikipedia.org) y en [inglés](https://en.wikipedia.org), más las listas históricas de cada prueba en la inglesa (licencia CC BY-SA), leídas el 1 de enero de 2027. Si difieren, se toma la mejor marca legal. World Athletics no se usa: su web prohíbe reutilizar sus datos sin permiso escrito.
+- Cubren 687 de las 726 inscripciones extranjeras de pruebas individuales y 61 de las 162 de carreras de combinadas. El resto lleva «≈».
 
 ## Récords nacionales (`NR`) y récords del mundo de 2026
 
 - Récords del mundo actualizados: 110 m vallas 12,75 (Tharp, Eugene, 10/06/2026; no se ha encontrado la ratificación), 400 m vallas 45,80 (Dos Santos, Zúrich, 27/08/2026, ratificado), 100 m vallas 12,09 (Russell, Zúrich, 27/08/2026, ratificado).
-- Récords nacionales vistos en búsquedas: Hungría martillo 84,25 y 100 m vallas 12,66; Italia triple 18,15 y longitud femenina 7,12; Estados Unidos disco 72,45 y peso femenino 21,02; Gran Bretaña disco 71,88; Jamaica peso 23,08 y disco 72,01; Canadá martillo femenino 81,13; Japón jabalina femenina 68,92; Grecia pértiga 6,20.
-- Marcas vistas que se usan como récord nacional, sin que la fuente diga que lo sean: Suiza longitud 8,51 (Ehammer), Eslovenia disco 72,59 (Čeh), China jabalina femenina 71,74 (Yan Ziyi, récord mundial sub-20).
-- El resto de valores de `NR` y de las marcas personales de concursos no se ha contrastado con una fuente.
+- 32 récords nacionales actualizados porque la marca personal de un atleta del juego era mejor que el valor anterior. Son un mínimo: puede haber un récord superior de otro atleta. El 18,08 de Pichardo no cuenta como récord de Portugal (18,04): lo logró con Cuba.
+- Récords nacionales vistos en búsquedas: Hungría martillo 84,25; Italia triple 18,15 y longitud femenina 7,12; Estados Unidos disco 72,45; Gran Bretaña disco 71,88; Jamaica peso 23,08 y disco 72,01; Canadá martillo femenino 81,13; Japón jabalina femenina 68,92; Grecia pértiga 6,20.
+- Marcas vistas que se usan como récord nacional, sin que la fuente diga que lo sean: Suiza longitud 8,51 (Ehammer), China jabalina femenina 71,74 (Yan Ziyi, récord mundial sub-20).
+- El resto de valores de `NR` no se ha contrastado con una fuente.
