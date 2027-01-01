@@ -39,15 +39,15 @@ Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada in
 
 En las carreras hasta 400 m salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,29; en vallas, 0,32) o menos vale el 100 %; cada centésima de más quita 1,4 puntos (`qT`). Tocar fuera del círculo resta 5 puntos. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
 
-## 800, 1000 y 1500 m: esfuerzo, resistencia y cambio
+## 800, 1000 y 1500 m: esfuerzo, resistencia y final
 
 Los 800 y los 1500 m son pruebas propias, para hombres y mujeres, y también se corren dentro de las combinadas; los 1000 m, solo en el heptatlón en pista cubierta.
 
-- **Esfuerzo** (`#ef`, `effort`): barra vertical de 0 a 100. La velocidad crece en proporción y el gasto de resistencia, con el cubo del esfuerzo (`pace`). Con teclado, flechas arriba y abajo o 1, 2 y 3.
-- **Flecha blanca** (`ideal`): el esfuerzo con el que se llega justo al cambio. Se mueve con lo gastado y con el día que tenga el cuerpo (`em`).
-- **Resistencia:** la raya blanca (`sRef`) es lo que debería quedar en ese punto. Si se acaba, el corredor se hunde.
+- **Esfuerzo** (`#ef`, `effort`): barra vertical de 0 a 100. La velocidad crece en proporción y el gasto de resistencia, con el cubo del esfuerzo (`pace`). Es el único mando. Con teclado, flechas arriba y abajo o 1, 2 y 3.
+- **Flecha blanca** (`ideal`): el esfuerzo que conviene en cada momento. Se mueve con lo gastado y con el día que tenga el cuerpo (`em`).
+- **Resistencia:** la raya blanca (`sRef`) es lo que debería quedar en ese punto. Al acabarse, el esfuerzo posible baja poco a poco hasta 50; nunca hay frenazo.
 - **A rebufo:** entre 0,6 y 5 m por detrás de otro atleta se gasta un 20 % menos.
-- **Cambio** (`kick`): una sola vez. Lo ideal es lanzarlo con un 17 % de la carrera por delante (`KF`); el botón se ilumina.
+- **Final:** no hay botón de cambio. En el último 20 % (`KF`) esforzarse sale más barato y la flecha sube: hay que llevar la barra arriba.
 - `late` compara la llegada con la carrera ideal y `paceQ` lo convierte en técnica. `GS` es la resistencia total y `CQ`, lo que penaliza el retraso.
 - En eliminatorias y semifinales los rivales corren entre un 1 y un 4 % más despacio que en la final.
 - **Dibujo** (`tv`): cámara de televisión en perspectiva, hecha en el lienzo 2D. `at3` da cada punto de la pista en metros, `lanes3` lleva a todos a la calle 1 y los abre para adelantar, y `sfHud` actualiza los mandos.
@@ -120,7 +120,7 @@ La longitud de combinadas lleva un extra de marca por nivel (en `rel`) y más ma
 
 ## Mismo nivel del jugador en todas las etapas
 
-La técnica de cada intento (0-100 %) se convierte en marca con una escala única por prueba (`scale` y `M` en `www/index.html`), igual en todas las etapas: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y **98 % el récord del mundo**. Los márgenes de pulsación también son iguales. Solo cambian los rivales. En los cuatro saltos la técnica se multiplica por 1,01 (`vq` en altura y pértiga; `A.Q` en longitud y triple), para que sean un 1 % más fáciles. En altura, además, los fallos restan solo un 55 % (`vq`): ayuda a quien comete fallos pequeños sin acercar el récord del mundo. El viento, el día y las sensaciones mueven un poco la marca. En combinadas, un 98 % en todas las pruebas suma el récord mundial (con 2 o 3 puntos de diferencia por redondeo).
+La técnica de cada intento (0-100 %) se convierte en marca con una escala única por prueba (`scale` y `M` en `www/index.html`), igual en todas las etapas: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y **98 % el récord del mundo**. Los márgenes de pulsación también son iguales. Solo cambian los rivales. En los cuatro saltos la técnica se multiplica por 1,01 (`vq` en altura y pértiga; `A.Q` en longitud y triple), para que sean un 1 % más fáciles. En altura y pértiga, además, los fallos restan solo un 55 % (`vq`): ayuda a quien comete fallos pequeños sin acercar el récord del mundo. El viento, el día y las sensaciones mueven un poco la marca. En combinadas, un 98 % en todas las pruebas suma el récord mundial (con 2 o 3 puntos de diferencia por redondeo).
 
 ## Rondas
 
