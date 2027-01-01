@@ -65,3 +65,7 @@ Cada atleta tiene una tarjeta con una casilla por altura (`vcard`, `mine`). `vta
 ## Carreras con ocho calles
 
 `field` coloca a cada atleta según la fracción de su propio tiempo que lleva el reloj, así que cruza la meta cuando el reloj marca su marca. `straight` dibuja la recta (100 m y vallas cortas) y `oval` el resto. En combinadas el tiempo de los rivales sale de los puntos que suman (`rivs`).
+
+## Clasificación provisional en combinadas
+
+Tras cada intento de decatlón o heptatlón, `prov` muestra la clasificación de la prueba y la general. `cser` da a cada rival sus intentos y ajusta sus puntos a la marca; `gtable` suma los puntos de la mejor marca actual.

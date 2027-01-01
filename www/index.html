@@ -63,8 +63,9 @@ tr.me{background:var(--sun)}
 #lbest{font-size:17px}#lbest td:first-child{width:auto;font-weight:600}#lbest tr+tr td{border-top:1px solid #0b2e361f}#lbest td{padding:8px 6px}
 .card{overflow-x:auto;margin-top:8px;overscroll-behavior-x:contain}.card table{margin:0;width:auto;min-width:100%}.card th{font-size:13px;padding:4px 5px;text-align:center;white-space:nowrap}
 .card td{text-align:center;font-weight:700;padding:5px;font-size:14px;white-space:nowrap;border-top:1px solid #0b2e361f;width:auto}.card td:first-child,.card th:first-child{position:sticky;left:0;background:#fff;text-align:left;width:136px;min-width:136px;max-width:136px;white-space:normal;letter-spacing:0;font-weight:400;line-height:1.2;box-shadow:1px 0 0 #0b2e3633}
-.card tr.me td:first-child{background:var(--sun)}.card small{display:block;font-size:13px}.card .now{background:var(--soft)}.card tr.me .now{background:#ffcb00}
-.x{color:#c4162c}.o{color:#0b6b2e}.key{font-size:13px;margin-top:6px}tr.cut{opacity:.55}
+.card tr.me td:first-child{background:var(--sun)}.card td small{display:block;margin:0;font-size:13px}.card .now{background:var(--soft)}.card tr.me .now{background:#ffcb00}
+.x{color:#c4162c}.o{color:#0b6b2e}.key{font-size:13px;margin-top:6px}
+#sheet .ph{font-size:22px;margin-top:16px}td small{font-weight:400;font-size:13px;margin-left:4px}tr.cut{opacity:.55}
 #goc{color:var(--ink);display:block;width:100%;text-align:left;margin-bottom:18px;padding:14px 18px;border-radius:14px;font-size:28px;line-height:1.1}#goc small{display:block;font:600 15px/1.35 Saira,sans-serif;margin-top:2px}
 #career,#lvl{height:100%;overflow-y:auto;background:#fff}
 .ctop{background:var(--sky)}.ctop>div,.cb{max-width:760px;margin:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
@@ -406,7 +407,7 @@ const HUR={h110:[13.72,9.14],h100:[13,8.5],h400:[45,35],tfue:[14,20]},NH=()=>A.b
 const R2D=180/Math.PI;
 // rivales con su tiempo real; en decatlón y heptatlón se saca de los puntos que van a sumar
 function rivs(){if(A.fl)return A.fl;const ln=[4,2,5,1,6,0,7];if(G.m=='prac'||!G.riv)return A.fl=[];
- return A.fl=G.riv.slice(0,7).map((v,i)=>{let t=v.l?.[0];if(G.m=='comb'){const[a,b,k]=CMB[G.cat].p[A.ev],z=v.l[G.ci];t=z>0?r2(b-(z/a)**(1/k)):null}return{n:v.n,t,ln:ln[i],kt:i+1}})}
+ return A.fl=G.riv.slice(0,7).map((v,i)=>{let t=v.l?.[0];if(G.m=='comb')t=cser()[i].l[0];return{n:v.n,t,ln:ln[i],kt:i+1}})}
 // metros recorridos cuando se lleva la fracción x del tiempo final
 function dist(x){const D=(DIST[A.ev]||100),end=A.end||A.last+.95;if(x<=0)return 0;
  if(x>1)return D+D/end/1.5*(1-Math.exp(-1.5*(x-1)*end));
@@ -543,43 +544,57 @@ function hud(){const e=EV[G.ev],k=e.k;$('hn').textContent=(G.m=='comb'?CMB[G.cat
  const a=[];if(G.K)a.push({tr:'Entrenamiento',ctl:'Control',nac:'Nacional',eur:'Europeo',mun:'Mundial'}[G.K.t]);if(k=='vert'&&G.K?.t=='tr')a.push('Listón '+fmt(G.ev,G.hs[G.hx]));else if(k=='vert')a.push('Listón '+fmt(G.ev,G.hs[G.hx]),'Intento '+Math.min(3,G.fails+1)+'/3','Nulos '+mine().reduce((x,v)=>x+nx(v),0));else if(k!='race'&&G.K?.t!='tr')a.push(G.m=='prac'?'Entrenamiento':'Intento '+Math.min(nTry(),G.att.length+1)+'/'+nTry());if(k=='jump'||k=='jav'||G.ev=='disc'||G.m!='comb'&&windy(G.ev))a.push('Viento '+wnd(G.wind));if(G.m=='comb')a.push(G.pts.reduce((x,y)=>x+y,0)+' puntos');$('hs').textContent=a.join(' · ');$('snd').textContent=S.snd?'Sonido sí':'Sonido no';$('ck').textContent=''}
 function sheet(h){const s=$('sheet');s.innerHTML=h;s.hidden=false;s.scrollTop=0;const cd=s.querySelector('.card');if(cd)cd.scrollLeft=1e4;$('pads').hidden=true;const bs=[...s.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);setTimeout(()=>{bs.forEach(b=>b.disabled=false);if(!s.contains(document.activeElement))s.querySelector('.go')?.focus({preventScroll:true})},350)}
 function pre(){mode='pre';if(G.K?.t=='tr'&&G.hs){const t=kTop(G.K,G.ev,G.cat)*.86;G.hx=Math.max(0,G.hs.filter(h=>h<=t).length-1)}newAtt();hud();keep();const e=EV[G.ev],v=e.k=='vert',first=!G.att.length&&!(v&&G.tot);
- sheet(`<h2>${v?'Listón a '+fmt(G.ev,G.hs[G.hx]):first?e.n:'Intento '+(G.att.length+1)}</h2>${!first||G.m=='prac'?'':'<p><b>'+day().n+'.</b> '+day().t+'</p>'}${first?'<ol>'+e.help.map(h=>'<li>'+h+'</li>').join('')+'</ol>':v&&G.K?.t!='tr'?miss()+(G.m=='comp'?'':own()):''}
- <div class="row">${v&&G.K?.t!='tr'&&G.hx<G.hs.length-1?'<button data-a="pass">Pasar a '+fmt(G.ev,G.hs[G.hx+1])+'</button>':''}${v&&!G.K&&G.m=='prac'&&G.hx?'<button data-a="low">Bajar a '+fmt(G.ev,G.hs[G.hx-1])+'</button>':''}<button class="go" data-a="go">Empezar</button></div>${v&&!first&&G.m=='comp'&&G.K?.t!='tr'?rows(table()):''}`)}
+ sheet(`<h2>${v?'Listón a '+fmt(G.ev,G.hs[G.hx]):first?e.n:'Intento '+(G.att.length+1)}</h2>${!first||G.m=='prac'?'':'<p><b>'+day().n+'.</b> '+day().t+'</p>'}${first?'<ol>'+e.help.map(h=>'<li>'+h+'</li>').join('')+'</ol>':v&&G.K?.t!='tr'?miss()+(G.m=='prac'?own():''):''}
+ <div class="row">${v&&G.K?.t!='tr'&&G.hx<G.hs.length-1?'<button data-a="pass">Pasar a '+fmt(G.ev,G.hs[G.hx+1])+'</button>':''}${v&&!G.K&&G.m=='prac'&&G.hx?'<button data-a="low">Bajar a '+fmt(G.ev,G.hs[G.hx-1])+'</button>':''}<button class="go" data-a="go">Empezar</button></div>${v&&!first&&G.m!='prac'&&G.K?.t!='tr'?rows(table()):''}`)}
 function go(){wake();newAtt();$('sheet').hidden=true;$('pads').hidden=false;$('pan').textContent=A.e.act;document.activeElement?.blur();size();mode='play';hud()}
 function pbCheck(m){const k=G.cat+G.ev,o=S.pb[k],lo=EV[G.ev].k=='race';if(m==null||(windy(G.ev)&&G.wind>2&&G.m!='comb'))return'';if(o==null||(lo?m<o:m>o)){S.pb[k]=m;const w=EV[G.ev].wr?.[G.cat];return w&&(lo?m<w:m>w)?'Supera el récord mundial.':'Nueva marca personal.'}return''}
 function finish(){
  if(G.K?.t=='tr')return trained();mode='res';const e=EV[G.ev],m=A.mark,note=pbCheck(m);let next='Siguiente intento',end=false,extra='';
  if(e.k=='vert'){G.tot++;const h=G.hs[G.hx];G.log.push([h,m!=null]);if(m!=null){G.clr=h;G.lastF=G.fails;G.fails=0;if(G.hx<G.hs.length-1)G.hx++;else end=true;next='Siguiente altura'}else{G.fails++;if(G.fails>=3){if(G.m=='prac')G.fails=0;else end=true}}
-  extra=G.m=='comp'?'':own()}
+  extra=G.m=='prac'?own():''}
  else{G.att.push(m);if(G.m!='prac'){if(e.k=='race'||G.att.length>=nTry())end=true;else if(G.m=='comp'&&G.att.length==3&&table().findIndex(r=>r.me)>7){end=true;G.cut=1}}
   if(e.k!='race')extra='<div class="tries">'+G.att.slice(-6).map(v=>`<i class="${v!=null&&v==best()?'best':''}">${fmt(G.ev,v)}</i>`).join('')+'</div>'}
  const w=windy(G.ev)&&G.m!='comb'&&m!=null||e.k=='jump'&&m!=null?'Viento '+wnd(G.wind)+(G.wind>2?', no vale como récord personal. ':'. '):'';
  const tip=m!=null||A.f?(A.r!=null?`Ritmo ${Math.round(A.r*100)} %, ${e.gauge.toLowerCase()} ${Math.round(A.ang)}${G.ev=='pole'?' %':'°'}${A.gap&&(e.k=='jump'||e.k=='jav')?', a '+Math.round(A.gap*100)+' cm de la línea':''}.${Math.abs(A.lk)>.007?(A.lk>0?' Buenas sensaciones: +':' Piernas pesadas: −')+(Math.abs(A.lk)*100).toFixed(1).replace('.',',')+' %.':''}`:e.k=='race'?`Ritmo ${Math.round(rq()*100)} %.`:''):'';
  const done=end?(G.m=='comb'?closeEv():null):null;
  if(!end){G.wind=newWind()}else if(G.m!='comb'){G.end=1;if(G.m=='comp')adv(pos(table()),best()==null,best())}keep();hud();
- const tb=G.m=='comp'?(end&&!G.hs?'':rows(table())):'';
- sheet(`<div class="big">${m==null&&e.k=='vert'?(A.why.startsWith('Nulo')?'Nulo':'Derribo'):fmt(G.ev,m)}</div><p>${m==null?(w=>w[0].toUpperCase()+w.slice(1))(A.why.replace('Nulo: ',''))+'. ':''}${note?'<b>'+note+'</b> ':''}${w}${tip}</p>${done!=null?'<p>'+(best()!=null?'Mejor marca: '+fmt(G.ev,e.k=='race'?m:best())+'. ':'')+'<b>'+done+' puntos</b></p>':''}${extra}
+ const pv=G.m=='comb'?prov():null,tb=pv?pv.low:G.m=='comp'?(end&&!G.hs?'':rows(table())):'';
+ sheet(`<div class="big">${m==null&&e.k=='vert'?(A.why.startsWith('Nulo')?'Nulo':'Derribo'):fmt(G.ev,m)}</div><p>${m==null?(w=>w[0].toUpperCase()+w.slice(1))(A.why.replace('Nulo: ',''))+'. ':''}${note?'<b>'+note+'</b> ':''}${w}${tip}</p>${done!=null?'<p>'+(best()!=null?'Mejor marca: '+fmt(G.ev,e.k=='race'?m:best())+'. ':'')+'<b>'+done+' puntos</b></p>':''}${pv?pv.top:''}${extra}
  <div class="row"><button class="go" data-a="${end?(G.m=='comb'?'cnext':'final'):'pre'}">${end?'Ver clasificación':next}</button></div>${tb}`)}
 const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt()+';'),me=()=>G.K?esc(G.K.name):'Tú';
+// decatlón y heptatlón: marcas de los rivales en la prueba en curso. Salen de los puntos previstos y después los puntos se ajustan a la marca
+function cser(){const i=G.ci,ev=G.ev,e=EV[ev];if(G.cs?.i==i)return G.cs.r;const[a,b,k]=CMB[G.cat].p[ev];
+ const R=G.riv.map(v=>{const z=Math.max(0,v.l[i]||0),d=(z/a)**(1/k);let m=z?e.k=='race'?b-d:e.k=='jump'||e.k=='vert'?(b+d)/100:b+d:null,o={n:v.n};
+  if(m!=null&&G.hs){let j=0;G.hs.forEach((h,q)=>{if(Math.abs(h-m)<Math.abs(G.hs[j]-m))j=q});m=G.hs[j];o.c=vcard(j+1)}else if(G.hs)o.c=vcard(0);
+  else{if(m!=null)m=r2(m);const w=Math.random()*3|0;o.l=e.k=='race'?[m]:[0,1,2].map(j=>m==null?null:j==w?m:Math.random()<.2?null:r2(m*(1-rnd(.004,.06))))}
+  v.l[i]=pts(G.cat,ev,m);return o});
+ G.cs={i,r:R};return R}
+const evr=()=>G.m=='comb'?cser():G.riv,over=()=>G.end||G.wait;
+// general provisional: pruebas terminadas más los puntos de la mejor marca actual de cada uno
+function gtable(t=table()){const n=G.wait?G.ci:G.pts.length,sum=l=>l.slice(0,n).reduce((a,b)=>a+b,0);
+ const r=t.map(q=>({n:q.n,me:q.me,b:(q.me?sum(G.pts):sum(G.riv.find(v=>v.n==q.n).l))+pts(G.cat,G.ev,q.b)})).sort((a,b)=>b.b-a.b);r.forEach((v,i)=>v.p=i&&r[i-1].b==v.b?r[i-1].p:i);return r}
+function prov(){const t=table(),g=gtable(t),me=g.find(r=>r.me),w=t.find(r=>r.me),fin=over();
+ return{top:`<p class="msg">${w.b==null?'Sin marca en la prueba':'Puesto en la prueba: '+(pos(t)+1)+'.º'}.<br>Puesto en la general: ${me.p+1}.º, con ${me.b} puntos.</p>`,
+  low:`<h2 class="ph">${EV[G.ev].n}${fin?'':', provisional'}</h2>${G.hs?card(t):rows0(t,v=>v.b==null?'Sin marca':fmt(G.ev,v.b)+' <small>'+pts(G.cat,G.ev,v.b)+' p</small>')}<h2 class="ph">General${G.pts.length>=CMB[G.cat].l.length?'':' provisional'}</h2>${rows0(g,v=>v.b+' puntos')}`}}
 // pértiga y altura: tarjeta de cada atleta, una casilla por altura (O, XO, XXO, XXX o – si la pasa)
 function vcard(k){const last=k-1,from=Math.max(0,last-4-(Math.random()*4|0));return G.hs.map((h,i)=>{const u=Math.random();return i>k||i<from?i>k?'':'–':i==k?'XXX':i==last?(u<.45?'O':u<.77?'XO':'XXO'):i>from&&u<.1?'–':u<.8?'O':u<.94?'XO':'XXO'})}
 const mine=()=>G.hs.map((h,i)=>{const l=G.log.filter(z=>z[0]==h).map(z=>z[1]?'O':'X').join('');return i<G.hx&&!l.includes('O')?l+'–':l});
 const nx=t=>t.split('X').length-1;
 // empates como en el reglamento: menos nulos en la última altura superada; después, menos nulos en total hasta ella
 function vrow(n,c,me){let b=-1;c.forEach((v,i)=>{if(v.includes('O'))b=i});return{n,me,c,b:b<0?null:G.hs[b],x1:b<0?0:nx(c[b]),x2:c.slice(0,b+1).reduce((a,v)=>a+nx(v),0)}}
-function vtable(){const now=G.end?99:G.hx,tr=G.end?0:mine()[G.hx].length,r=G.riv.map(v=>{if(!v.c)v.c=vcard(G.hs.filter(h=>v.a!=null&&h<=v.a).length);return vrow(v.n,v.c.map((t,i)=>i<now?t:i==now?(t=='–'?'':t.slice(0,tr)):''))});r.push(vrow(me(),mine(),1));
+function vtable(){const now=over()?99:G.hx,tr=over()?0:mine()[G.hx].length,r=evr().map(v=>{if(!v.c)v.c=vcard(G.hs.filter(h=>v.a!=null&&h<=v.a).length);return vrow(v.n,v.c.map((t,i)=>i<now?t:i==now?(t=='–'?'':t.slice(0,tr)):''))});r.push(vrow(me(),mine(),1));
  const cmp=(a,b)=>(b.b||0)-(a.b||0)||a.x1-b.x1||a.x2-b.x2;r.sort(cmp);r.forEach((v,i)=>{v.p=i&&!cmp(r[i-1],v)?r[i-1].p:i});r.forEach(v=>v.tie=r.filter(z=>z.p==v.p).length>1);return r}
 const pos=t=>{const i=t.findIndex(r=>r.me);return t[i].p??i};
 const marks=t=>t.replace(/X+/g,'<span class="x">$&</span>').replace('O','<span class="o">O</span>');
-function card(t){const ix=G.hs.map((h,i)=>i).filter(i=>i==G.hx&&!G.end||t.some(r=>/[XO]/.test(r.c[i])));
- return`<div class="card" tabindex="0" role="region" aria-label="Saltos y nulos por altura"><table><tr><th>Atleta</th>${ix.map(i=>`<th class="${i==G.hx&&!G.end?'now':''}">${fmt(G.ev,G.hs[i]).replace(/\s*m$/,'')}</th>`).join('')}</tr>${t.map(r=>`<tr class="${r.me?'me':''}"><td>${r.p+1}. ${r.n}<small>${r.b==null?'Sin marca':fmt(G.ev,r.b)+', '+r.x2+(r.x2==1?' nulo':' nulos')}</small></td>${ix.map(i=>`<td class="${i==G.hx&&!G.end?'now':''}">${marks(r.c[i])}</td>`).join('')}</tr>`).join('')}</table></div><p class="key">O válido, X nulo, – altura pasada. Si hay empate, gana quien tiene menos nulos en su última altura superada y, si sigue igual, menos nulos en total hasta ella.</p>`}
+function card(t){const ix=G.hs.map((h,i)=>i).filter(i=>i==G.hx&&!over()||t.some(r=>/[XO]/.test(r.c[i])));
+ return`<div class="card" tabindex="0" role="region" aria-label="Saltos y nulos por altura"><table><tr><th>Atleta</th>${ix.map(i=>`<th class="${i==G.hx&&!over()?'now':''}">${fmt(G.ev,G.hs[i]).replace(/\s*m$/,'')}</th>`).join('')}</tr>${t.map(r=>`<tr class="${r.me?'me':''}"><td>${r.p+1}. ${r.n}<small>${r.b==null?(r.c.some(v=>/X/.test(v))||over()?'Sin marca':'Aún no ha saltado'):fmt(G.ev,r.b)+', '+r.x2+(r.x2==1?' nulo':' nulos')}</small></td>${ix.map(i=>`<td class="${i==G.hx&&!over()?'now':''}">${marks(r.c[i])}</td>`).join('')}</tr>`).join('')}</table></div><p class="key">O válido, X nulo, – altura pasada. Si hay empate, gana quien tiene menos nulos en su última altura superada y, si sigue igual, menos nulos en total hasta ella.</p>`}
 const own=()=>{const c=mine();return'<div class="tries">'+G.hs.map((h,i)=>[h,c[i]]).filter(z=>/[XO]/.test(z[1])).slice(-6).map(([h,t])=>`<i class="${h==G.clr?'best':''}">${fmt(G.ev,h)} ${marks(t)}</i>`).join('')+'</div>'};
 const miss=()=>{const c=mine(),a=nx(c[G.hx]),b=c.reduce((x,v)=>x+nx(v),0);return`<p><b>Nulos a ${fmt(G.ev,G.hs[G.hx])}: ${a}. En total: ${b}.</b>${G.fails>a?' Con '+(3-G.fails)+(3-G.fails==1?' nulo':' nulos')+' más quedas fuera.':''}</p>`};
 function table(){if(G.hs)return vtable();const n=G.att.length;let r;
- {const f=l=>l.filter(v=>v!=null).sort((a,b)=>b-a);r=G.riv.map(v=>{const l=f(v.l.slice(0,n));return{n:v.n,b:l[0]??null,s:l[1]||0,all:v}});const l=f(G.att);r.push({n:me(),me:1,b:l[0]??null,s:l[1]||0});
+ {const f=l=>l.filter(v=>v!=null).sort((a,b)=>b-a);r=evr().map(v=>{const l=f(v.l.slice(0,n));return{n:v.n,b:l[0]??null,s:l[1]||0,all:v}});const l=f(G.att);r.push({n:me(),me:1,b:l[0]??null,s:l[1]||0});
   if(n>3){const at3=[...G.riv.map(v=>({v,b:f(v.l.slice(0,3))[0]||0}))].sort((a,b)=>b.b-a.b).slice(7).map(z=>z.v);r.forEach(z=>{if(at3.includes(z.all)){z.b=f(z.all.l.slice(0,3))[0]??null;z.cut=1}})}}
  return r.sort((a,b)=>(a.cut||0)-(b.cut||0)||(low(G.ev)?(a.b??1e9)-(b.b??1e9):(b.b||0)-(a.b||0))||b.s-a.s)}
-const rows=(t,f)=>t[0].c?card(t):rows0(t,f),rows0=(t,f=v=>v.b==null?'Sin marca':fmt(G.ev,v.b))=>'<table>'+t.map((r,i)=>`<tr class="${r.me?'me':r.cut?'cut':''}"><td>${i+1}</td><td>${r.n}</td><td>${f(r)}</td></tr>`).join('')+'</table>';
+const rows=(t,f)=>t[0].c?card(t):rows0(t,f),rows0=(t,f=v=>v.b==null?'Sin marca':fmt(G.ev,v.b))=>'<table>'+t.map((r,i)=>`<tr class="${r.me?'me':r.cut?'cut':''}"><td>${(r.p??i)+1}</td><td>${r.n}</td><td>${f(r)}</td></tr>`).join('')+'</table>';
 // oros confirmados del Campeonato de España en pista cubierta, Valencia 2026
 const VAL={pole:[5.5,4.35],long:[8.19,6.62],triple:[0,13.36],shot:[19.07,16.89]};
 const versus=(ev,m)=>{if(G.K?.t=='ctl'||m==null||!real(G.lv,ev,G.cat))return'';const q=ref(G.lv,ev,G.cat),f=v=>ev=='comb'?v+' puntos':fmt(ev,v);return` En ${CH[G.lv]} el oro fue ${f(q[0])}${(low(ev)?m<q[0]:m>q[0])?': tu marca lo habría ganado':''}.${G.lv==0&&VAL[ev]?.[G.cat]?' En pista cubierta, en Valencia, '+f(VAL[ev][G.cat])+'.':''}`};
@@ -731,6 +746,6 @@ function loop(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=performance.now(
  else if(A){size();if(mode=='play')step(dt);if(A){camGoal(1-Math.exp(-dt*(A.e.k=='spin'||A.e.k=='jav'?16:7)));draw()}}
  requestAnimationFrame(loop)}
 menu();requestAnimationFrame(loop);restore();
-self.__t={setEv,go,rivs,field,DIST,vrow,vtable,card,GUEST,kTop,minOf,power,get S(){return S},career,CAST,form,ref,top,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
+self.__t={table,gtable,cser,setEv,go,rivs,field,DIST,vrow,vtable,card,GUEST,kTop,minOf,power,get S(){return S},career,CAST,form,ref,top,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
 }
 </script></body></html>
