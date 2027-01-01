@@ -35,6 +35,10 @@ GitHub Actions compila la app para el simulador en cada cambio y guarda una capt
 Cada competición sortea las condiciones del día (`DAYS`), la forma de los rivales (`form`) y las ausencias (`cast`).
 Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada intento cambia también el ritmo, el ángulo ideal y las sensaciones (`newAtt`).
 
+## Carreras lisas
+
+En las carreras sin vallas salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,42) o menos vale el 100 %; cada centésima de más quita un punto. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
+
 ## Vallas y vuelta a la pista
 
 Las tres zancadas entre vallas usan el mismo botón y tienen más margen que el resto.
