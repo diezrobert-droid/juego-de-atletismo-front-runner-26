@@ -1,6 +1,6 @@
 # Grand Slam Field
 
-Juego de atletismo: 100 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, en tres niveles y con modo carrera.
+Juego de atletismo: 100 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, con una temporada de hasta 22 etapas por prueba y modo carrera.
 
 - `www/`: el juego. Se abre `www/index.html` en cualquier navegador.
 - `ios/`: proyecto de iPhone, hecho con Capacitor 8.
@@ -50,9 +50,19 @@ El 400 m vallas y el 400 m del decatlón se dibujan en el óvalo (`oval`); `mete
 
 `GUEST` añade atletas con su propia marca a la final nacional masculina.
 
-## Recorrido por prueba
+## Temporada por prueba
 
-Fuera del modo carrera se entra cuando se quiera en el Nacional, el Europeo, el Mundial o los Juegos. Las medallas se cuentan por prueba y campeonato (`S.m`).
+Cada prueba tiene su temporada (`S.se`), en este orden: Mitin de Madrid, España en pista cubierta, Mundial en pista cubierta, 14 mítines de la Liga Diamante, Europeo, Nacional, Juegos, final de la Liga Diamante y Ultimate.
+
+- `stages` da las etapas de cada prueba y deja fuera las que no existen: sin pista cubierta en 400 m vallas, martillo, disco y jabalina; sin Liga Diamante en martillo y combinadas.
+- Se puede entrar en cualquier etapa, saltarla o repetirla. Repetir cambia el resultado de esa temporada.
+- En pista cubierta, los 100 m pasan a 60 m, las vallas cortas a 60 m vallas, el decatlón a heptatlón y el heptatlón a pentatlón.
+- El Mundial de Tokio queda fuera de la temporada y se puede competir aparte.
+- Las medallas se cuentan por prueba y campeonato (`S.m`) y se conservan al empezar otra temporada.
+
+### Liga Diamante
+
+Cada mitin reparte 8-7-6-5-4-3-2-1 puntos (`stand` hace la general). Los ocho primeros van a la final, que decide el título. Si el jugador salta un mitin, `sim` lo simula sin él. Si no se clasifica, puede entrar en la final como invitado.
 
 ## Nulos en altura y pértiga
 
@@ -72,14 +82,15 @@ Tras cada intento de decatlón o heptatlón, `prov` muestra la clasificación de
 
 La longitud de combinadas lleva un extra de marca por nivel (en `rel`) y más margen de ángulo, para que puntúe como las demás pruebas.
 
-## Mismo nivel del jugador en los tres campeonatos
+## Mismo nivel del jugador en todas las etapas
 
-La técnica de cada intento (0-100 %) se convierte en marca con una escala única por prueba (`scale` y `M` en `www/index.html`), igual en el Nacional, el Europeo y el Mundial: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y **98 % el récord del mundo**. Los márgenes de pulsación también son iguales. Solo cambian los rivales. El viento, el día y las sensaciones mueven un poco la marca. En combinadas, un 98 % en todas las pruebas suma el récord mundial (con 2 o 3 puntos de diferencia por redondeo). En el modo carrera, el 98 % equivale al récord con los atributos al máximo.
+La técnica de cada intento (0-100 %) se convierte en marca con una escala única por prueba (`scale` y `M` en `www/index.html`), igual en todas las etapas: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y **98 % el récord del mundo**. Los márgenes de pulsación también son iguales. Solo cambian los rivales. El viento, el día y las sensaciones mueven un poco la marca. En combinadas, un 98 % en todas las pruebas suma el récord mundial (con 2 o 3 puntos de diferencia por redondeo). En el modo carrera, el 98 % equivale al récord con los atributos al máximo.
 
 ## Rondas
 
-- Carreras: semifinal y final en el Nacional (16 atletas); eliminatoria, semifinal y final en los demás campeonatos (hasta 24).
-- Concursos: final directa de 12 en el Nacional; en los demás, calificación (hasta 24 atletas, tres intentos, marca directa o los doce primeros) y final desde cero.
+- Liga Diamante: final directa de ocho en todas las pruebas.
+- Carreras: semifinal y final en los dos Nacionales, el Mitin de Madrid y el Ultimate; eliminatoria, semifinal y final en los dos Mundiales, el Europeo y los Juegos.
+- Concursos: final directa en los Nacionales, la pista cubierta y el Ultimate; en el Europeo, el Mundial al aire libre y los Juegos, calificación (hasta 24 atletas, tres intentos, marca directa o los doce primeros) y final desde cero.
 - Combinadas: sin rondas, con 12 atletas en el Nacional y 16 en los otros dos.
 - La lista `EXT` añade atletas reales con el nombre adaptado. Las marcas de calificación están en `QM`.
 
@@ -97,7 +108,7 @@ En longitud, triple y lanzamientos, el botón «Pasar intento» gasta ese intent
 
 ## Récords durante la prueba
 
-La cabecera muestra WR, ER, RESP y el del campeonato en curso: CESP (España), ECh (Europa), WCh (Mundial) u OR (Juegos). En combinadas son los del total. Si el jugador bate uno, la etiqueta acompaña a su marca en el resultado; con «=» si solo lo iguala.
+La cabecera muestra WR, ER, RESP y el del campeonato en curso: CESP (España), ECh (Europa), WCh (Mundial), WICh (Mundial en pista cubierta) u OR (Juegos). En combinadas son los del total. Si el jugador bate uno, la etiqueta acompaña a su marca en el resultado; con «=» si solo lo iguala.
 
 ## Presentación de las carreras
 

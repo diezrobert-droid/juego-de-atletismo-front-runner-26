@@ -81,9 +81,110 @@ Marcas de calificación tomadas de las páginas, salvo peso femenino, disco masc
 En el juego se llama «Juegos de París»: sin la denominación olímpica, los aros ni otros emblemas, que están protegidos.
 Del decatlón falta Sven Roosen (cuarto, 8607): no hay marcas suyas por prueba en el juego.
 
-## Pista cubierta, Valencia 2026
+## Temporada por prueba
 
-Oros usados como comparación en el nivel nacional: pértiga 5,50 y 4,35; longitud 8,19 y 6,62; triple femenino 13,36; peso 19,07 y 16,89.
+Orden elegido por el autor del juego: Mitin de Madrid, España y Mundial en pista cubierta, 14 mítines de la Liga Diamante, Europeo, Nacional, Juegos, final de la Liga Diamante y Ultimate. No sigue el calendario real entero: los Juegos son los de París 2024.
+
+Consultado el 1 de enero de 2027. La «e» indica una estimación. Cada casilla lleva oro, plata, bronce y último puesto de la final.
+
+### Mitin de Madrid, 6 de febrero de 2026
+
+Fuente: [boletín de la RFEA](https://atletismorfea.es/sites/default/files/2026-02/2026esp_06_0.pdf). Las pruebas que no se disputaron llevan marcas estimadas. No incluye combinadas.
+
+| Prueba | Hombres | Mujeres |
+|---|---|---|
+| 60 m | 6,53 / 6,56 / 6,59 / 6,69 | 7,10e / 7,14e / 7,18e / 7,35e |
+| 60 m vallas | 7,45 / 7,50 / 7,51 / 7,84 | 7,90 / 7,90 / 7,96 / 8,37 |
+| Pértiga | 5,85e / 5,75e / 5,70e / 5,40e | 4,60e / 4,50e / 4,45e / 4,20e |
+| Altura | 2,26e / 2,22e / 2,19e / 2,10e | 1,96 / 1,94 / 1,88 / 1,75 |
+| Longitud | 8,10e / 8,00e / 7,92e / 7,60e | 6,97 / 6,70 / 6,67 / 6,07 |
+| Triple | 16,90e / 16,70e / 16,50e / 15,80e | 14,20e / 14,00e / 13,80e / 13,20e |
+| Peso | 22,04 / 21,94 / 21,88 / 19,50e | 19,00e / 18,40e / 18,00e / 16,50e |
+
+### Campeonato de España en pista cubierta, Valencia 2026
+
+Fuente: [boletín de la RFEA](https://atletismorfea.es/sites/default/files/2026-03/2026esp_09.pdf).
+
+| Prueba | Hombres | Mujeres |
+|---|---|---|
+| 60 m | 6,66 / 6,72 / 6,73 / 7,03 | 7,19 / 7,35 / 7,37 / 7,60 |
+| 60 m vallas | 7,51 / 7,65 / 7,74 / 8,19 | 8,10 / 8,23 / 8,23 / 8,44 |
+| Pértiga | 5,50 / 5,50 / 5,50 / 5,20 | 4,35 / 4,15 / 4,15 / 3,60 |
+| Altura | 2,17 / 2,09 / 2,09 / 2,04 | 1,86 / 1,82 / 1,75 / 1,75 |
+| Longitud | 8,19 / 8,03 / 8,01 / 7,37 | 6,62 / 6,54 / 6,35 / 6,10 |
+| Triple | 16,20 / 15,82 / 15,63 / 15,28 | 13,36 / 13,31 / 13,28 / 12,60 |
+| Peso | 19,07 / 18,51 / 18,34 / 17,24 | 16,89 / 15,84 / 15,29 / 14,12 |
+| Combinadas | 6067 / 5774 / 5753 / 5391 | 4161 / 3976 / 3935 / 3493 |
+
+### Mundial en pista cubierta, Toruń, 20-22 de marzo de 2026
+
+Fuente: [Wikipedia](https://en.wikipedia.org/wiki/2026_World_Athletics_Indoor_Championships) y su página de cada prueba.
+
+| Prueba | Hombres | Mujeres |
+|---|---|---|
+| 60 m | 6,41 / 6,45 / 6,45 / 6,62e | 7,00 / 7,03 / 7,03 / 7,10 |
+| 60 m vallas | 7,40 / 7,42 / 7,43 / 7,52 | 7,65 / 7,73 / 7,73 / 7,90 |
+| Pértiga | 6,25 / 6,05 / 6,00 / 5,85 | 4,85 / 4,80 / 4,70 / 4,70 |
+| Altura | 2,30 / 2,30 / 2,26 / 2,22 | 2,01 / 1,99 / 1,99 / 1,89 |
+| Longitud | 8,46 / 8,39 / 8,31 / 8,04 | 6,92 / 6,87 / 6,80 / 6,66 |
+| Triple | 17,47 / 17,33 / 17,30 / 16,76 | 14,95 / 14,86 / 14,70 / 14,05 |
+| Peso | 21,82 / 21,64 / 21,49 / 20,62 | 20,14 / 19,78 / 19,75 / 18,82 |
+| Combinadas | 6670 / 6337 / 6245 / 5952 | 4888 / 4860 / 4839 / 4475 |
+
+### Liga Diamante 2026
+
+Fuentes: [calendario y ganadores](https://en.wikipedia.org/wiki/2026_Diamond_League) y [sistema de puntos](https://en.wikipedia.org/wiki/Diamond_League).
+
+- Fechas: Shanghái 16 may; Xiamen 23 may; Rabat 31 may; Roma 4 jun; Estocolmo 7 jun; Oslo 10 jun; Doha 19 jun; París 28 jun; Eugene 3-4 jul; Mónaco 10 jul; Londres 18 jul; Lausana 20-21 ago; Silesia 22-23 ago; Zúrich 26-27 ago; Final 4-5 sep (Bruselas). Doha pasó de mayo a junio.
+- Puntos por mitin: 8-7-6-5-4-3-2-1. Solo sirven para llegar a la final, que decide el título.
+- Son reglas del juego, no de la fuente: ocho finalistas en todas las pruebas, desempate por victorias, y que el jugador entre invitado en la final si no se clasifica.
+- Martillo y combinadas no forman parte de la Liga Diamante.
+- La tabla recoge la marca ganadora de cada mitin. Casilla vacía: la prueba no estaba o no se encontró la marca; el juego estima ese nivel con la media de los demás mítines y lo avisa en pantalla.
+- En los mítines, los puestos que siguen al ganador son siempre estimados.
+
+| Prueba | Shanghái | Xiamen | Rabat | Roma | Estocolmo | Oslo | Doha | París | Eugene | Mónaco | Londres | Lausana | Silesia | Zúrich | Final |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 100 m H | 9,97 | 9,94 |  | 9,88 | 10,07 |  |  | 9,91 | 9,84 | 9,88 | 9,84 |  | 9,83 |  | 9,90 |
+| 100 m M |  |  | 10,85 |  | 10,84 | 10,76 | 10,88 |  | 10,78 |  |  |  | 10,78 | 10,70 | 10,93 |
+| 110 m vallas H | 13,07 | 13,07 |  | 12,98 |  |  | 13,23 | 12,89 | 12,86 |  | 12,89 | 13,13 | 13,05 | 13,11 | 13,03 |
+| 100 m vallas M | 12,25 | 12,14 | 12,28 | 12,50 |  |  |  | 12,28 | 12,24 | 12,20 |  | 12,27 | 12,52 | 12,09 | 12,20 |
+| 400 m vallas H |  | 46,72 |  |  | 47,11 | 46,89 |  |  |  |  | 46,61 | 46,67 | 46,43 | 45,80 | 46,70 |
+| 400 m vallas M |  |  | 52,82 | 52,58 |  | 53,13 | 52,30 |  |  |  |  | 52,41 |  | 52,13 | 53,01 |
+| Altura H |  |  |  | 2,28 |  |  | 2,29 |  |  | 2,32 |  |  | 2,31 |  | 2,28 |
+| Altura M |  | 1,99 | 1,97 |  |  |  |  |  |  |  | 2,01 |  | 2,00 | 2,02 | 2,01 |
+| Pértiga H | 6,12 |  |  |  | 5,90 | 5,82 | 5,92 | 6,13 |  | 6,07 | 5,95 | 6,21 | 6,20 | 6,25 | 6,12 |
+| Pértiga M |  |  | 4,80 | 4,80 |  |  |  | 4,77 | 4,85 | 4,95 |  | 4,84 |  | 4,90 | 4,91 |
+| Longitud H | 8,43 | 8,46 |  | 8,26 |  |  |  |  |  | 8,61 |  | 8,24 |  | 8,45 | 8,46 |
+| Longitud M | 6,89 |  |  |  | 6,85 |  |  |  | 7,13 |  | 7,05 |  | 6,98 |  | 6,91 |
+| Triple H |  |  |  | 17,59 |  | 17,66 | 17,71 |  |  |  |  | 17,44 |  |  | 17,74 |
+| Triple M |  |  |  |  |  | 14,85 | 15,13 |  |  | 15,06 |  |  | 15,08 |  | 14,96 |
+| Peso H |  | 22,34 | 22,58 | 22,14 |  |  |  |  | 22,74 |  |  |  | 22,08 | 22,53 | 23,08 |
+| Peso M | 21,09 |  |  |  | 20,89 | 20,74 |  | 19,99 | 20,56 |  |  |  | 20,92 |  | 21,14 |
+| Disco H | 70,58 |  |  |  | 69,60 |  |  |  | 71,06 |  |  |  | 72,58 |  | 71,29 |
+| Disco M |  | 68,45 | 68,75 |  | 68,60 |  |  |  | 68,64 |  | 71,72 |  |  |  | 67,46 |
+| Jabalina H |  |  | 86,08 | 92,62 |  |  | 88,68 |  |  |  |  | 88,14 |  | 92,07 | 89,04 |
+| Jabalina M |  | 71,74 |  |  |  | 67,11 |  | 67,44 |  | 68,75 |  | 64,90 |  |  | 68,42 |
+
+### Ultimate, Budapest, 11-13 de septiembre de 2026
+
+Fuente: [Wikipedia](https://en.wikipedia.org/wiki/2026_World_Athletics_Ultimate_Championship). No hubo triple masculino, martillo femenino, peso, disco ni combinadas.
+
+| Prueba | Hombres | Mujeres |
+|---|---|---|
+| 100 m | 9,85 / 9,90 / 9,93 / 10,05e | 10,62 / 10,74 / 10,76 / 10,98e |
+| 110 m vallas | 12,94 / 12,95 / 13,01 / 13,20e | — |
+| 100 m vallas | — | 12,22 / 12,34 / 12,39 / 12,62e |
+| 400 m vallas | 45,98 / 46,40 / 46,78 / 48,00e | 52,45 / 52,68 / 53,09 / 54,20e |
+| Pértiga | 6,20 / 6,15 / 5,95 / 5,75e | 4,90 / 4,90 / 4,85 / 4,65e |
+| Altura | 2,37 / 2,30 / 2,26 / 2,20e | 1,99 / 1,95 / 1,95 / 1,88e |
+| Longitud | 8,35 / 8,34 / 8,07 / 7,85e | 6,90 / 6,78 / 6,77 / 6,55e |
+| Triple | — | 15,06 / 15,04 / 14,90 / 14,20e |
+| Martillo | 81,46 / 80,30 / 78,90 / 75,50e | — |
+| Jabalina | 91,09 / 86,18 / 85,89 / 81,00e | 68,92 / 68,05 / 64,84 / 60,00e |
+
+### Récords en pista cubierta
+
+Están en `REC` (`r60`, `h60`, `hep`). Fuentes: listas de Wikipedia de récords [del mundo](https://en.wikipedia.org/wiki/List_of_world_records_in_athletics), [de Europa](https://en.wikipedia.org/wiki/List_of_European_records_in_athletics), [de España](https://en.wikipedia.org/wiki/List_of_Spanish_records_in_athletics) y [del Mundial en pista cubierta](https://en.wikipedia.org/wiki/World_Athletics_Indoor_Championships). Los de Europa (6,41 y 6,92; 7,30 y 7,67; 6670 y 5055) salen de un resumen de la página y están sin contrastar. En pértiga, altura, longitud, triple y peso se muestran los récords absolutos.
 
 ## Marcas de calificación (hombres / mujeres)
 
@@ -149,3 +250,4 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 - Nacional: ambientado en el Estadio Vallehermoso de Madrid, con su [pista verde lima](https://www.esmadrid.com/deporte/estadio-vallehermoso) y grada parcialmente cubierta. Es solo el decorado: los resultados y marcas de referencia siguen siendo los del Campeonato de España de Málaga 2026.
 - Europeo: azul y dorado, con banderas de países europeos. Mundial: sesión de noche, con una cubierta de madera inspirada en el [estadio nacional de Tokio](https://www.olympics.com/ioc/news/tokyo-2020-olympic-stadium).
 - Son dibujos propios y libres: no se usan logotipos, mascotas ni marcas oficiales. Con «reducir movimiento» activado no hay destellos, confeti ni fuegos artificiales.
+- Madrid, Valencia y Toruń: pabellones cubiertos. Liga Diamante: estadio de noche en turquesa. Ultimate: estadio de noche en naranja y negro.
