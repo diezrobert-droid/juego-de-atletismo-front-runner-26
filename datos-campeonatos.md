@@ -36,7 +36,7 @@ En el juego están en la constante `REF` de `index.html`. Los rivales son atleta
 | Peso | 22,31 · 21,12 · 20,97 · 20,10e | 20,73 · 19,50e · 19,10e · 17,90e |
 | Disco | 72,51 · 69,89 · 69,53 · 63,50e | 67,67 · 65,00e · 64,00e · 58,50e |
 | Martillo | 84,25 · 81,30 · 79,49 · 75,00e | 76,28 · 74,00e · 72,50e · 69,00e |
-| Jabalina | 90,60 · 85,50e · 84,00e · 78,00e | 62,43 · 61,00e · 60,00e · 56,00e |
+| Jabalina | 90,40 · 85,50e · 84,00e · 78,00e | 62,43 · 61,00e · 60,00e · 56,00e |
 | Decatlón / heptatlón | 8611 · 8573 · 8500e · 8000e | 6751 · 6713 · 6664 · 6200e |
 
 ## Mundial: Tokio 2025
@@ -77,3 +77,24 @@ Contrastadas en fuentes: jabalina masculina del Mundial (84,50), pértiga femeni
 | Jabalina | 82 / 59,5 | 84,5 / 62,5 |
 
 Los atletas añadidos en `EXT` son reales, actuales o históricos, pero no corresponden a la lista oficial de inscritos de esos campeonatos.
+
+
+## Récords (hombres / mujeres)
+
+Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a través de extractos del buscador. Sin contrastar, puestos de memoria: campeonato de Europa de 100 m masculino (9,95), récords de Europa de triple femenino (15,50) y heptatlón (7032) y campeonato de España de altura femenina (2,02). El récord de Europa de peso masculino (23,06) sale de una lista antigua. El resto de los de Europa que coinciden con el del mundo se toman de ese récord.
+
+| Prueba | España | Cto. España | Europa | Cto. Europa | Cto. Mundo |
+|---|---|---|---|---|---|
+| 100 m | 10,06 / 11,06 | 10,16 / 11,07 | 9,8 / 10,73 | 9,95 / 10,73 | 9,58 / 10,61 |
+| 110 m vallas | 13,04 | 13,09 | 12,91 | 13,02 | 12,91 |
+| 100 m vallas | 12,5 | 12,77 | 12,21 | 12,31 | 12,12 |
+| 400 m vallas | 48,11 / 54,34 | 48,7 / 54,34 | 45,94 / 50,95 | 46,63 / 52,49 | 46,29 / 50,68 |
+| Pértiga | 5,81 / 4,56 | 5,81 / 4,45 | 6,31 / 5,06 | 6,15 / 4,85 | 6,3 / 5,01 |
+| Altura | 2,34 / 2,02 | 2,32 / 2,02 | 2,42 / 2,1 | 2,37 / 2,03 | 2,41 / 2,09 |
+| Longitud | 8,56 / 7,06 | 8,23 / 6,8 | 8,86 / 7,52 | 8,65 / 7,3 | 8,95 / 7,36 |
+| Triple | 18,18 / 14,87 | 17,87 / 14,61 | 18,29 / 15,5 | 18,18 / 15,15 | 18,29 / 15,5 |
+| Peso | 21,47 / 18,8 | 21,07 / 18,75 | 23,06 / 22,63 | 22,45 / 21,69 | 23,51 / 21,24 |
+| Disco | 69,5 / 61,89 | 69,5 / 61,36 | 75,56 / 76,8 | 72,51 / 71,36 | 71,46 / 71,62 |
+| Martillo | 79,38 / 72 | 78,7 / 69,96 | 86,74 / 82,98 | 86,74 / 78,94 | 84,7 / 80,85 |
+| Jabalina | 84,8 / 65,39 | 83,51 / 61,25 | 98,48 / 72,28 | 90,4 / 67,9 | 92,8 / 71,7 |
+| Combinadas | 8526 / 6372 | 8357 / 6295 | 9126 / 7032 | 8811 / 6848 | 9045 / 7128 |

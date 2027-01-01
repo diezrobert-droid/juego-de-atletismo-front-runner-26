@@ -60,7 +60,7 @@ main h2{font-size:28px;margin:24px 0 10px}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 td{padding:4px 6px;font-variant-numeric:tabular-nums}td:last-child{text-align:right;font-weight:600}td:first-child{width:2em}
 tr.me{background:var(--sun)}
-#lbest{font-size:17px}#lbest td:first-child{width:auto;font-weight:600}#lbest tr+tr td{border-top:1px solid #0b2e361f}#lbest td{padding:8px 6px}
+#lrec{font-size:17px}#lrec td:first-child{width:auto}#lrec td:last-child{text-align:right;font-weight:600;white-space:nowrap}#lrec tr+tr td{border-top:1px solid #0b2e361f}#lrec td{padding:8px 6px}#lbest{font-size:17px}#lbest td:first-child{width:auto;font-weight:600}#lbest tr+tr td{border-top:1px solid #0b2e361f}#lbest td{padding:8px 6px}
 .card{overflow-x:auto;margin-top:8px;overscroll-behavior-x:contain}.card table{margin:0;width:auto;min-width:100%}.card th{font-size:13px;padding:4px 5px;text-align:center;white-space:nowrap}
 .card td{text-align:center;font-weight:700;padding:5px;font-size:14px;white-space:nowrap;border-top:1px solid #0b2e361f;width:auto}.card td:first-child,.card th:first-child{position:sticky;left:0;background:#fff;text-align:left;width:136px;min-width:136px;max-width:136px;white-space:normal;letter-spacing:0;font-weight:400;line-height:1.2;box-shadow:1px 0 0 #0b2e3633}
 .card tr.me td:first-child{background:var(--sun)}.card td small{display:block;margin:0;font-size:13px}.card .now{background:var(--soft)}.card tr.me .now{background:#ffcb00}
@@ -133,7 +133,7 @@ EV.tvel=race('Series de velocidad',20,[.42,.27],6.6,9.2);EV.tfue=race('Multisalt
 EV.h400=race('400 m vallas',43,[.4,.32],45,70,1);
 // carreras sueltas: hi = tiempo con ritmo perfecto en un Mundial
 Object.assign(EV.r100,{hi:[9.56,10.47],wr:[9.58,10.49]});Object.assign(EV.h110,{hi:[12.78],wr:[12.80]});Object.assign(EV.h100,{hi:[0,12.1],wr:[0,12.12]});Object.assign(EV.h400,{hi:[45.8,50.2],wr:[45.94,50.37]});
-const RUN=['r100','h110','h100','h400'],only=k=>k=='h110'?0:k=='h100'?1:null,low=k=>EV[k]?.k=='race',windy=k=>EV[k].k=='jump'||k=='r100'||k=='h110'||k=='h100';
+const RUN=['r100','h110','h100','h400'],only=k=>k=='h110'?0:k=='h100'?1:null,low=k=>EV[k]?.k=='race',windy=k=>EV[k]?.k=='jump'||k=='r100'||k=='h110'||k=='h100';
 const FIELD=['pole','high','long','triple','shot','hammer','jav','disc'];
 // Tablas de combinadas: puntos = A·|marca−B|^C (saltos en cm)
 const CMB=[{n:'Decatlón',l:['r100','long','shot','high','r400','h110','disc','pole','jav','r1500'],
@@ -150,10 +150,21 @@ const REF=[
   shot:['18.58 18.50 18.20e 16.50e','16.67 16.15 15.54 13.80e'],disc:['63.85 60.50e 60.11 52.50e','59.28 54.84 54.80 47.00e'],hammer:['73.00e 70.00e 68.00e 60.00e','66.10 65.88 60.55 55.00e'],jav:['76.41 73.00e 70.00e 62.00e','59.78 48.15 47.50e 42.00e'],comb:['7774 7600e 7400e 6700e','6174 5900e 5775 5100e']},
  {r100:['10.09 10.16 10.19 10.35e','11.00 11.02 11.06 11.20e'],h110:['13.12 13.16 13.26 13.60e',0],h100:[0,'12.67 12.67 12.73 13.01'],h400:['46.63 47.87 48.26 49.20e','52.91 53.33 53.55 55.20e'],
   pole:['6.15 6.00 5.85 5.70','4.80 4.75 4.70 4.55e'],high:['2.32 2.30 2.27 2.18e','1.97 1.95 1.95 1.88e'],long:['8.44 8.29 8.26 7.90e','7.00 6.85e 6.80e 6.55e'],triple:['18.15 17.50e 17.30e 16.50e','14.60 14.46 14.40 14.00e'],
-  shot:['22.31 21.12 20.97 20.10e','20.73 19.50e 19.10e 17.90e'],disc:['72.51 69.89 69.53 63.50e','67.67 65.00e 64.00e 58.50e'],hammer:['84.25 81.30 79.49 75.00e','76.28 74.00e 72.50e 69.00e'],jav:['90.60 85.50e 84.00e 78.00e','62.43 61.00e 60.00e 56.00e'],comb:['8611 8573 8500e 8000e','6751 6713 6664 6200e']},
+  shot:['22.31 21.12 20.97 20.10e','20.73 19.50e 19.10e 17.90e'],disc:['72.51 69.89 69.53 63.50e','67.67 65.00e 64.00e 58.50e'],hammer:['84.25 81.30 79.49 75.00e','76.28 74.00e 72.50e 69.00e'],jav:['90.40 85.50e 84.00e 78.00e','62.43 61.00e 60.00e 56.00e'],comb:['8611 8573 8500e 8000e','6751 6713 6664 6200e']},
  {r100:['9.77 9.82 9.89 10.05e','10.61 10.76 10.84 11.10e'],h110:['12.99 13.08 13.12 13.30e',0],h100:[0,'12.24 12.29 12.34 12.56'],h400:['46.52 46.84 47.06 48.50e','51.54 52.08 53.00 54.20e'],
   pole:['6.30 6.00 5.95 5.75e','4.90 4.85 4.80 4.65e'],high:['2.36 2.34 2.31 2.24e','2.00e 2.00e 1.97e 1.93e'],long:['8.39 8.34 8.33e 8.00e','7.13 6.99 6.92 6.70e'],triple:['17.91 17.64e 17.49e 16.90e','14.94 14.89e 14.76e 14.20e'],
   shot:['22.34 21.97 21.94 20.70e','20.29 20.21 20.06 19.10e'],disc:['70.47 67.84 66.96 62.00e','69.48 67.50 67.25 62.00e'],hammer:['84.70 82.77e 82.69e 76.50e','80.51 77.60 77.10 72.50e'],jav:['88.16 87.38 86.67 82.00e','65.12 64.64e 63.58e 60.00e'],comb:['8804 8784 8703 8200e','6888 6714 6581 6250e']}];
+// Récords reales [hombres, mujeres]: España, Campeonato de España, Europa, Campeonato de Europa y Campeonato del Mundo. El mundial está en wr. Fuentes en datos-campeonatos.md
+const REC={r100:[[10.06,11.06],[10.16,11.07],[9.8,10.73],[9.95,10.73],[9.58,10.61]],h110:[[13.04],[13.09],[12.91],[13.02],[12.91]],h100:[[0,12.5],[0,12.77],[0,12.21],[0,12.31],[0,12.12]],h400:[[48.11,54.34],[48.7,54.34],[45.94,50.95],[46.63,52.49],[46.29,50.68]],
+ pole:[[5.81,4.56],[5.81,4.45],[6.31,5.06],[6.15,4.85],[6.3,5.01]],high:[[2.34,2.02],[2.32,2.02],[2.42,2.1],[2.37,2.03],[2.41,2.09]],long:[[8.56,7.06],[8.23,6.8],[8.86,7.52],[8.65,7.3],[8.95,7.36]],triple:[[18.18,14.87],[17.87,14.61],[18.29,15.5],[18.18,15.15],[18.29,15.5]],
+ shot:[[21.47,18.8],[21.07,18.75],[23.06,22.63],[22.45,21.69],[23.51,21.24]],disc:[[69.5,61.89],[69.5,61.36],[75.56,76.8],[72.51,71.36],[71.46,71.62]],hammer:[[79.38,72],[78.7,69.96],[86.74,82.98],[86.74,78.94],[84.7,80.85]],jav:[[84.8,65.39],[83.51,61.25],[98.48,72.28],[90.4,67.9],[92.8,71.7]],comb:[[8526,6372],[8357,6295],[9126,7032],[8811,6848],[9045,7128]]};
+const RN=['de España','del Campeonato de España','de Europa','del Campeonato de Europa','del Campeonato del Mundo','del mundo'];
+// récord vigente: el real o el tuyo si lo has batido (S.rc). Compites por España, así que tus marcas valen para el récord de España, el de Europa y el del mundo
+const recOf=(ev,cat,i)=>{const v=i==5?(ev=='comb'?CMB[cat].wr:EV[ev].wr[cat]):REC[ev][i][cat],m=S.rc?.[cat+ev]?.[i];return[m??v,m!=null]};
+function records(ev,m){if(!REC[ev]||m==null||!m||G.m=='prac'||G.K?.t=='tr'||windy(ev)&&G.wind>2)return'';const k=G.cat+ev,L=low(ev),on=[5,2,0];if(G.K?.t!='ctl'&&(G.m!='comb'||ev=='comb'))on.push([1,3,4][G.lv]);
+ const nw=[],eq=[];on.forEach(i=>{const[v]=recOf(ev,G.cat,i);if(L?m<v:m>v)nw.push(i);else if(m==v)eq.push(i)});
+ nw.forEach(i=>{((S.rc??={})[k]??={})[i]=m});if(nw.length)save();const say=(h,l)=>h+l.map(i=>RN[i]).join(', ').replace(/, ([^,]*)$/,' y $1');
+ if(nw.length)G.rs=say('¡Nuevo récord ',nw)+'!';return nw.length?G.rs:eq.length?say('Igualas el récord ',eq)+'.':''}
 const ref=(lv,ev,cat)=>REF[lv][ev][cat].split(' ').map(parseFloat),real=(lv,ev,cat)=>!REF[lv][ev][cat].split(' ')[0].endsWith('e');
 // Rivales: atletas reales con el nombre adaptado, sin inventados. Los tres primeros son el podio (o los de mejor marca)
 // y detrás, otros finalistas. Nacional: Málaga 2026, pista cubierta de Valencia 2026, Tarragona 2025 y veteranos.
@@ -578,7 +589,7 @@ const newWind=()=>Math.round((.4+g0()*.9*day().w)*10)/10;
 function bars(ev,cat,lv,comb){const w=EV[ev].wr[cat],hi=ev=='high',o=[],[,,b,e8]=ref(lv,ev,cat);const K=G.K,ct=K&&(K.t=='ctl'||K.t=='tr');let h=Math.round((comb?w*(K?.55:.66):e8*(ct?.8:.93))*20)/20;
  while(h<w+(hi?.06:.12)){o.push(r2(h));h+=comb?(hi?.03:.1):h<e8-.001?(hi?.05:.15):h<b-.001?(hi?.03:.1):(hi?.02:.05)}
  if(!comb){o.push(w,r2(w+.01));if(ct)o.push(minOf(ev,cat));o.sort((a,b)=>a-b)}return[...new Set(o)]}
-function setEv(ev){G.ev=ev;G.att=[];G.hs=null;G.wind=newWind();if(EV[ev].k=='vert'){G.hs=bars(ev,G.cat,G.lv,G.m=='comb');G.hx=0;G.fails=0;G.tot=0;G.clr=null;G.lastF=0;G.log=[]}}
+function setEv(ev){G.ev=ev;G.att=[];G.sk=null;G.hs=null;G.wind=newWind();if(EV[ev].k=='vert'){G.hs=bars(ev,G.cat,G.lv,G.m=='comb');G.hx=0;G.fails=0;G.tot=0;G.clr=null;G.lastF=0;G.log=[]}}
 // marca que da el pase directo en la calificación [Europeo, Mundial]; si no llegan doce, pasan los doce primeros. Ver datos-campeonatos.md
 const QM=[{pole:[5.7,4.55],high:[2.26,1.92],long:[8,6.7],triple:[16.85,14.1],shot:[20.6,18.2],disc:[65,61],hammer:[76,71.5],jav:[82,59.5]},
  {pole:[5.8,4.7],high:[2.3,1.97],long:[8.15,6.8],triple:[17.1,14.35],shot:[21.35,19.2],disc:[66.5,64],hammer:[77,73],jav:[84.5,62.5]}];
@@ -602,12 +613,14 @@ function rivals(field){const e=EV[G.ev],sd=e.k=='vert'?.007:e.k=='jump'?.008:.01
  const Q=easy?qm():1e9;return field.map(([n,v])=>{const t=Math.min(v*(ct?.93:easy?rnd(.975,1):1)*form(sd),EV[G.ev].wr[G.cat]*1.005);if(e.k=='vert'){const l=G.hs.filter(h=>h<=t+.006);return{n,v,c:vcard(l.length)}}
   const N=easy?3:6,k=Math.random()*N|0,l=Array.from({length:N},(_,j)=>j==k?r2(t):Math.random()<.24?null:r2(t*(1-rnd(.004,e.k=='jump'?.045:.07))));if(easy){const z=l.findIndex(x=>x!=null&&x>=Q);if(z>=0)l.length=z+1}return{n,v,l}})}
 // cierre de una ronda previa: quién pasa. En carreras, los primeros de cada serie y los mejores tiempos; en concursos, la marca o los doce primeros
-function roundEnd(){const t=table(),me=t.find(r=>r.me),L=low(G.ev);let inn,all;
+// atletas que siguen en la calificación al acabar una altura; con doce o menos ya no hace falta saltar más
+const inQ=v=>!v.c.slice(0,G.hx).includes('XXX'),alive=()=>G.riv.filter(inQ).length+1,enough=()=>qual()&&G.hs&&G.clr!=null&&alive()<=12;
+function roundEnd(){const go=G.st&&G.riv.filter(inQ).map(v=>v.n);if(go)G.riv.forEach(v=>{const a=inQ(v);v.c=v.c.map((t,i)=>i<G.hx?t:'');if(a&&!v.c.some(t=>t.includes('O')))v.c[G.hx-1]='O'});const t=table(),me=t.find(r=>r.me),L=low(G.ev);let inn,all;
  if(L){const hs=[t,...(G.oth||[]).map(h=>h.map(v=>({n:v.n,b:v.l[0]})).sort((a,b)=>(a.b??1e9)-(b.b??1e9)))],N=G.rd==G.rn.length-2?8:16,d=N==16?4:3;all=hs.flat().sort((a,b)=>(a.b??1e9)-(b.b??1e9));
   hs.forEach(h=>h.slice(0,d).forEach(r=>{if(r.b!=null)r.q='Q'}));let f=N-all.filter(r=>r.q).length;all.forEach(r=>{if(!r.q&&r.b!=null&&f-->0)r.q='q'});
   const rest=hs.slice(1).flat().filter(r=>r.q).sort((a,b)=>a.b-b.b);inn=all.filter(r=>r.q);G.rw={t,rest,p:inn.length+all.filter(r=>!r.q).indexOf(me)}}
- else{const Q=qm();all=t;t.forEach((r,i)=>{if(r.b!=null&&r.b>=Q-1e-9)r.q='Q';else if(r.b!=null&&(r.p??i)<12)r.q='q'});inn=t.filter(r=>r.q);G.rw={t:t.map(({n,me,b,p,q,c})=>({n,me,b,p,q,c})),p:pos(t)}}
- G.rw.ok=!!me.q;G.rw.how=me.q;if(G.rw.ok)G.rw.pool=G.pool.filter(v=>inn.some(r=>r.n==v[0]&&!r.me))}
+ else{const Q=qm();all=t;t.forEach((r,i)=>{if(r.b!=null&&r.b>=Q-1e-9)r.q='Q';else if(r.b!=null&&(go?r.me||go.includes(r.n):(r.p??i)<12))r.q='q'});if(go){let n=12-t.filter(r=>r.q).length;t.forEach(r=>{if(!r.q&&r.b!=null&&n-->0)r.q='q'})}inn=t.filter(r=>r.q);G.rw={t:t.map(({n,me,b,p,q,c})=>({n,me,b,p,q,c})),p:pos(t)}}
+ if(go)G.rw.st=go.length+1;G.rw.ok=!!me.q;G.rw.how=me.q;if(G.rw.ok)G.rw.pool=G.pool.filter(v=>inn.some(r=>r.n==v[0]&&!r.me))}
 // reparto habitual de puntos por prueba en decatlón y heptatlón
 const combRivals=()=>{const q=ref(G.lv,'comb',G.cat);const ct=G.K?.t=='ctl';return(ct?mixed(cast(0,'comb',G.cat)).slice(0,7):squad(G.lv,'comb',G.cat,G.lv?15:11)).map((n,i)=>{const t=slot(q,i)*(ct?.88:1)*form(.012);return{n,l:SHARE[G.cat].map(v=>Math.round(t*v+g0()*38))}})};
 function start(m,ev,K){wake();G={m,cat:K?K.cat:S.cat,lv:K?K.lv:S.lv,ci:0,pts:[],mk:[]};if(K)G.K=K;G.day=m=='prac'||Math.random()<.35?0:1+Math.random()*5|0;if(m=='comb'){setEv(CMB[G.cat].l[0]);G.riv=combRivals()}
@@ -619,26 +632,26 @@ const keep=()=>{if(G?.K){if(G.K.t!='tr'&&S.car)S.car.g=G.fin?null:G;return save(
 function hud(){const e=EV[G.ev],k=e.k;$('hn').textContent=(G.m=='comb'?CMB[G.cat].n+' '+(G.ci+1)+'/'+CMB[G.cat].l.length+': ':'')+e.n+(G.rn?.length>1?', '+G.rn[G.rd].toLowerCase():'');
  const a=[];if(G.K)a.push({tr:'Entrenamiento',ctl:'Control',nac:'Nacional',eur:'Europeo',mun:'Mundial'}[G.K.t]);if(k=='vert'&&G.K?.t=='tr')a.push('Listón '+fmt(G.ev,G.hs[G.hx]));else if(k=='vert')a.push('Listón '+fmt(G.ev,G.hs[G.hx]),'Intento '+Math.min(3,G.fails+1)+'/3','Nulos '+mine().reduce((x,v)=>x+nx(v),0));else if(k!='race'&&G.K?.t!='tr')a.push(G.m=='prac'?'Entrenamiento':'Intento '+Math.min(nTry(),G.att.length+1)+'/'+nTry());if(k=='jump'||k=='jav'||G.ev=='disc'||G.m!='comb'&&windy(G.ev))a.push('Viento '+wnd(G.wind));if(G.m=='comb')a.push(G.pts.reduce((x,y)=>x+y,0)+' puntos');$('hs').textContent=a.join(' · ');$('snd').textContent=S.snd?'Sonido sí':'Sonido no';$('ck').textContent=''}
 function sheet(h){const s=$('sheet');s.innerHTML=h;s.hidden=false;s.scrollTop=0;const cd=s.querySelector('.card');if(cd)cd.scrollLeft=1e4;$('pads').hidden=true;const bs=[...s.querySelectorAll('button')];bs.forEach(b=>b.disabled=true);setTimeout(()=>{bs.forEach(b=>b.disabled=false);if(!s.contains(document.activeElement))s.querySelector('.go')?.focus({preventScroll:true})},350)}
-const rule=()=>last()?low(G.ev)?'Ocho en la pista por las medallas.':'Las marcas de la calificación no cuentan: se empieza de cero.':qual()?`Pasas directo con ${fmt(G.ev,qm())}. Si no llegas, pasan los doce primeros. ${G.hs?'Tres intentos por altura.':'Tienes tres intentos.'}`:G.rd==G.rn.length-2?'Pasan a la final los tres primeros de cada serie y los dos mejores tiempos restantes.':'Pasan a semifinales los cuatro primeros de cada serie y los cuatro mejores tiempos restantes.';
+const rule=()=>last()?low(G.ev)?'Ocho en la pista por las medallas.':'Las marcas de la calificación no cuentan: se empieza de cero.':qual()?`Pasas directo con ${fmt(G.ev,qm())}. Si no llegas, pasan los doce primeros. ${G.hs?'Tres intentos por altura; cuando quedan doce, pasan todos.':'Tienes tres intentos.'}`:G.rd==G.rn.length-2?'Pasan a la final los tres primeros de cada serie y los dos mejores tiempos restantes.':'Pasan a semifinales los cuatro primeros de cada serie y los cuatro mejores tiempos restantes.';
 function pre(){mode='pre';if(G.K?.t=='tr'&&G.hs){const t=kTop(G.K,G.ev,G.cat)*.86;G.hx=Math.max(0,G.hs.filter(h=>h<=t).length-1)}newAtt();hud();keep();const e=EV[G.ev],v=e.k=='vert',first=!G.att.length&&!(v&&G.tot);
  sheet(`<h2>${v?'Listón a '+fmt(G.ev,G.hs[G.hx]):first?e.n:'Intento '+(G.att.length+1)}</h2>${first&&G.rn?.length>1?'<p class="msg">'+G.rn[G.rd]+'. '+rule()+'</p>':''}${!first||G.m=='prac'?'':'<p><b>'+day().n+'.</b> '+day().t+'</p>'}${first?'<ol>'+e.help.map(h=>'<li>'+h+'</li>').join('')+'</ol>':v&&G.K?.t!='tr'?miss()+(G.m=='prac'?own():''):''}
- <div class="row">${v&&G.K?.t!='tr'&&G.hx<G.hs.length-1?'<button data-a="pass">Pasar a '+fmt(G.ev,G.hs[G.hx+1])+'</button>':''}${v&&!G.K&&G.m=='prac'&&G.hx?'<button data-a="low">Bajar a '+fmt(G.ev,G.hs[G.hx-1])+'</button>':''}<button class="go" data-a="go">Empezar</button></div>${v&&!first&&G.m!='prac'&&G.K?.t!='tr'?rows(table()):''}`)}
+ <div class="row">${!v&&e.k!='race'&&G.m!='prac'&&G.K?.t!='tr'?'<button data-a="skip">Pasar intento</button>':''}${v&&G.K?.t!='tr'&&G.hx<G.hs.length-1?'<button data-a="pass">Pasar a '+fmt(G.ev,G.hs[G.hx+1])+'</button>':''}${v&&!G.K&&G.m=='prac'&&G.hx?'<button data-a="low">Bajar a '+fmt(G.ev,G.hs[G.hx-1])+'</button>':''}<button class="go" data-a="go">Empezar</button></div>${v&&!first&&qual()?'<p class="key">Siguen en competición '+alive()+' atletas. Cuando queden doce o menos, pasan todos.</p>':''}${v&&!first&&G.m!='prac'&&G.K?.t!='tr'?rows(table()):''}`)}
 function go(){wake();newAtt();$('sheet').hidden=true;$('pads').hidden=false;$('pan').textContent=A.e.act;document.activeElement?.blur();size();mode='play';hud()}
-function pbCheck(m){const k=G.cat+G.ev,o=S.pb[k],lo=EV[G.ev].k=='race';if(m==null||(windy(G.ev)&&G.wind>2&&G.m!='comb'))return'';if(o==null||(lo?m<o:m>o)){S.pb[k]=m;const w=EV[G.ev].wr?.[G.cat];return w&&(lo?m<w:m>w)?'Supera el récord mundial.':'Nueva marca personal.'}return''}
+function pbCheck(m){const k=G.cat+G.ev,o=S.pb[k],lo=EV[G.ev].k=='race';if(m==null||(windy(G.ev)&&G.wind>2&&G.m!='comb'))return'';if(o==null||(lo?m<o:m>o)){S.pb[k]=m;return'Nueva marca personal.'}return''}
 function finish(){
- if(G.K?.t=='tr')return trained();mode='res';const e=EV[G.ev],m=A.mark,note=pbCheck(m);let next='Siguiente intento',end=false,extra='';
- if(e.k=='vert'){G.tot++;const h=G.hs[G.hx];G.log.push([h,m!=null]);if(m!=null){G.clr=h;G.lastF=G.fails;G.fails=0;if(G.hx<G.hs.length-1)G.hx++;else end=true;next='Siguiente altura'}else{G.fails++;if(G.fails>=3){if(G.m=='prac')G.fails=0;else end=true}}
+ if(G.K?.t=='tr')return trained();mode='res';const e=EV[G.ev],m=A.mark,note=[pbCheck(m),records(G.ev,m)].filter(Boolean).join(' ');let next='Siguiente intento',end=false,extra='';
+ if(e.k=='vert'){G.tot++;const h=G.hs[G.hx];G.log.push([h,m!=null]);if(m!=null){G.clr=h;G.lastF=G.fails;G.fails=0;if(G.hx<G.hs.length-1){G.hx++;if(enough()){G.st=1;end=true}}else end=true;next='Siguiente altura'}else{G.fails++;if(G.fails>=3){if(G.m=='prac')G.fails=0;else end=true}}
   extra=G.m=='prac'?own():''}
- else{G.att.push(m);if(G.m!='prac'){if(e.k=='race'||G.att.length>=nTry())end=true;else if(qual()&&m!=null&&m>=qm())end=true;else if(G.m=='comp'&&!qual()&&G.att.length==3&&table().findIndex(r=>r.me)>7){end=true;G.cut=1}}
-  if(e.k!='race')extra='<div class="tries">'+G.att.slice(-6).map(v=>`<i class="${v!=null&&v==best()?'best':''}">${fmt(G.ev,v)}</i>`).join('')+'</div>'}
+ else{if(A.skip)(G.sk??=[]).push(G.att.length);G.att.push(m);if(G.m!='prac'){if(e.k=='race'||G.att.length>=nTry())end=true;else if(qual()&&m!=null&&m>=qm())end=true;else if(G.m=='comp'&&!qual()&&G.att.length==3&&table().findIndex(r=>r.me)>7){end=true;G.cut=1}}
+  if(e.k!='race')extra='<div class="tries">'+G.att.map((v,i)=>`<i class="${v!=null&&v==best()?'best':''}">${G.sk?.includes(i)?'Pasa':fmt(G.ev,v)}</i>`).slice(-6).join('')+'</div>'}
  const w=windy(G.ev)&&G.m!='comb'&&m!=null||e.k=='jump'&&m!=null?'Viento '+wnd(G.wind)+(G.wind>2?', no vale como récord personal. ':'. '):'';
  const tip=m!=null||A.f?(A.r!=null?`${A.Q!=null?'<b>Técnica '+Math.round(A.Q*100)+' %.</b> ':''}Ritmo ${Math.round(A.r*100)} %, ${e.gauge.toLowerCase()} ${Math.round(A.ang)}${G.ev=='pole'?' %':'°'}${A.gap&&(e.k=='jump'||e.k=='jav')?', a '+Math.round(A.gap*100)+' cm de la línea':''}.${Math.abs(A.lk)>.0025?(A.lk>0?' Buenas sensaciones: +':' Piernas pesadas: −')+(Math.abs(A.lk)*100).toFixed(1).replace('.',',')+' %.':''}`:e.k=='race'?`<b>Técnica ${Math.round(rq()*100)} %.</b>`:''):'';
  const done=end?(G.m=='comb'?closeEv():null):null;
  if(!end){G.wind=newWind()}else if(G.m!='comb'){G.end=1;if(G.m=='comp'){if(!last())roundEnd();if(!G.rw?.ok)adv(G.rw?G.rw.p:pos(table()),best()==null,best())}}keep();hud();
  const pv=G.m=='comb'?prov():null,tb=pv?pv.low:G.m=='comp'?(end&&(!G.hs||G.rw)?'':rows(table())):'';
- sheet(`<div class="big">${m==null&&e.k=='vert'?(A.why.startsWith('Nulo')?'Nulo':'Derribo'):fmt(G.ev,m)}</div><p>${m==null?(w=>w[0].toUpperCase()+w.slice(1))(A.why.replace('Nulo: ',''))+'. ':''}${note?'<b>'+note+'</b> ':''}${w}${tip}</p>${done!=null?'<p>'+(best()!=null?'Mejor marca: '+fmt(G.ev,e.k=='race'?m:best())+'. ':'')+'<b>'+done+' puntos</b></p>':''}${pv?pv.top:''}${extra}
+ sheet(`<div class="big">${A.skip?'Pasas':m==null&&e.k=='vert'?(A.why.startsWith('Nulo')?'Nulo':'Derribo'):fmt(G.ev,m)}</div><p>${m==null?(w=>w[0].toUpperCase()+w.slice(1))(A.why.replace('Nulo: ',''))+'. ':''}${note?'<b>'+note+'</b> ':''}${w}${tip}</p>${done!=null?'<p>'+(best()!=null?'Mejor marca: '+fmt(G.ev,e.k=='race'?m:best())+'. ':'')+'<b>'+done+' puntos</b></p>':''}${pv?pv.top:''}${extra}
  <div class="row"><button class="go" data-a="${end?(G.m=='comb'?'cnext':'final'):'pre'}">${end?'Ver clasificación':next}</button></div>${tb}`)}
-const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt()+';'),me=()=>G.K?esc(G.K.name):'Tú';
+const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt()+';'),me=()=>(G.K?esc(G.K.name):'Tú')+(G.lv&&G.m!='prac'?' ESP':'');
 // decatlón y heptatlón: marcas de los rivales en la prueba en curso. Salen de los puntos previstos y después los puntos se ajustan a la marca
 function cser(){const i=G.ci,ev=G.ev,e=EV[ev];if(G.cs?.i==i)return G.cs.r;
  const R=G.riv.map(v=>{const z=Math.max(0,v.l[i]||0);let m=z?inv(G.cat,ev,z):null,o={n:v.n};
@@ -686,17 +699,16 @@ const advMsg=()=>G.adv?'<p class="msg">'+G.adv.t+'</p>':'',advBtn=()=>G.K?BACK:(
 const place=p=>['Oro','Plata','Bronce'][p]||(p+1)+'.º puesto';
 const fem=t=>G.cat?t.replace('ado','ada'):t;
 function roundSheet(){const w=G.rw,none=best()==null,nx1=G.rn[G.rd+1].toLowerCase(),mk=r=>(r.b==null?'Sin marca':fmt(G.ev,r.b).replace(' ','\u00a0'))+(r.q?'\u00a0<b>'+r.q+'</b>':''),kr=G.K&&!w.ok?result(w.p,best()):'';if(w.ok)crowd(.3,2);
- const why=w.ok?w.how=='Q'?low(G.ev)?'Pasas por puesto en tu serie.':'Pasas directo por marca.':low(G.ev)?'Pasas por tiempos.':'Pasas entre los doce primeros.':none?'Sin marca no hay clasificación.':'Terminas en el puesto '+(w.p+1)+'.º del '+['Nacional','Europeo','Mundial'][G.lv]+'.';
+ const why=w.st?`Solo ${w.st==1?'quedas tú':'quedáis '+w.st} en competición y a la final van doce: no hace falta seguir saltando.`:w.ok?w.how=='Q'?low(G.ev)?'Pasas por puesto en tu serie.':'Pasas directo por marca.':low(G.ev)?'Pasas por tiempos.':'Pasas entre los doce primeros.':none?'Sin marca no hay clasificación.':'Terminas en el puesto '+(w.p+1)+'.º del '+['Nacional','Europeo','Mundial'][G.lv]+'.';
  sheet(`<div class="big" style="font-size:clamp(34px,10.5vw,56px)">${w.ok?fem('¡Clasificado!'):fem('Eliminado')}</div><p>${EV[G.ev].n}, ${G.rn[G.rd].toLowerCase()} del ${LV[G.lv]}. ${none?'':'Tu marca: '+fmt(G.ev,best())+'. '}${why}</p>${kr}${w.ok?'':advMsg()}<div class="row">${w.ok?`<button class="go" data-a="rnd">Ir a la ${nx1}</button>`:advBtn()}</div>${w.rest?'<h2 class="ph">Tu serie</h2>':''}${rows0(w.t,mk)}${w.rest?'<h2 class="ph">'+'Pasan de las otras series</h2>'+rows0(w.rest,mk):''}<p class="key">Q: clasificación directa. q: ${low(G.ev)?'por tiempos':'entre los doce primeros'}.</p>`)}
 function final(){if(G.rw)return roundSheet();mode='res';const t=table(),p=pos(t),tie=t.find(r=>r.me).tie,none=best()==null,kr=G.K?result(p,best()):'';if(!none&&p<3)crowd(.5,3);
- const wr=EV[G.ev].wr[G.cat],beat=!none&&(low(G.ev)?best()<wr:best()>wr);
- sheet(`<div class="big">${none?'Sin marca':place(p)+(tie?p==1?' compartida':' compartido':'')}</div><p>${G.cut?'Solo los ocho primeros tienen mejora tras el tercer intento. ':''}${EV[G.ev].n}, ${G.K?.t=='ctl'?'control de clasificación':'nivel '+LV[G.lv].toLowerCase()}.${beat?' Mejor que el récord mundial real.':''}${versus(G.ev,best())}</p>${kr}${advMsg()}<div class="row">${advBtn()}</div>${rows(t)}`)}
+ sheet(`<div class="big">${none?'Sin marca':place(p)+(tie?p==1?' compartida':' compartido':'')}</div><p>${G.cut?'Solo los ocho primeros tienen mejora tras el tercer intento. ':''}${EV[G.ev].n}, ${G.K?.t=='ctl'?'control de clasificación':'nivel '+LV[G.lv].toLowerCase()}.${G.rs?' <b>'+G.rs+'</b>':''}${versus(G.ev,best())}</p>${kr}${advMsg()}<div class="row">${advBtn()}</div>${rows(t)}`)}
 function closeEv(){const e=EV[G.ev],m=e.k=='race'?G.att[0]:best(),p=pts(G.cat,G.ev,m);G.pts.push(p);G.mk.push(m);G.wait=1;return p}
 function cnext(){mode='res';const L=CMB[G.cat].l,n=G.pts.length,sum=l=>l.slice(0,n).reduce((a,b)=>a+b,0),mine=sum(G.pts),t=[...G.riv.map(r=>({n:r.n,b:sum(r.l)})),{n:me(),me:1,b:mine}].sort((a,b)=>b.b-a.b),p=t.findIndex(r=>r.me),fin=n>=L.length;let msg='',kr='';
- if(fin){const k=G.cat+'comb';if(!S.pb[k]||mine>S.pb[k]){S.pb[k]=mine;msg=' Nueva marca personal.'}msg+=versus('comb',mine);G.end=1;keep();if(p<3)crowd(.5,3);if(G.K)kr=result(p,mine);else{adv(p,!mine,mine);kr=advMsg()}}
+ if(fin){const k=G.cat+'comb';if(!S.pb[k]||mine>S.pb[k]){S.pb[k]=mine;msg=' Nueva marca personal.'}{const z=records('comb',mine);if(z)msg+=' <b>'+z+'</b>'}msg+=versus('comb',mine);G.end=1;keep();if(p<3)crowd(.5,3);if(G.K)kr=result(p,mine);else{adv(p,!mine,mine);kr=advMsg()}}
  sheet(`<h2>${fin?place(p)+' en '+CMB[G.cat].n.toLowerCase():'Tras '+n+' de '+L.length+' pruebas'}</h2><p class="big">${mine} puntos</p><p>${msg}</p>${kr}<div class="tries">${G.pts.map((v,i)=>`<i>${EV[L[i]].n} ${G.mk[i]==null?'sin marca':fmt(L[i],G.mk[i])}, ${v}</i>`).join('')}</div>
  <div class="row">${fin?advBtn():`<button class="go" data-a="cgo">${n==(G.cat?4:5)?'Segundo día: ':'Siguiente: '}${EV[L[n]].n}</button>`}</div>${rows(t,r=>r.b)}`)}
-const ACT={go,pre,final,cnext,rnd(){G.pool=G.rw.pool;G.rd++;delete G.rw;delete G.end;delete G.cut;setEv(G.ev);round();pre()},menu:toMenu,up(){S.lv=G.lv+1;start(G.m,G.ev)},again(){S.lv=0;start(G.m,G.ev)},pass(){G.hx++;pre()},low(){G.hx--;G.fails=0;pre()},cgo(){G.wait=0;G.ci++;setEv(CMB[G.cat].l[G.ci]);pre()}};
+const ACT={go,pre,final,cnext,skip(){A.mark=null;A.skip=1;A.why='Has renunciado a este intento';finish()},rnd(){G.pool=G.rw.pool;G.rd++;delete G.rw;delete G.st;delete G.end;delete G.cut;setEv(G.ev);round();pre()},menu:toMenu,up(){S.lv=G.lv+1;start(G.m,G.ev)},again(){S.lv=0;start(G.m,G.ev)},pass(){G.hx++;if(enough()){G.st=G.end=1;roundEnd();keep();hud();final()}else pre()},low(){G.hx--;G.fails=0;pre()},cgo(){G.wait=0;G.ci++;setEv(CMB[G.cat].l[G.ci]);pre()}};
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a]()});
 function toMenu(){if(G)keep();A=null;if(G?.K)return career();mode='menu';$('game').hidden=true;$('menu').hidden=false;menu();$('menu').scrollTop=top0}
 $('quit').onclick=toMenu;$('snd').onclick=()=>{S.snd=S.snd?0:1;save();hud();wake()};
@@ -801,6 +813,7 @@ function level(ev){
  $('lb').innerHTML=(cb?'':'<div class="seg" id="smd" role="group" aria-label="Modo"></div>')+(pr?'<p style="margin-top:14px">Intentos libres, sin rivales.</p><button class="go wide" id="lgo">Entrenar</button>'
   :`<div class="road" style="margin-top:14px">${LV.map((n,i)=>{const g=ref(i,ev,q)[0];return`<div class="${i<at?'ok':i==at?'on':''}"><b>${n}</b>${i<at?'Superado':CH[i]+'<br>Oro '+(real(i,ev,q)?'':'estimado ')+f(g)}</div>`}).join('')}</div>
   <h2>Tu mejor resultado</h2><table id="lbest">${LV.map((n,i)=>{const b=S.b?.[q+ev]?.[i];return`<tr><td>${n}</td><td>${b?place(b[0])+(b[2]?' <small>('+b[2].toLowerCase()+')</small>':''):'Sin resultado'}</td><td>${b?f(b[1]):'–'}</td></tr>`}).join('')}</table>
+  <h2 style="margin-top:18px">Récords</h2><table id="lrec">${[5,4,2,3,0,1].map(i=>{const[v,m]=recOf(ev,q,i);return`<tr class="${m?'me':''}"><td>${['España','Campeonato de España','Europa','Campeonato de Europa','Campeonato del Mundo','Mundo'][i]}${m?' <small>(tuyo)</small>':''}</td><td>${f(v)}</td></tr>`}).join('')}</table><p class="key">Compites por España: si bates una de estas marcas, el récord pasa a ser tuyo.</p>
   <p style="margin-top:12px">Empiezas en el Nacional. Los tres primeros van al Europeo y los tres primeros del Europeo, al Mundial. Si no te clasificas, vuelves al Nacional.</p><p style="margin-top:8px">${cb?'':low(ev)?'Rondas: semifinal y final en el Nacional; eliminatoria, semifinal y final en el Europeo y el Mundial.':'En el Europeo y el Mundial hay calificación: tres intentos para hacer la marca exigida o quedar entre los doce primeros.'}</p><p style="margin-top:8px">Tu nivel es el mismo en los tres: con un 98 % de técnica igualas el récord mundial. Lo que cambia son los rivales.</p><button class="go wide" id="lgo">${at?'Competir en el '+LV[at]:'Empezar en el Nacional'}</button>`);
  if(!cb)seg('smd',['Competición','Entrenar'],'md',()=>level(ev));
  if(nw)$('lvl').scrollTop=0;
@@ -827,6 +840,6 @@ function loop(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=performance.now(
  else if(A){size();if(mode=='play')step(dt);if(A){camGoal(1-Math.exp(-dt*(A.e.k=='spin'||A.e.k=='jav'?16:7)));draw()}}
  requestAnimationFrame(loop)}
 menu();requestAnimationFrame(loop);restore();
-self.__t={squad,QM,EXT,M,Mc,scale,table,gtable,cser,setEv,go,rivs,field,DIST,vrow,vtable,card,GUEST,kTop,minOf,power,get S(){return S},career,CAST,form,ref,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
+self.__t={REC,recOf,alive,squad,QM,EXT,M,Mc,scale,table,gtable,cser,setEv,go,rivs,field,DIST,vrow,vtable,card,GUEST,kTop,minOf,power,get S(){return S},career,CAST,form,ref,get A(){return A},get G(){return G},EV,pts,CMB,get mode(){return mode}};
 }
 </script></body></html>

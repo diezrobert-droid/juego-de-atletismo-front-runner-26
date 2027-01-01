@@ -82,3 +82,15 @@ La técnica de cada intento (0-100 %) se convierte en marca con una escala únic
 - Concursos: final directa de 12 en el Nacional; en el Europeo y el Mundial, calificación (hasta 24 atletas, tres intentos, marca directa o los doce primeros) y final desde cero.
 - Combinadas: sin rondas, con 12 atletas en el Nacional y 16 en los otros dos.
 - La lista `EXT` añade atletas reales con el nombre adaptado. Las marcas de calificación están en `QM`.
+
+## Récords
+
+La pantalla de cada prueba muestra los récords reales del mundo, de Europa y de España, y los de los tres campeonatos (`REC` en `www/index.html`). El jugador compite por España (aparece como ESP fuera del Nacional), así que sus marcas valen para el récord de España, el de Europa, el del mundo y el del campeonato que esté disputando. Si bate uno, pasa a ser suyo y se guarda en `S.rc`. No cuentan los entrenamientos ni las marcas con más de 2 m/s de viento a favor.
+
+## Calificación de altura y pértiga
+
+Al acabar una altura, si quedan doce atletas o menos en competición, la calificación termina y pasan todos. Si quedan menos de doce, se completa la final con los mejores eliminados.
+
+## Pasar
+
+En longitud, triple y lanzamientos, el botón «Pasar intento» gasta ese intento sin competir y queda anotado como «Pasa». En altura y pértiga se pasa a la altura siguiente, también después de un nulo. Los dos sirven en la competición normal, en combinadas y en el modo carrera.
