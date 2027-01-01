@@ -8,6 +8,7 @@ En el juego están en la constante `REF` de `index.html`. Los rivales son atleta
 | Prueba | Hombres | Mujeres |
 |---|---|---|
 | 100 m | 10,19 · 10,22 · 10,30 · 10,50e | 11,28 · 11,37 · 11,49 · 11,75e |
+| 200 m | 20,79 · 20,81 · 20,84 · 21,33 | 22,57 · 22,97 · 23,04 · 23,95e |
 | 110 m vallas | 13,43 · 13,60e · 13,75e · 14,15e | – |
 | 100 m vallas | – | 13,26 · 13,28 · 13,45e · 13,95e |
 | 400 m vallas | 49,73 · 50,38 · 50,97 · 52,60e | 55,78 · 57,20e · 58,00e · 60,50e |
@@ -26,6 +27,7 @@ En el juego están en la constante `REF` de `index.html`. Los rivales son atleta
 | Prueba | Hombres | Mujeres |
 |---|---|---|
 | 100 m | 10,09 · 10,16 · 10,19 · 10,35e | 11,00 · 11,02 · 11,06 · 11,20e |
+| 200 m (final masculina con viento +2,5) | 19,95 · 20,16 · 20,26 · 20,63 | 22,19 · 22,28 · 22,29 · 22,82 |
 | 110 m vallas | 13,12 · 13,16 · 13,26 · 13,60e | – |
 | 100 m vallas | – | 12,67 · 12,67 · 12,73 · 13,01 |
 | 400 m vallas | 46,63 · 47,87 · 48,26 · 49,20e | 52,91 · 53,33 · 53,55 · 55,20e |
@@ -44,6 +46,7 @@ En el juego están en la constante `REF` de `index.html`. Los rivales son atleta
 | Prueba | Hombres | Mujeres |
 |---|---|---|
 | 100 m | 9,77 · 9,82 · 9,89 · 10,05e | 10,61 · 10,76 · 10,84 · 11,10e |
+| 200 m | 19,52 · 19,58 · 19,64 · 20,23 | 21,68 · 22,14 · 22,18 · 22,78 |
 | 110 m vallas | 12,99 · 13,08 · 13,12 · 13,30e | – |
 | 100 m vallas | – | 12,24 · 12,29 · 12,34 · 12,56 |
 | 400 m vallas | 46,52 · 46,84 · 47,06 · 48,50e | 51,54 · 52,08 · 53,00 · 54,20e |
@@ -62,6 +65,7 @@ En el juego están en la constante `REF` de `index.html`. Los rivales son atleta
 | Prueba | Hombres | Mujeres | Récord de los Juegos |
 |---|---|---|---|
 | 100 m | 9,79 · 9,79 · 9,81 · 9,91 | 10,72 · 10,87 · 10,92 · 11,10e | 9,63 / 10,61 |
+| 200 m | 19,46 · 19,62 · 19,70 · 20,53 | 21,83 · 22,08 · 22,20 · 22,70 | 19,30 / 21,34 |
 | 110 m vallas | 12,99 · 13,09 · 13,09 · 13,39 | – | 12,91 / – |
 | 100 m vallas | – | 12,33 · 12,34 · 12,36 · 12,60e | – / 12,26 |
 | 400 m vallas | 46,46 · 47,06 · 47,26 · 48,60e | 50,37 · 51,87 · 52,15 · 54,53 | 45,94 / 50,37 |
@@ -148,6 +152,8 @@ Fuentes: [calendario y ganadores](https://en.wikipedia.org/wiki/2026_Diamond_Lea
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 100 m H | 9,97 | 9,94 |  | 9,88 | 10,07 |  |  | 9,91 | 9,84 | 9,88 | 9,84 |  | 9,83 |  | 9,90 |
 | 100 m M |  |  | 10,85 |  | 10,84 | 10,76 | 10,88 |  | 10,78 |  |  |  | 10,78 | 10,70 | 10,93 |
+| 200 m H |  |  | 19,69 |  | 19,87 | 19,84 | 19,74 |  | 19,75 |  |  | 19,87 |  | 19,62 | 19,62 |
+| 200 m M | 22,07 | 21,87 | 22,21 | 21,93 |  |  |  |  |  | 21,51 | 21,66 | 22,18 |  | 22,53 | 21,79 |
 | 110 m vallas H | 13,07 | 13,07 |  | 12,98 |  |  | 13,23 | 12,89 | 12,86 |  | 12,89 | 13,13 | 13,05 | 13,11 | 13,03 |
 | 100 m vallas M | 12,25 | 12,14 | 12,28 | 12,50 |  |  |  | 12,28 | 12,24 | 12,20 |  | 12,27 | 12,52 | 12,09 | 12,20 |
 | 400 m vallas H |  | 46,72 |  |  | 47,11 | 46,89 |  |  |  |  | 46,61 | 46,67 | 46,43 | 45,80 | 46,70 |
@@ -174,6 +180,7 @@ Fuente: [Wikipedia](https://en.wikipedia.org/wiki/2026_World_Athletics_Ultimate_
 | Prueba | Hombres | Mujeres |
 |---|---|---|
 | 100 m | 9,85 / 9,90 / 9,93 / 10,05e | 10,62 / 10,74 / 10,76 / 10,98e |
+| 200 m | 19,52 / 19,76 / 19,79 / 20,45 | 21,47 / 21,77 / 21,93 / 22,74 |
 | 110 m vallas | 12,94 / 12,95 / 13,01 / 13,20e | — |
 | 100 m vallas | — | 12,22 / 12,34 / 12,39 / 12,62e |
 | 400 m vallas | 45,98 / 46,40 / 46,78 / 48,00e | 52,45 / 52,68 / 53,09 / 54,20e |
@@ -213,6 +220,7 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 | Prueba | España | Cto. España | Europa | Cto. Europa | Cto. Mundo |
 |---|---|---|---|---|---|
 | 100 m | 10,06 / 11,06 | 10,16 / 11,07 | 9,8 / 10,73 | 9,95 / 10,73 | 9,58 / 10,61 |
+| 200 m | 20,04 / 22,19 | 20,04 / 22,46 | 19,72 / 21,63 | 19,76 / 21,71 | 19,19 / 21,41 |
 | 110 m vallas | 13,04 | 13,09 | 12,91 | 13,02 | 12,91 |
 | 100 m vallas | 12,5 | 12,77 | 12,21 | 12,31 | 12,12 |
 | 400 m vallas | 48,11 / 54,34 | 48,7 / 54,34 | 45,94 / 50,95 | 46,63 / 52,49 | 46,29 / 50,68 |
@@ -253,3 +261,45 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 - Europeo: azul y dorado, con banderas de países europeos. Mundial: sesión de noche, con una cubierta de madera inspirada en el [estadio nacional de Tokio](https://www.olympics.com/ioc/news/tokyo-2020-olympic-stadium).
 - Son dibujos propios y libres: no se usan logotipos, mascotas ni marcas oficiales. Con «reducir movimiento» activado no hay destellos, confeti ni fuegos artificiales.
 - Madrid, Valencia y Toruń: pabellones cubiertos. Liga Diamante: estadio de noche en turquesa. Ultimate: estadio de noche en naranja y negro.
+
+## 200 m
+
+- Resultados, récords y marcas personales: Wikipedia en inglés, RFEA y mundoatletismo.es.
+- El récord femenino del Campeonato de España (22,46, Tarragona 2025) se deduce de los resultados: no lo hemos visto publicado como tal.
+- No se usan las marcas de Soria del 14 de junio de 2025: terminan todas en 0 y parecen de cronometraje manual.
+- Récords nacionales sin contrastar, usados como referencia: Alemania, Suiza, Japón, Portugal y Brasil (hombres), y Alemania, Países Bajos, Francia y Australia (mujeres).
+
+## Mínimas de participación (hombres / mujeres)
+
+| Prueba | España 2026 | Europeo 2026 | Mundial 2025 | Juegos 2024 |
+|---|---|---|---|---|
+| 100 m | 10,50 / 11,75 | 10,15 / 11,18 | 10,00 / 11,07 | 10,00 / 11,07 |
+| 200 m | 21,15 / 24,15 | 20,45 / 22,85 | 20,16 / 22,57 | 20,16 / 22,57 |
+| 110 m vallas | 14,25 | 13,40 | 13,27 | 13,27 |
+| 100 m vallas | 13,80 | 12,88 | 12,73 | 12,77 |
+| 400 m vallas | 51,75 / 60,00 | 49,00 / 55,30 | 48,50c / 54,65 | 48,70 / 54,85 |
+| Altura | 2,10 / 1,77 | 2,27 / 1,94 | 2,33 / 1,97 | 2,33 / 1,97 |
+| Pértiga | 5,35 / 4,00 | 5,82 / 4,60 | 5,82 / 4,73 | 5,82 / 4,73 |
+| Longitud | 7,65 / 6,35 | 8,05 / 6,77 | 8,27 / 6,86c | 8,27 / 6,86 |
+| Triple | 15,60 / 13,00 | 16,80 / 14,20 | 17,22 / 14,55c | 17,22 / 14,55 |
+| Peso | 16,75 / 14,25 | 20,80 / 18,20e | 21,50 / 18,80c | 21,50 / 18,80 |
+| Disco | 54,00 / 47,00 | 65,60 / 61,00 | 67,50c / 64,50c | 67,20 / 64,50 |
+| Martillo | 63,00 / 58,00 | 77,00 / 71,50 | 78,20 / 74,00 | 78,20 / 74,00 |
+| Jabalina | 69,00 / 47,00 | 83,00 / 60,80 | 85,50 / 64,00 | 85,50 / 64,00 |
+| Combinadas | 7200 / 5200 | 8300 / 6320 | 8550 / 6500 | 8460 / 6480 |
+
+| Pista cubierta | España, Valencia 2026 | Mundial, Toruń 2026 |
+|---|---|---|
+| 60 m | 6,80 / 7,55 | 6,59 / 7,20 |
+| 60 m vallas | 8,05 / 8,50 | 7,65 / 8,02 |
+| Altura | 2,09 / 1,76 | 2,30 / 1,96 |
+| Pértiga | 5,30 / 3,95 | 5,85 / 4,73 |
+| Longitud | 7,60 / 6,20 | 8,17 / 6,75 |
+| Triple | 15,45 / 12,75 | 16,90 / 14,15 |
+| Peso | 16,60 / 14,00 | 21,20 / 18,90 |
+| Combinadas | 5300 / 3800 | 6000e / 4600e |
+
+- **e**: estimada. En Toruń, las combinadas se clasificaban por ranking, sin mínima. En el peso femenino del Europeo no encontramos un dato fiable.
+- **c**: sin contrastar en la página del campeonato.
+- Fuentes: reglamentos de la RFEA para los campeonatos de España y Wikipedia en inglés para los demás.
+- Reglas del juego, no de la realidad: la vigencia de dos temporadas, la medalla europea para entrar en la Liga Diamante y la entrada al Ultimate con la mínima de los Juegos. El Ultimate real no tiene mínima: entran campeones y ranking.

@@ -1,6 +1,6 @@
 # Grand Slam Field
 
-Juego de atletismo: 100 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, con una temporada de hasta 15 etapas por prueba.
+Juego de atletismo: 100 m, 200 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, con una temporada de hasta 15 etapas por prueba.
 
 - `www/`: el juego. Se abre `www/index.html` en cualquier navegador.
 - `ios/`: proyecto de iPhone, hecho con Capacitor 8.
@@ -37,7 +37,15 @@ Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada in
 
 ## Carreras: números al azar
 
-En todas las carreras salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,40; en vallas, 0,45; en todas las vallas y en 60, 100, 200 y 400 m, 0,04 menos) o menos vale el 100 %; cada centésima de más quita un punto. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
+En las carreras hasta 400 m salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,31; en vallas, 0,34) o menos vale el 100 %; cada centésima de más quita 1,2 puntos (`qT`). Tocar fuera del círculo resta 5 puntos. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
+
+## 800, 1000 y 1500 m: ritmo, resistencia y cambio
+
+Solo se corren dentro de las combinadas. Hay dos mandos: «Ritmo», que se mantiene para subir el esfuerzo y se suelta para bajarlo, y «Cambio», que se usa una vez.
+
+- La aguja debe ir dentro de la zona verde, que se mueve con el grupo (`pace`). Por debajo se pierde tiempo; por encima se gasta resistencia.
+- El cambio gasta la resistencia que quede. Lo ideal es lanzarlo `KT` segundos (4,5) antes del final: antes, el corredor se vacía; después, le sobran fuerzas.
+- `paceQ` da la técnica: 66 % por el ritmo y 34 % por el cambio.
 
 ## Vallas y vuelta a la pista
 
@@ -53,10 +61,23 @@ El 400 m vallas y el 400 m del decatlón se dibujan en el óvalo (`oval`); `mete
 Cada prueba tiene su temporada (`S.se`), en este orden: Mitin de Madrid, España en pista cubierta, Mundial en pista cubierta, siete mítines de la Liga Diamante, Europeo, Nacional, Juegos, final de la Liga Diamante y Ultimate.
 
 - `stages` da las etapas de cada prueba y deja fuera las que no existen: sin pista cubierta en 400 m vallas, martillo, disco y jabalina; sin Liga Diamante en martillo y combinadas.
-- Se puede entrar en cualquier etapa, saltarla o repetirla. Repetir cambia el resultado de esa temporada.
+- Cada campeonato pide su mínima de participación (abajo). Las etapas se pueden saltar o repetir. Repetir cambia el resultado de esa temporada.
 - En pista cubierta, los 100 m pasan a 60 m, las vallas cortas a 60 m vallas, el decatlón a heptatlón y el heptatlón a pentatlón.
 - El Mundial de Tokio queda fuera de la temporada y se puede competir aparte.
 - Las medallas se cuentan por prueba y campeonato (`S.m`) y se conservan al empezar otra temporada.
+
+### Mínimas de participación
+
+`MQ` guarda las mínimas reales de cada campeonato y `S.mq` las marcas del jugador por temporada.
+
+- Vale una marca hecha en competición, con viento legal, en esta temporada o la anterior de la prueba. Entrenar no cuenta, y las marcas de una combinada no sirven para las pruebas sueltas.
+- El **Mitin de control** (nivel 9) sirve para buscar la mínima: está siempre abierto, con rivales nacionales y sin medallas. Para 60 m y 60 m vallas sirve el Mitin de Madrid.
+- La Liga Diamante, final incluida, solo se abre con una medalla europea en esa prueba (`euro`). Sin ella, sus etapas no bloquean la temporada.
+- Al Ultimate se entra con un oro en los Juegos, el Mundial o la Liga Diamante, o con la mínima de los Juegos.
+
+### Intentos en los concursos
+
+En la Liga Diamante y el Ultimate, tres intentos para todos, el cuarto para los ocho primeros, el quinto para los seis primeros y el sexto para los tres primeros (`CUTS`). En el resto, seis intentos con corte a ocho tras el tercero.
 
 ### Liga Diamante
 
@@ -66,11 +87,15 @@ El jugador va de rojo con la selección y de azulgrana (`CLUB`) en los mítines,
 
 Al acabar la final de un campeonato, `ceremony` enseña el podio con los tres primeros y sus banderas antes de la clasificación. Los mítines no tienen ceremonia. Las banderas son dibujos simplificados.
 
-Cada mitin reparte 8-7-6-5-4-3-2-1 puntos (`stand` hace la general). Los ocho primeros van a la final, que decide el título. Si el jugador salta un mitin, `sim` lo simula sin él. Si no se clasifica, puede entrar en la final como invitado.
+Cada mitin reparte 8-7-6-5-4-3-2-1 puntos (`stand` hace la general). Los ocho primeros van a la final, que decide el título. Si el jugador salta un mitin, `sim` lo simula sin él. Si tiene medalla europea pero no se clasifica, puede entrar en la final como invitado.
 
 ## Nulos en altura y pértiga
 
 Cada atleta tiene una tarjeta con una casilla por altura (`vcard`, `mine`). `vtable` desempata por nulos en la última altura superada y después por nulos totales hasta ella; si siguen iguales, comparten puesto.
+
+## Marcas personales
+
+`S.pb` guarda las de las pruebas sueltas y `S.pc` las hechas dentro de una combinada. No se mezclan: representan a atletas distintos.
 
 ## Mejor resultado por campeonato
 
