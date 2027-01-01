@@ -166,7 +166,7 @@ Antes de cada carrera se presenta a los atletas con calle, nombre, país y PB. L
 
 En longitud, triple y lanzamientos la clasificación muestra todos los intentos de cada atleta, con el mejor en negrita. En altura y pértiga, la tarjeta de saltos por altura.
 
-Los rivales también baten récords (mundial, de Europa, de España y del campeonato). Llevan la misma etiqueta en la clasificación, y el récord queda guardado a su nombre en `S.rr` hasta que alguien lo mejora.
+Los rivales también baten récords (mundial, de Europa, de España y del campeonato). Llevan la misma etiqueta en la clasificación, y el récord queda guardado a su nombre en `S.rr` hasta que alguien lo mejora. En el Ultimate, la mejor marca de la competición se marca como `MEult`.
 
 También se guarda la marca personal de cada rival cuando la mejora (`S.rp`): lleva la etiqueta `PB` en la clasificación y es la que sale desde entonces en la presentación, en cualquier campeonato. Si no se conoce su marca real (las que llevan ≈), la etiqueta solo sale cuando supera la calculada.
 

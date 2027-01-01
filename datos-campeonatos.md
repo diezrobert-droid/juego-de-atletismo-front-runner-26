@@ -192,6 +192,8 @@ Fuente: [Wikipedia](https://en.wikipedia.org/wiki/2026_World_Athletics_Ultimate_
 | Martillo | 81,46 / 80,30 / 78,90 / 75,50e | — |
 | Jabalina | 91,09 / 86,18 / 85,89 / 81,00e | 68,92 / 68,05 / 64,84 / 60,00e |
 
+La mejor marca del Ultimate (`MEult`, índice 46 de `REC`) parte de la ganadora de cada prueba de esta tabla y de las de 800 y 1500 m. Es la primera edición, y en 100, 200 y 800 m y en las vallas ninguna semifinal fue más rápida que la final (páginas de Wikipedia de cada prueba, consultadas el 1 de enero de 2027).
+
 ### Récords en pista cubierta
 
 Están en `REC` (`r60`, `h60`, `hep`). Fuentes: listas de Wikipedia de récords [del mundo](https://en.wikipedia.org/wiki/List_of_world_records_in_athletics), [de Europa](https://en.wikipedia.org/wiki/List_of_European_records_in_athletics), [de España](https://en.wikipedia.org/wiki/List_of_Spanish_records_in_athletics) y [del Mundial en pista cubierta](https://en.wikipedia.org/wiki/World_Athletics_Indoor_Championships). Los de Europa (6,41 y 6,92; 7,30 y 7,67; 6670 y 5055) salen de un resumen de la página y coinciden con la lista. 
