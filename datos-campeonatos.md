@@ -117,3 +117,9 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 - Récords nacionales vistos en búsquedas: Hungría martillo 84,25; Italia triple 18,15 y longitud femenina 7,12; Estados Unidos disco 72,45; Gran Bretaña disco 71,88; Jamaica peso 23,08 y disco 72,01; Canadá martillo femenino 81,13; Japón jabalina femenina 68,92; Grecia pértiga 6,20.
 - Marcas vistas que se usan como récord nacional, sin que la fuente diga que lo sean: Suiza longitud 8,51 (Ehammer), China jabalina femenina 71,74 (Yan Ziyi, récord mundial sub-20).
 - El resto de valores de `NR` no se ha contrastado con una fuente.
+
+## Escenarios de cada campeonato
+
+- Nacional: ambientado en el Estadio Vallehermoso de Madrid, con su [pista verde lima](https://www.esmadrid.com/deporte/estadio-vallehermoso) y grada parcialmente cubierta. Es solo el decorado: los resultados y marcas de referencia siguen siendo los del Campeonato de España de Málaga 2026.
+- Europeo: azul y dorado, con banderas de países europeos. Mundial: sesión de noche, con una cubierta de madera inspirada en el [estadio nacional de Tokio](https://www.olympics.com/ioc/news/tokyo-2020-olympic-stadium).
+- Son dibujos propios y libres: no se usan logotipos, mascotas ni marcas oficiales. Con «reducir movimiento» activado no hay destellos, confeti ni fuegos artificiales.
