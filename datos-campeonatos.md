@@ -194,7 +194,25 @@ Fuente: [Wikipedia](https://en.wikipedia.org/wiki/2026_World_Athletics_Ultimate_
 
 ### Récords en pista cubierta
 
-Están en `REC` (`r60`, `h60`, `hep`). Fuentes: listas de Wikipedia de récords [del mundo](https://en.wikipedia.org/wiki/List_of_world_records_in_athletics), [de Europa](https://en.wikipedia.org/wiki/List_of_European_records_in_athletics), [de España](https://en.wikipedia.org/wiki/List_of_Spanish_records_in_athletics) y [del Mundial en pista cubierta](https://en.wikipedia.org/wiki/World_Athletics_Indoor_Championships). Los de Europa (6,41 y 6,92; 7,30 y 7,67; 6670 y 5055) salen de un resumen de la página y están sin contrastar. En pértiga, altura, longitud, triple y peso se muestran los récords absolutos.
+Están en `REC` (`r60`, `h60`, `hep`). Fuentes: listas de Wikipedia de récords [del mundo](https://en.wikipedia.org/wiki/List_of_world_records_in_athletics), [de Europa](https://en.wikipedia.org/wiki/List_of_European_records_in_athletics), [de España](https://en.wikipedia.org/wiki/List_of_Spanish_records_in_athletics) y [del Mundial en pista cubierta](https://en.wikipedia.org/wiki/World_Athletics_Indoor_Championships). Los de Europa (6,41 y 6,92; 7,30 y 7,67; 6670 y 5055) salen de un resumen de la página y coinciden con la lista. 
+
+En las competiciones en pista cubierta (cuerda de 200 m, *short track*) el marcador compara con estos récords (`ST` y `PC`). Consultados el 1 de enero de 2027, hombres / mujeres:
+
+| Prueba | Mundo | Europa | España | Campeonato de España |
+|---|---|---|---|---|
+| 60 m | 6,34 / 6,92 | 6,41 / 6,92 | 6,52 / 7,15 | 6,54 / 7,15 |
+| 200 m | 19,92 / 21,87 | 20,25 / 22,10 | 20,65 / 22,69 | 20,65 / 23,13 |
+| 800 m | 1:42,50 / 1:54,87 | 1:42,67 / 1:54,87 | 1:44,48 / 1:59,52 | 1:45,62 / 2:00,77 |
+| 1500 m | 3:29,63 / 3:53,09 | 3:29,63 / 3:57,91 | 3:33,28 / 4:01,77 | 3:36,89 / 4:07,48 |
+| 60 m vallas | 7,27 / 7,65 | 7,30 / 7,67 | 7,42 / 7,83 | 7,48 / 7,95 |
+| Altura | 2,43 / 2,08 | 2,42 / 2,08 | 2,31 / 2,01 | 2,31 / 2,00 |
+| Pértiga | 6,31 / 5,02 | 6,31 / 5,01 | 5,80 / 4,56 | 5,71 / 4,56 |
+| Longitud | 8,79 / 7,37 | 8,71 / 7,37 | 8,56 / 6,88 | 8,28 / 6,82 |
+| Triple | 18,07 / 15,74 | 17,92 / 15,36 | 17,59 / 14,75 | 17,59 / 14,37 |
+| Peso | 22,82 / 22,50 | 22,55 / 22,50 | 21,26 / 18,64 | 20,66 / 18,23 |
+| Heptatlón / pentatlón | 6670 / 5055 | 6670 / 5055 | 6249 / 4728 | 6173 / 4582 |
+
+Fuentes: mundo, Europa y España, las listas de Wikipedia enlazadas arriba; Campeonato de España, [RFEA](https://www.rfeacontent.es/records/pcmmctoabs.htm). Una marca en pista cubierta que mejore también el récord absoluto cuenta para los dos.
 
 ## Marcas de calificación (hombres / mujeres)
 
