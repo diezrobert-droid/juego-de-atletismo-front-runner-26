@@ -302,4 +302,4 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 - **e**: estimada. En Toruń, las combinadas se clasificaban por ranking, sin mínima. En el peso femenino del Europeo no encontramos un dato fiable.
 - **c**: sin contrastar en la página del campeonato.
 - Fuentes: reglamentos de la RFEA para los campeonatos de España y Wikipedia en inglés para los demás.
-- Reglas del juego, no de la realidad: la vigencia de dos temporadas, la medalla en el Europeo, el Mundial o los Juegos para entrar en la Liga Diamante y la entrada al Ultimate con la mínima de los Juegos. El Ultimate real no tiene mínima: entran campeones y ranking.
+- Reglas del juego, no de la realidad: la vigencia de dos temporadas, la medalla en el Europeo, el Mundial (también en pista cubierta) o los Juegos para entrar en la Liga Diamante y la entrada al Ultimate con la mínima de los Juegos. El Ultimate real no tiene mínima: entran campeones y ranking.

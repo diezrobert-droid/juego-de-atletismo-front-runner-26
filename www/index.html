@@ -627,11 +627,11 @@ function newAtt(){
  cam.x=e.k=='spin'?0:e.k=='race'?0:-e.n1*e.stride;camGoal(1);if(fast())sprint();
 }
 /* ---------- carreras: números al azar por la pantalla ---------- */
-// segundos de juego de cada carrera; FULL = tiempo por número que vale el 100 %, con algo más de margen en vallas y algo menos en todas las vallas y en 60, 100, 200 y 400 m (cada centésima de más quita 1,2 puntos); MISS = límite por número
-const DUR={h60:10,h100:13,h110:13,h400:17,r60:9,r100:12,r200:13,r400:15,r800:21,r1000:23,r1500:27},HARD=()=>!!A.e.h||['r60','r100','r200','r400'].includes(A.ev),FULL=()=>(A.e.h?.38:.35)-(HARD()?.04:0),MISS=()=>HARD()?1:1.15,qT=d=>cl(1-1.2*Math.max(0,d-FULL())),fast=()=>!!A&&A.e.k=='race';
+// segundos de juego de cada carrera; FULL = tiempo por número que vale el 100 %, con algo más de margen en vallas y algo menos en todas las vallas y en 60, 100, 200 y 400 m (cada centésima de más quita 1,4 puntos); MISS = límite por número
+const DUR={h60:10,h100:13,h110:13,h400:17,r60:9,r100:12,r200:13,r400:15,r800:21,r1000:23,r1500:27},HARD=()=>!!A.e.h||['r60','r100','r200','r400'].includes(A.ev),FULL=()=>(A.e.h?.36:.33)-(HARD()?.04:0),MISS=()=>HARD()?1:1.15,qT=d=>cl(1-1.4*Math.max(0,d-FULL())),fast=()=>!!A&&A.e.k=='race';
 function sprint(){const T=DUR[A.ev]-.95,k=T/A.last;A.b.forEach(b=>{b.t*=k;b.h=b.y=='a'?null:1});A.last=T;A.tg=null;A.hs=[];A.nt=.05;A.pops=[];if(A.e.sf)A.sf={n:.4,z:.45,to:.45,at:3,s:1,p:0,d:0,ks:0,dead:0,k0:null,hold:0,ph:rnd(0,6)}}
 // Medio fondo. n: aguja; z: centro de la zona verde; s: resistencia; KT: segundos que dura el cambio si se ha llevado bien el ritmo
-const KT=4.5,KD=.1,ZW=.085,PW=.66;
+const KT=4.5,KD=.1,ZW=.082,PW=.66;
 function pace(dt){const f=A.sf,end=A.last+.95;if(A.t<0)return;
  if(A.t>=f.at){f.at=A.t+rnd(2.6,4.4);f.to=cl(f.z+(Math.random()<.5?-1:1)*rnd(.12,.26),.24,.74);if(f.k0==null&&A.t>4&&f.to>f.z+.14)say('Tirón del grupo',1)}
  f.z+=(f.to-f.z)*(1-Math.exp(-dt*1.9));const zc=f.z+.035*Math.sin(A.t*1.7+f.ph);f.zc=zc;
@@ -1060,12 +1060,12 @@ const mqs=()=>{if(!S.mq){S.mq={};for(const k in S.pb){const q=k[0],e=k.slice(1),
  minE=(k,l)=>evO(k.slice(1),l),minOf=(k,l)=>MQ[l]?.[minE(k,l)]?.[+k[0]],ok1=(e,v,z)=>v!=null&&(low(e)?v<=z+1e-9:v>=z-1e-9),
  // en pista cubierta, decatletas y heptatletas entran también con la mínima del mismo campeonato al aire libre
  hasMin=(k,l)=>{const z=minOf(k,l),e=minE(k,l);return z==null||ok1(e,valid(k,e),z)||e=='hep'&&ok1('comb',valid(k,'comb'),MQ[l==5?0:1].comb[+k[0]])},
- euro=k=>[1,2,3].some(l=>(S.m[k]?.[l]||[]).some(v=>v)),champG=k=>[2,3,7].some(l=>S.m[k]?.[l]?.[0]),
- // Liga Diamante: solo con una medalla en el Europeo, el Mundial o los Juegos en la prueba. Ultimate: con un oro en los Juegos, el Mundial o la Liga, o con la mínima de los Juegos
+ euro=k=>[1,2,3,6].some(l=>(S.m[k]?.[l]||[]).some(v=>v)),champG=k=>[2,3,7].some(l=>S.m[k]?.[l]?.[0]),
+ // Liga Diamante: solo con una medalla en el Europeo, un Mundial (también el de pista cubierta) o los Juegos en la prueba. Ultimate: con un oro en los Juegos, el Mundial o la Liga, o con la mínima de los Juegos
  dl=l=>l==7||l>9,openTo=(k,l)=>dl(l)?euro(k):l==8?champG(k)||hasMin(k,3):hasMin(k,l),
  fk=(k,e)=>v=>isC(e)?v+' puntos':fmt(e,v),
  minT=(k,l)=>{const g=i=>{const e=minE(k,i),v=valid(k,e),f=fk(k,e);return`Mínima: ${f(minOf(k,i))}${e=='hep'?' (o '+MQ[i==5?0:1].comb[+k[0]]+' al aire libre)':''}. ${hasMin(k,i)?'<b>Conseguida.</b>':v==null?'Aún no tienes marca válida.':'Tu marca válida: '+f(v)+'.'}`};
-  return dl(l)?euro(k)?'':'Para entrar necesitas una medalla en el Europeo, el Mundial o los Juegos en esta prueba.':l==8?champG(k)?'<b>Clasificación directa por tu oro.</b>':'Entras con un oro en los Juegos, el Mundial o la Liga Diamante, o con la mínima de los Juegos. '+g(3):minOf(k,l)==null?'':g(l)};
+  return dl(l)?euro(k)?'':'Para entrar necesitas una medalla en el Europeo, el Mundial, el Mundial en pista cubierta o los Juegos en esta prueba.':l==8?champG(k)?'<b>Clasificación directa por tu oro.</b>':'Entras con un oro en los Juegos, el Mundial o la Liga Diamante, o con la mínima de los Juegos. '+g(3):minOf(k,l)==null?'':g(l)};
 const sea=k=>(S.se??={})[k]??={n:1,r:{},dl:{}},stK=k=>stages(k.slice(1),+k[0]),pend=k=>stK(k).find(l=>!sea(k).r[l]&&!(dl(l)&&!euro(k)));
 const after=(k,lv)=>{const a=stK(k),r=sea(k).r,i=a.indexOf(lv);const t=l=>!r[l]&&!(dl(l)&&!euro(k));return a.slice(i+1).find(t)??a.find(t)};
 // clasificación de la Liga Diamante: 8 puntos al primero y 1 al octavo de cada mitin; en caso de empate, más victorias. «*» es el jugador

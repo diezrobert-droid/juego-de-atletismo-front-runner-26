@@ -37,7 +37,7 @@ Cada zancada pide el botón 1, 2 o 3 al azar y a intervalos irregulares. Cada in
 
 ## Carreras: números al azar
 
-En las carreras hasta 400 m salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,31; en vallas, 0,34) o menos vale el 100 %; cada centésima de más quita 1,2 puntos (`qT`). Tocar fuera del círculo resta 5 puntos. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
+En las carreras hasta 400 m salen números (1, 2 o 3) en sitios al azar de la pantalla y hay que tocarlos, o pulsar su tecla, cuanto antes. La carrera dura unos segundos fijos (`DUR`). Un número pulsado en `FULL` segundos (0,29; en vallas, 0,32) o menos vale el 100 %; cada centésima de más quita 1,4 puntos (`qT`). Tocar fuera del círculo resta 5 puntos. Equivocarse o dejarlo pasar (`MISS`) vale cero. La media de todos es la técnica de la carrera.
 
 ## 800, 1000 y 1500 m: ritmo, resistencia y cambio
 
@@ -72,7 +72,7 @@ Cada prueba tiene su temporada (`S.se`), en este orden: Mitin de Madrid, España
 
 - Vale una marca hecha en competición, con viento legal, en esta temporada o la anterior de la prueba. Entrenar no cuenta, y las marcas de una combinada no sirven para las pruebas sueltas.
 - El **Mitin de control** (nivel 9) sirve para buscar la mínima: está siempre abierto, con rivales nacionales y sin medallas. Para 60 m y 60 m vallas sirve el Mitin de Madrid.
-- La Liga Diamante, final incluida, solo se abre con una medalla en el Europeo, el Mundial o los Juegos en esa prueba (`euro`). Sin ella, sus etapas no bloquean la temporada.
+- La Liga Diamante, final incluida, solo se abre con una medalla en el Europeo, el Mundial, el Mundial en pista cubierta o los Juegos en esa prueba (`euro`). Sin ella, sus etapas no bloquean la temporada.
 - Al Ultimate se entra con un oro en los Juegos, el Mundial o la Liga Diamante, o con la mínima de los Juegos.
 
 ### Intentos en los concursos
