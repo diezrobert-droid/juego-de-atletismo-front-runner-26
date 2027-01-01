@@ -57,6 +57,30 @@ En el juego están en la constante `REF` de `index.html`. Los rivales son atleta
 | Jabalina | 88,16 · 87,38 · 86,67 · 82,00e | 65,12 · 64,64e · 63,58e · 60,00e |
 | Decatlón / heptatlón | 8804 · 8784 · 8703 · 8200e | 6888 · 6714 · 6581 · 6250e |
 
+## Juegos: París 2024
+
+| Prueba | Hombres | Mujeres | Récord de los Juegos |
+|---|---|---|---|
+| 100 m | 9,79 · 9,79 · 9,81 · 9,91 | 10,72 · 10,87 · 10,92 · 11,10e | 9,63 / 10,61 |
+| 110 m vallas | 12,99 · 13,09 · 13,09 · 13,39 | – | 12,91 / – |
+| 100 m vallas | – | 12,33 · 12,34 · 12,36 · 12,60e | – / 12,26 |
+| 400 m vallas | 46,46 · 47,06 · 47,26 · 48,60e | 50,37 · 51,87 · 52,15 · 54,53 | 45,94 / 50,37 |
+| Pértiga | 6,25 · 5,95 · 5,90 · 5,80 | 4,90 · 4,85 · 4,85 · 4,70 | 6,25 / 5,05 |
+| Altura | 2,36 · 2,36 · 2,34 · 2,27 | 2,00 · 2,00 · 1,95 · 1,95 | 2,39 / 2,06 |
+| Longitud | 8,48 · 8,36 · 8,34 · 8,03 | 7,10 · 6,98 · 6,96 · 6,66 | 8,9 / 7,4 |
+| Triple salto | 17,86 · 17,84 · 17,64 · 17,34 | 15,02 · 14,87 · 14,67 · 14,14 | 18,09 / 15,67 |
+| Peso | 22,90 · 22,15 · 22,15 · 20,88 | 20,00 · 19,86 · 19,32 · 18,41 | 23,3 / 22,41 |
+| Disco | 70,00 · 69,97 · 69,31 · 66,55 | 69,50 · 67,51 · 67,51 · 63,11 | 70 / 72,3 |
+| Martillo | 84,12 · 79,97 · 79,39 · 77,38 | 76,97 · 75,48 · 74,27 · 72,98 | 84,8 / 82,29 |
+| Jabalina | 92,97 · 89,45 · 88,54 · 84,58 | 65,80 · 63,93 · 63,68 · 62,44 | 92,97 / 71,53 |
+| Decatlón / heptatlón | 8796 · 8748 · 8711 · 8445 | 6880 · 6844 · 6707 · 6386 | 9018 / 7291 |
+
+Fuentes: [resultados de París 2024](https://en.wikipedia.org/wiki/Athletics_at_the_2024_Summer_Olympics) y las páginas de cada prueba, y [récords olímpicos](https://en.wikipedia.org/wiki/List_of_Olympic_records_in_athletics). El octavo puesto es estimado donde el octavo no acabó o no tuvo marca representativa.
+El nivel de los rivales (`lvl`) toma, puesto a puesto, lo mejor de París y Tokio, mejora un 0,3 % en carreras y un 0,4 % en lo demás, y queda siempre por debajo del récord mundial.
+Marcas de calificación tomadas de las páginas, salvo peso femenino, disco masculino y martillo femenino, que son estimadas.
+En el juego se llama «Juegos de París»: sin la denominación olímpica, los aros ni otros emblemas, que están protegidos.
+Del decatlón falta Sven Roosen (cuarto, 8607): no hay marcas suyas por prueba en el juego.
+
 ## Pista cubierta, Valencia 2026
 
 Oros usados como comparación en el nivel nacional: pértiga 5,50 y 4,35; longitud 8,19 y 6,62; triple femenino 13,36; peso 19,07 y 16,89.

@@ -33,7 +33,7 @@ GitHub Actions compila la app para el simulador en cada cambio y guarda una capt
 ## Modo carrera
 
 Diez semanas por temporada para entrenar, descansar o competir en un control y lograr la mínima.
-Los tres primeros del Nacional pasan al Europeo y los tres primeros del Europeo, al Mundial.
+Los tres primeros del Nacional pasan al Europeo, los tres primeros del Europeo al Mundial y los tres primeros del Mundial, a los Juegos.
 Los ajustes están en `www/index.html`: `minOf` (mínimas), `gain` (mejora por sesión) y `kTop` (techo del atleta).
 
 ## Azar
@@ -52,7 +52,7 @@ El 400 m vallas y el 400 m del decatlón se dibujan en el óvalo (`oval`); `mete
 
 ## Recorrido por prueba
 
-Fuera del modo carrera, cada prueba empieza en el Nacional; los tres primeros pasan al Europeo y de ahí al Mundial (`adv`, plaza guardada en `S.q`).
+Fuera del modo carrera se entra cuando se quiera en el Nacional, el Europeo, el Mundial o los Juegos. Las medallas se cuentan por prueba y campeonato (`S.m`).
 
 ## Nulos en altura y pértiga
 
@@ -60,7 +60,7 @@ Cada atleta tiene una tarjeta con una casilla por altura (`vcard`, `mine`). `vta
 
 ## Mejor resultado por campeonato
 
-`S.b` guarda puesto y marca de cada prueba en Nacional, Europeo y Mundial. `reset` pone los récords personales a cero una sola vez por dispositivo (`S.v`).
+`S.b` guarda puesto y marca de cada prueba en cada campeonato. `reset` pone los récords personales a cero una sola vez por dispositivo (`S.v`).
 
 ## Carreras con ocho calles
 
@@ -78,8 +78,8 @@ La técnica de cada intento (0-100 %) se convierte en marca con una escala únic
 
 ## Rondas
 
-- Carreras: semifinal y final en el Nacional (16 atletas); eliminatoria, semifinal y final en el Europeo y el Mundial (hasta 24).
-- Concursos: final directa de 12 en el Nacional; en el Europeo y el Mundial, calificación (hasta 24 atletas, tres intentos, marca directa o los doce primeros) y final desde cero.
+- Carreras: semifinal y final en el Nacional (16 atletas); eliminatoria, semifinal y final en los demás campeonatos (hasta 24).
+- Concursos: final directa de 12 en el Nacional; en los demás, calificación (hasta 24 atletas, tres intentos, marca directa o los doce primeros) y final desde cero.
 - Combinadas: sin rondas, con 12 atletas en el Nacional y 16 en los otros dos.
 - La lista `EXT` añade atletas reales con el nombre adaptado. Las marcas de calificación están en `QM`.
 
@@ -97,7 +97,7 @@ En longitud, triple y lanzamientos, el botón «Pasar intento» gasta ese intent
 
 ## Récords durante la prueba
 
-La cabecera muestra WR, ER, RESP y el del campeonato en curso: CESP (España), ECh (Europa) o WCh (Mundial). En combinadas son los del total. Si el jugador bate uno, la etiqueta acompaña a su marca en el resultado; con «=» si solo lo iguala.
+La cabecera muestra WR, ER, RESP y el del campeonato en curso: CESP (España), ECh (Europa), WCh (Mundial) u OR (Juegos). En combinadas son los del total. Si el jugador bate uno, la etiqueta acompaña a su marca en el resultado; con «=» si solo lo iguala.
 
 ## Presentación de las carreras
 
