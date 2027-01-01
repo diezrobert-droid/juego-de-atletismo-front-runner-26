@@ -102,3 +102,9 @@ La cabecera muestra WR, ER, RESP y el del campeonato en curso: CESP (España), E
 ## Presentación de las carreras
 
 Antes de cada carrera se presenta a los atletas con calle, nombre, país y PB. Las marcas exactas están en `PBR`. Las que llevan «≈» se calculan a partir del nivel del rival en el juego.
+
+## Intentos en la clasificación
+
+En longitud, triple y lanzamientos la clasificación muestra todos los intentos de cada atleta, con el mejor en negrita. En altura y pértiga, la tarjeta de saltos por altura.
+
+Los rivales también baten récords (mundial, de Europa, de España y del campeonato). Llevan la misma etiqueta en la clasificación, y el récord queda guardado a su nombre en `S.rr` hasta que alguien lo mejora.
