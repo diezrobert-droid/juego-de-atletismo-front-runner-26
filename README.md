@@ -120,7 +120,7 @@ La longitud de combinadas lleva un extra de marca por nivel (en `rel`) y más ma
 
 ## Mismo nivel del jugador en todas las etapas
 
-La técnica de cada intento (0-100 %) se convierte en marca con una escala única por prueba (`scale` y `M` en `www/index.html`), igual en todas las etapas: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y **98 % el récord del mundo**. Los márgenes de pulsación también son iguales. Solo cambian los rivales. En altura la técnica se multiplica por 1,01 (`vq`), para que sea un 1 % más fácil. El viento, el día y las sensaciones mueven un poco la marca. En combinadas, un 98 % en todas las pruebas suma el récord mundial (con 2 o 3 puntos de diferencia por redondeo).
+La técnica de cada intento (0-100 %) se convierte en marca con una escala única por prueba (`scale` y `M` en `www/index.html`), igual en todas las etapas: 78 % da el oro nacional, 90 % el europeo, 95 % el mundial y **98 % el récord del mundo**. Los márgenes de pulsación también son iguales. Solo cambian los rivales. En altura y pértiga la técnica se multiplica por 1,01 (`vq`), para que sean un 1 % más fáciles. El viento, el día y las sensaciones mueven un poco la marca. En combinadas, un 98 % en todas las pruebas suma el récord mundial (con 2 o 3 puntos de diferencia por redondeo).
 
 ## Rondas
 
