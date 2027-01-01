@@ -1,6 +1,6 @@
 # Grand Slam Field
 
-Juego de atletismo: 100 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, con una temporada de hasta 22 etapas por prueba.
+Juego de atletismo: 100 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, con una temporada de hasta 15 etapas por prueba.
 
 - `www/`: el juego. Se abre `www/index.html` en cualquier navegador.
 - `ios/`: proyecto de iPhone, hecho con Capacitor 8.
@@ -50,7 +50,7 @@ El 400 m vallas y el 400 m del decatlón se dibujan en el óvalo (`oval`); `mete
 
 ## Temporada por prueba
 
-Cada prueba tiene su temporada (`S.se`), en este orden: Mitin de Madrid, España en pista cubierta, Mundial en pista cubierta, 14 mítines de la Liga Diamante, Europeo, Nacional, Juegos, final de la Liga Diamante y Ultimate.
+Cada prueba tiene su temporada (`S.se`), en este orden: Mitin de Madrid, España en pista cubierta, Mundial en pista cubierta, siete mítines de la Liga Diamante, Europeo, Nacional, Juegos, final de la Liga Diamante y Ultimate.
 
 - `stages` da las etapas de cada prueba y deja fuera las que no existen: sin pista cubierta en 400 m vallas, martillo, disco y jabalina; sin Liga Diamante en martillo y combinadas.
 - Se puede entrar en cualquier etapa, saltarla o repetirla. Repetir cambia el resultado de esa temporada.
@@ -59,6 +59,8 @@ Cada prueba tiene su temporada (`S.se`), en este orden: Mitin de Madrid, España
 - Las medallas se cuentan por prueba y campeonato (`S.m`) y se conservan al empezar otra temporada.
 
 ### Liga Diamante
+
+Cada prueba pasa por siete de los 14 mítines reales (`dls`), repartidos por el calendario y con preferencia por los que la tuvieron en 2026. Los rivales se turnan (`meetSquad`): salen de un grupo de hasta 20, cada uno corre cuatro mítines como máximo y casi nunca dos seguidos.
 
 Cada mitin reparte 8-7-6-5-4-3-2-1 puntos (`stand` hace la general). Los ocho primeros van a la final, que decide el título. Si el jugador salta un mitin, `sim` lo simula sin él. Si no se clasifica, puede entrar en la final como invitado.
 

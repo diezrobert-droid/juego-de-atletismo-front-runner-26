@@ -161,6 +161,9 @@ const CMB=[{n:'Decatlón',l:['r100','long','shot','high','r400','h110','disc','p
 const pts=(cat,ev,m)=>{if(m==null)return 0;const [a,b,c]=CB(cat).p[ev],k=EV[ev].k,v=k=='race'?b-m:(k=='jump'||k=='vert'?Math.round(m*100):m)-b;return v>0?Math.floor(a*v**c):0};
 // Etapas (G.lv): 0 España, 1 Europa, 2 Mundial, 3 Juegos, 4 Mitin de Madrid, 5 España y 6 Mundial en pista cubierta, 7 final de la Liga Diamante, 8 Ultimate y 10-23 mítines de la Liga, en orden
 const DLM=[['Shanghái','Shaoxing, China'],['Xiamen','China'],['Rabat','Marruecos'],['Roma','Estadio Olímpico'],['Estocolmo','Suecia'],['Oslo','Noruega'],['Doha','Catar'],['París','Francia'],['Eugene','Estados Unidos'],['Mónaco','Mónaco'],['Londres','Gran Bretaña'],['Lausana','Suiza'],['Silesia','Chorzów, Polonia'],['Zúrich','Suiza']];
+// cada prueba pasa por siete de los catorce mítines, repartidos por el calendario: primero, los que la tuvieron de verdad en 2026
+const NDL=7,dlc={},dls=(ev,cat)=>dlc[ev+cat]??=(()=>{const w=DLW[ev]?.[cat];if(!w)return[];const r=Object.keys(w).map(Number).filter(i=>i<14);let l=r.length>NDL?Array.from({length:NDL},(_,i)=>r[Math.round(i*(r.length-1)/(NDL-1))]):r.slice();
+ while(l.length<NDL){let b=-1,d=-1;for(let i=0;i<14;i++){const z=Math.min(...l.map(x=>Math.abs(x-i)));if(z>d){d=z;b=i}}l.push(b)}return l.sort((a,b)=>a-b).map(i=>i+10)})();
 const LV=['Nacional','Europeo','Mundial','Juegos','Mitin de Madrid','Nacional en pista cubierta','Mundial en pista cubierta','Final de la Liga Diamante','Ultimate',,...DLM.map(d=>'Mitin de '+d[0])];
 const CH=['Málaga 2026','Birmingham 2026','Tokio 2025','París 2024','Madrid 2026','Valencia 2026','Toruń 2026','Bruselas 2026','Budapest 2026',,...DLM.map(d=>d[0]+' 2026')];
 const low1=i=>i>3&&i!=8?LV[i][0].toLowerCase()+LV[i].slice(1):LV[i],el=i=>(i==3?'los ':i==7?'la ':'el ')+(i==5||i==6?LV[i]:low1(i)),al=i=>i==3||i==7?'a '+el(i):'al '+el(i).slice(3),del=i=>i==3||i==7?'de '+el(i):'del '+el(i).slice(3);
@@ -336,10 +339,16 @@ function squad(lv,ev,cat,n){if(lv>3)return squad2(lv,ev,cat,n);const C=i=>inEv(C
 // pista cubierta, Liga Diamante y Ultimate: primero los finalistas reales de 2026 y detrás, otros atletas de la prueba
 function squad2(lv,ev,cat,n){const b=bs(ev,cat),C=i=>inEv(CAST,i,b,cat),X=i=>inEv(EXT,i,b,cat),own=inEv(CAST,lv,ev,cat),first=own.slice(0,3).concat(mixed(own.slice(3)));
  if(lv==5)return[...new Set(first.concat(mixed(C(0).concat(X(0)))))].slice(0,n);
- if(lv==7||lv>9){const w=DLW[ev][cat][lv==7?14:lv-10]?.[1],P=dlPool(ev,cat).filter(v=>v!=w).map((v,i)=>[i*.5+Math.random()*7,v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);return(w?[w]:[]).concat(P).slice(0,n)}
+ if(lv>9)return meetSquad(lv,ev,cat,n);
+ if(lv==7){const w=DLW[ev][cat][14]?.[1],P=dlPool(ev,cat).filter(v=>v!=w).map((v,i)=>[i*.5+Math.random()*7,v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);return(w?[w]:[]).concat(P).slice(0,n)}
  const T=team(ev,cat).map(v=>v+' ESP'),es=own.filter(v=>v.endsWith(' ESP')),k={},R1=lv==4?[mixed(C(1)),mixed(X(1))]:lv==6?[mixed(C(2).concat(X(2))),mixed(C(1).concat(X(1)))]:[mixed(C(3).concat(C(2)))],E=new Set((lv==8?es:es.concat(T)).slice(0,2));
  const l=[...new Set(first.concat(lv==8?[]:T,...R1))].filter(v=>{const c=v.slice(-3);return c=='ESP'?E.has(v):(k[c]=(k[c]||0)+1)<=3});return l.slice(0,n)}
-const dlp={},dlPool=(ev,cat)=>dlp[ev+cat]??=[...new Set(Object.values(DLW[ev][cat]).map(w=>w[1]).filter(Boolean).concat(inEv(CAST,8,ev,cat),inEv(CAST,3,ev,cat).slice(0,4),inEv(CAST,2,ev,cat).slice(0,4),inEv(CAST,3,ev,cat),inEv(CAST,2,ev,cat)))].slice(0,16);
+// los atletas se turnan en la Liga: pasan antes los que menos mítines llevan y los que descansaron en el anterior; nadie corre más de cuatro
+function meetSquad(lv,ev,cat,n){const IN=sea(cat+ev).in??={},D=dls(ev,cat),pv=IN[D[D.indexOf(lv)-1]]||[],nx=IN[D[D.indexOf(lv)+1]]||[],cnt={};for(const l of D)if(l!=lv)for(const v of IN[l]||[])cnt[v]=(cnt[v]||0)+1;
+ const P=dlPool(ev,cat),near=v=>pv.includes(v)+nx.includes(v),w0=DLW[ev][cat][lv-10]?.[1],w=w0&&(cnt[w0]||0)<4&&near(w0)<2?w0:null;
+ const l=P.filter(v=>v!=w).map((v,i)=>[(cnt[v]||0)*2+near(v)*2.4+((cnt[v]||0)>3?50:0)+i*.1+Math.random()*3.5,i,v]).sort((a,b)=>a[0]-b[0]).slice(0,n-(w?1:0)).map(x=>[x[1]*.5+Math.random()*4,x[2]]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ return IN[lv]=(w?[w]:[]).concat(l)}
+const dlp={},dlPool=(ev,cat)=>dlp[ev+cat]??=[...new Set(Object.values(DLW[ev][cat]).map(w=>w[1]).filter(Boolean).concat(inEv(CAST,8,ev,cat),inEv(CAST,3,ev,cat).slice(0,4),inEv(CAST,2,ev,cat).slice(0,4),inEv(CAST,3,ev,cat),inEv(CAST,2,ev,cat),inEv(CAST,6,ev,cat),inEv(EXT,3,ev,cat),inEv(EXT,2,ev,cat),inEv(CAST,1,ev,cat)))].filter(v=>PBR[v.slice(0,-4)+'@'+ev]??PBR[v.slice(0,-4)]).slice(0,20);
 const fmt=(ev,m)=>{if(m==null)return'Nulo';if(EV[ev].k!='race')return m.toFixed(2).replace('.',',')+'\u00a0m';const s=Math.floor(m/60),r=(m-s*60).toFixed(2);return(s?s+':'+r.padStart(5,'0'):r+'\u00a0s').replace('.',',')};
 const wnd=w=>(w>=0?'+':'−')+Math.abs(w).toFixed(1).replace('.',',')+' m/s';
 /* ---------- guardado ---------- */
@@ -412,7 +421,7 @@ function fig(x,y,s,p,o={}){ // y = suelo, salvo o.hip
 /* ---------- estadio ---------- */
 // un escenario por campeonato: Vallehermoso de día, Europeo al atardecer y Mundial de noche
 const champ=()=>!!G&&G.m!='prac',SN=i=>['Campeonato de España','Campeonato de Europa','Campeonato del Mundo','Juegos de París','Mitin de Madrid','España en pista cubierta','Mundial en pista cubierta','Final de la Liga Diamante','Ultimate'][i]||LV[i],
- VN=i=>['Estadio Vallehermoso, Madrid','Birmingham 2026','Tokio 2025','París 2024','Gallur, Madrid','Valencia 2026','Toruń 2026','Bruselas 2026','Budapest 2026'][i]||'Liga Diamante, '+(i-9)+' de '+DLM.length,
+ VN=i=>['Estadio Vallehermoso, Madrid','Birmingham 2026','Tokio 2025','París 2024','Gallur, Madrid','Valencia 2026','Toruń 2026','Bruselas 2026','Budapest 2026'][i]||(l=>'Liga Diamante'+(l.includes(i)?', '+(l.indexOf(i)+1)+' de '+l.length:''))(mode=='level'?dls(pick,S.cat):dls(bs(G.ev,G.cat),G.cat)),
  THM=i=>i<4?i:i<6?4:i==6?5:i==8?7:6; // escenario de cada etapa: 4 y 5, pabellones; 6, Liga Diamante; 7, Ultimate
 const THS=[
  {sky:['#3d9fdc','#a9dcf5','#eef8f6'],seat:['#3c7f8c','#347480'],ppl:['#fff','#ffd92e','#e2453c','#0b2e36','#ffb27d'],th:.62,gr:['#5fb552','#6cc25d'],tr:'#c3d531',tr2:'#d3e24f',tt:'#0b2e36',me:'#1d56a8',ok:'#0b7a3b',ad:[['#0b2e36','#fff'],['#c8202f','#fff'],['#fff','#0b2e36'],['#ffc400','#0b2e36']],tx:['Estadio Vallehermoso','Campeonato de España','Grand Slam Field','Madrid'],fl:['ESP'],cf:['#c8202f','#ffc400']},
@@ -957,18 +966,19 @@ const versus=(ev,m)=>{if(m==null||!real(G.lv,ev,G.cat))return'';const q=ref(G.lv
 const CHP=['de España','de Europa','del mundo','de los Juegos',,'de España en pista cubierta','del mundo en pista cubierta','de la Liga Diamante','del Ultimate'];
 /* ---------- temporada ---------- */
 // S.se[sexo+prueba]={n: temporada, r:{etapa:{p,m,q}|{s:1}}, dl:{mitin:{atleta:puntos}}}. Se puede entrar en cualquier etapa; «siguiente» es la primera pendiente
-const DL=DLM.map((_,i)=>i+10),ULT=[['r100','h110','h400','pole','high','long','hammer','jav'],['r100','h100','h400','pole','high','long','triple','jav']];
-const stages=(ev,cat)=>{const in60=ev!=evO(ev,5)||['pole','high','long','triple','shot'].includes(ev),d=!!DLW[ev];return[...(in60?ev=='comb'?[5,6]:[4,5,6]:[]),...(d?DL:[]),1,0,3,...(d?[7]:[]),...(ULT[cat].includes(ev)?[8]:[])]};
+const ULT=[['r100','h110','h400','pole','high','long','hammer','jav'],['r100','h100','h400','pole','high','long','triple','jav']];
+const stages=(ev,cat)=>{const in60=ev!=evO(ev,5)||['pole','high','long','triple','shot'].includes(ev),D=dls(ev,cat),d=D.length;return[...(in60?ev=='comb'?[5,6]:[4,5,6]:[]),...D,1,0,3,...(d?[7]:[]),...(ULT[cat].includes(ev)?[8]:[])]};
 const sea=k=>(S.se??={})[k]??={n:1,r:{},dl:{}},stK=k=>stages(k.slice(1),+k[0]),pend=k=>stK(k).find(l=>!sea(k).r[l]);
 const after=(k,lv)=>{const a=stK(k),r=sea(k).r,i=a.indexOf(lv);return a.slice(i+1).find(l=>!r[l])??a.find(l=>!r[l])};
 // clasificación de la Liga Diamante: 8 puntos al primero y 1 al octavo de cada mitin; en caso de empate, más victorias. «*» es el jugador
-const stand=k=>{const t={};for(const d of Object.values(sea(k).dl))for(const n in d){const a=t[n]??=[0,0];a[0]+=d[n];if(d[n]==8)a[1]++}return Object.entries(t).map(([n,a])=>({n,me:n=='*',b:a[0],w:a[1]})).sort((a,b)=>b.b-a.b||b.w-a.w).map((q,i)=>({...q,p:i}))};
+const DK=k=>dls(k.slice(1),+k[0]);
+const stand=k=>{const t={};for(const d of DK(k).map(l=>sea(k).dl[l]||{}))for(const n in d){const a=t[n]??=[0,0];a[0]+=d[n];if(d[n]==8)a[1]++}return Object.entries(t).map(([n,a])=>({n,me:n=='*',b:a[0],w:a[1]})).sort((a,b)=>b.b-a.b||b.w-a.w).map((q,i)=>({...q,p:i}))};
 // mitin en el que el jugador no compite: se resuelve solo y los rivales suman
 const sim=(k,lv)=>{const cat=+k[0],ev=k.slice(1),q=lvl(lv,ev,cat),L=low(ev),l=squad(lv,ev,cat,8).map((n,i)=>[n,slot(q,i)*(1+g0()*.008)]).sort((a,b)=>L?a[1]-b[1]:b[1]-a[1]);sea(k).dl[lv]=Object.fromEntries(l.map((v,i)=>[v[0],8-i]))};
-const jump=(k,lv)=>{sea(k).r[lv]={s:1};if(lv>9)sim(k,lv)},closeDL=k=>{DL.forEach(l=>{if(!sea(k).r[l])jump(k,l)});save()};
+const jump=(k,lv)=>{sea(k).r[lv]={s:1};if(lv>9)sim(k,lv)},closeDL=k=>{DK(k).forEach(l=>{if(!sea(k).r[l])jump(k,l)});save()};
 // final de la Liga: los siete mejores de la clasificación que no son el jugador
 const finalists=()=>stand(G.cat+G.ev).filter(q=>!q.me).slice(0,7).map(q=>q.n),inF=k=>{const q=stand(k).find(q=>q.me);return!!q&&q.p<8};
-const dlTxt=k=>{const q=stand(k).find(q=>q.me),left=DL.filter(l=>!sea(k).r[l]).length,ok=inF(k);return(q?`Vas ${q.p+1}.º en la Liga Diamante, con ${q.b} ${q.b==1?'punto':'puntos'}.`:'Aún no tienes puntos en la Liga Diamante.')+(left?` ${left==1?'Queda':'Quedan'} ${left} ${left==1?'mitin':'mítines'} y a la final van ocho.`:ok?' Estás en la final.':' A la final van los ocho primeros: tú puedes ir con invitación.')};
+const dlTxt=k=>{const q=stand(k).find(q=>q.me),left=DK(k).filter(l=>!sea(k).r[l]).length,ok=inF(k);return(q?`Vas ${q.p+1}.º en la Liga Diamante, con ${q.b} ${q.b==1?'punto':'puntos'}.`:'Aún no tienes puntos en la Liga Diamante.')+(left?` ${left==1?'Queda':'Quedan'} ${left} ${left==1?'mitin':'mítines'} y a la final van ocho.`:ok?' Estás en la final.':' A la final van los ocho primeros: tú puedes ir con invitación.')};
 function adv(p,none,m){if(G.adv)return;const lv=G.lv,k=G.cat+(G.m=='comb'?'comb':bs(G.ev,G.cat)),B=(S.b??={})[k]??=[],o=B[lv],se=sea(k),rt=G.rw?G.rn[G.rd]:'';
  // mejor resultado en cada etapa: manda el puesto y, a igual puesto, la marca
  if(!none&&(!o||p<o[0]||p==o[0]&&(low(k.slice(1))?m<o[1]:m>o[1])))B[lv]=[p,m,rt];
@@ -1046,18 +1056,18 @@ function level(ev){
   on('data-n',b=>{if(!b.dataset.ok&&pend(k)!=null){b.dataset.ok=1;b.textContent='Se perderá la actual. Pulsa otra vez';return}S.se[k]={n:sea(k).n+1,r:{},dl:{}};save();level(ev);$('lvl').scrollTop=0})}}
 // calendario de la temporada, en orden, con la etapa que toca arriba
 const recT=(ev,f)=>`<table class="lrec">${[5,6,8,2,0,4,3,1].filter(i=>i==5||REC[ev]?.[i]).map(i=>{const[v,m,o]=recOf(ev,S.cat,i);return`<tr class="${m?'me':''}"><td>${['España','Campeonato de España','Europa','Campeonato de Europa','Campeonato del Mundo','Mundo','Juegos',,'Mundial en pista cubierta'][i]}${m?' <small>(tuyo)</small>':o?' <small>('+o+')</small>':''}</td><td>${f(v)}</td></tr>`}).join('')}</table>`;
-function season(ev,f0){const q=S.cat,k=q+ev,se=sea(k),a=stK(k),nx=pend(k),cb=ev=='comb',f=i=>v=>cb?v+' puntos':fmt(evO(ev,i),v),
+function season(ev,f0){const q=S.cat,k=q+ev,DL=DK(k),se=sea(k),a=stK(k),nx=pend(k),cb=ev=='comb',f=i=>v=>cb?v+' puntos':fmt(evO(ev,i),v),
   res=i=>{const r=se.r[i],b=S.b?.[k]?.[i];return(r?r.s?'No participaste':r.p<0?'Sin marca':`<b>${place(r.p,i)}</b>${r.q?' ('+r.q.toLowerCase()+')':''}, ${f(i)(r.m)}`+(i>9?`, ${se.dl[i]?.['*']||0} p`:''):'Pendiente')+(b&&(!r||r.s||r.p<0||b[0]<r.p)?`<br>Tu mejor: ${place(b[0],i).toLowerCase()}, ${f(i)(b[1])}`:'')},
   row=(i,n)=>`<li class="st t${THM(i)}${i==nx?' on':''}${se.r[i]?' ok':''}"><i>${n}</i><div><b>${i>9?DLM[i-10][0]:SN(i)}</b><span>${i>9?DLM[i-10][1]:VN(i)}</span><span>${res(i)}</span>${mset(k,i)?`<span class="ml">${mset(k,i)}</span>`:''}</div><button data-l="${i}" aria-label="${se.r[i]?'Repetir':'Competir en'} ${SN(i)}">${se.r[i]?'Repetir':'Ir'}</button></li>`,
   rd=i=>cb?CMB[q+(i>4&&i<7?2:0)].l.length+' pruebas':RND(i,low(ev)).join(', ').toLowerCase().replace(/, ([^,]*)$/,' y $1'),T=stand(k),me=T.find(r=>r.me),done=a.filter(l=>se.r[l]).length;let n=0;
  const real1=i=>{const e=evO(ev,i),r=real(i,e,q),v=f(i)(ref(i,e,q)[0]);return i>9||i==7||i==4?r?`En 2026 se ganó con ${v}.`:`Aquí no se disputó en 2026; nivel estimado para ganar: ${v}.`:`Oro ${r?'real':'estimado'}: ${v}.`};
  return`<div class="nx" id="nx"><p class="sn">Temporada ${se.n}. ${done} de ${a.length} etapas</p>${nx!=null?`<div class="ban b${THM(nx)}"><b>${SN(nx)}</b><span>${VN(nx)}</span></div><p>${cb?CMB[q+(nx>4&&nx<7?2:0)].n:EV[evO(ev,nx)].n}: ${rd(nx)}. ${real1(nx)}</p>${nx>9||nx==7?`<p>${dlTxt(k)}</p>`:''}<div class="row"><button class="go" data-l="${nx}">Competir</button><button data-s="${nx}">Saltar</button></div>`:`<p><b>¡Temporada completa!</b> ${recap(k)}</p><div class="row"><button class="go" data-n="1">Empezar la temporada ${se.n+1}</button></div>`}</div>
- <ol class="sea">${a.map(i=>{if(i>10&&i<30)return'';n++;if(i!=10)return row(i,n);const l=DL.filter(x=>se.r[x]).length;return`<li class="dl"><details ${nx>9?'open':''}><summary><i>${n}</i><b>Liga Diamante</b><span>${l} de ${DL.length} mítines${me?', '+(me.p+1)+'.º con '+me.b+(me.b==1?' punto':' puntos'):''}</span></summary>
+ <ol class="sea">${a.map(i=>{if(i>9&&i!=DL[0])return'';n++;if(i<10)return row(i,n);const l=DL.filter(x=>se.r[x]).length;return`<li class="dl"><details ${nx>9?'open':''}><summary><i>${n}</i><b>Liga Diamante</b><span>${l} de ${DL.length} mítines${me?', '+(me.p+1)+'.º con '+me.b+(me.b==1?' punto':' puntos'):''}</span></summary>
   <p>En cada mitin, 8 puntos al primero, 7 al segundo y así hasta 1 al octavo. Los ocho primeros van a la final, donde los puntos ya no cuentan: quien gana es campeón de la Liga.</p>${T.length?`<table class="std"><caption>Clasificación</caption>${T.filter(r=>r.p<8||r.me).map(r=>`<tr class="${r.me?'me':''}${r.p==7?' cut8':''}"><td>${r.p+1}</td><td>${r.me?'Tú ESP':r.n}</td><td>${r.b} p</td></tr>`).join('')}</table>`:''}
   <ol class="sea">${DL.map((x,j)=>row(x,j+1)).join('')}</ol>${l<DL.length?'<button class="wide" data-s="all">Saltar los mítines que quedan</button>':''}</details></li>`}).join('')}</ol>
  <p class="key">Puedes entrar en la etapa que quieras, sin clasificarte antes. «Repetir» cambia el resultado de esta temporada. ${notes(ev,q)}</p>${nx!=null&&done?'<button class="quiet" data-n="1">Empezar otra temporada</button>':''}
  <h2>Fuera de la temporada</h2><ol class="sea">${[2].map(i=>`<li class="st t2"><i>+</i><div><b>${SN(i)}</b><span>${VN(i)}</span><span>${(b=>b?'Tu mejor: '+place(b[0]).toLowerCase()+', '+f0(b[1]):'Aún no has competido')(S.b?.[k]?.[i])}</span>${mset(k,i)?`<span class="ml">${mset(k,i)}</span>`:''}</div><button data-l="${i}" aria-label="Competir en ${SN(i)}">Ir</button></li>`).join('')}</ol>`}
-const notes=(ev,q)=>{const a=stages(ev,q),o=[];if(!a.includes(5))o.push('pista cubierta');if(!a.includes(10))o.push('Liga Diamante');if(!a.includes(8))o.push('Ultimate');return o.length?`Esta prueba no existe en: ${o.join(', ')}.`:''};
+const notes=(ev,q)=>{const a=stages(ev,q),o=[];if(!a.includes(5))o.push('pista cubierta');if(!a.some(l=>l>9))o.push('Liga Diamante');if(!a.includes(8))o.push('Ultimate');return o.length?`Esta prueba no existe en: ${o.join(', ')}.`:''};
 $('lout').onclick=()=>{$('lvl').hidden=true;$('menu').hidden=false;mode='menu';menu();$('menu').scrollTop=top0};
 function menu(){
  seg('scat',['Hombres','Mujeres'],'cat');

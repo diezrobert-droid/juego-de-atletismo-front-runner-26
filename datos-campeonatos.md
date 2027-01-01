@@ -83,7 +83,7 @@ Del decatlón falta Sven Roosen (cuarto, 8607): no hay marcas suyas por prueba e
 
 ## Temporada por prueba
 
-Orden elegido por el autor del juego: Mitin de Madrid, España y Mundial en pista cubierta, 14 mítines de la Liga Diamante, Europeo, Nacional, Juegos, final de la Liga Diamante y Ultimate. No sigue el calendario real entero: los Juegos son los de París 2024.
+Orden elegido por el autor del juego: Mitin de Madrid, España y Mundial en pista cubierta, siete mítines de la Liga Diamante, Europeo, Nacional, Juegos, final de la Liga Diamante y Ultimate. No sigue el calendario real entero: los Juegos son los de París 2024.
 
 Consultado el 1 de enero de 2027. La «e» indica una estimación. Cada casilla lleva oro, plata, bronce y último puesto de la final.
 
@@ -136,6 +136,8 @@ Fuente: [Wikipedia](https://en.wikipedia.org/wiki/2026_World_Athletics_Indoor_Ch
 Fuentes: [calendario y ganadores](https://en.wikipedia.org/wiki/2026_Diamond_League) y [sistema de puntos](https://en.wikipedia.org/wiki/Diamond_League).
 
 - Fechas: Shanghái 16 may; Xiamen 23 may; Rabat 31 may; Roma 4 jun; Estocolmo 7 jun; Oslo 10 jun; Doha 19 jun; París 28 jun; Eugene 3-4 jul; Mónaco 10 jul; Londres 18 jul; Lausana 20-21 ago; Silesia 22-23 ago; Zúrich 26-27 ago; Final 4-5 sep (Bruselas). Doha pasó de mayo a junio.
+- El juego usa siete de estos 14 mítines en cada prueba. La tabla los recoge todos.
+- Los rivales de cada mitin se reparten por turnos: es una regla del juego, no la lista real de inscritos.
 - Puntos por mitin: 8-7-6-5-4-3-2-1. Solo sirven para llegar a la final, que decide el título.
 - Son reglas del juego, no de la fuente: ocho finalistas en todas las pruebas, desempate por victorias, y que el jugador entre invitado en la final si no se clasifica.
 - Martillo y combinadas no forman parte de la Liga Diamante.
