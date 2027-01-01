@@ -105,3 +105,10 @@ Consultados el 1 de enero de 2027 en los listados de la RFEA y de Wikipedia a tr
 - Con fuentes que no coinciden: Onyia 12,50 o 12,54; Bestué 11,07 o 11,10.
 - Robert Diez 49,50: dato del autor del juego.
 - El resto de valores de `PBR` no se ha contrastado con una fuente.
+
+## Récords nacionales (`NR`) y récords del mundo de 2026
+
+- Récords del mundo actualizados: 110 m vallas 12,75 (Tharp, Eugene, 10/06/2026; no se ha encontrado la ratificación), 400 m vallas 45,80 (Dos Santos, Zúrich, 27/08/2026, ratificado), 100 m vallas 12,09 (Russell, Zúrich, 27/08/2026, ratificado).
+- Récords nacionales vistos en búsquedas: Hungría martillo 84,25 y 100 m vallas 12,66; Italia triple 18,15 y longitud femenina 7,12; Estados Unidos disco 72,45 y peso femenino 21,02; Gran Bretaña disco 71,88; Jamaica peso 23,08 y disco 72,01; Canadá martillo femenino 81,13; Japón jabalina femenina 68,92; Grecia pértiga 6,20.
+- Marcas vistas que se usan como récord nacional, sin que la fuente diga que lo sean: Suiza longitud 8,51 (Ehammer), Eslovenia disco 72,59 (Čeh), China jabalina femenina 71,74 (Yan Ziyi, récord mundial sub-20).
+- El resto de valores de `NR` y de las marcas personales de concursos no se ha contrastado con una fuente.

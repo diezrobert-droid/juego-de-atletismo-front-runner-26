@@ -108,3 +108,11 @@ Antes de cada carrera se presenta a los atletas con calle, nombre, país y PB. L
 En longitud, triple y lanzamientos la clasificación muestra todos los intentos de cada atleta, con el mejor en negrita. En altura y pértiga, la tarjeta de saltos por altura.
 
 Los rivales también baten récords (mundial, de Europa, de España y del campeonato). Llevan la misma etiqueta en la clasificación, y el récord queda guardado a su nombre en `S.rr` hasta que alguien lo mejora.
+
+En altura y pértiga, antes de cada salto y después de cada resultado se puede pasar a la altura siguiente o pulsar «Dejar de saltar» (dos veces, para confirmar): el concurso acaba con la mejor marca conseguida.
+
+## Récords nacionales, presentación de finales y equipo español
+
+- Cualquier atleta que bate el récord de su país lleva la etiqueta `NR` en el resultado. Los valores de partida están en `NR` y los batidos en el juego se guardan en `S.nr`. Si un país no tiene valor de partida, solo sale `NR` cuando el atleta bate también el récord de Europa o el del mundo.
+- La presentación de atletas sale en todas las carreras y en la final de los concursos.
+- `team()` elige a los dos españoles de cada prueba: son los mismos en el Nacional, el Europeo y el Mundial. Con el jugador son tres. En el Europeo y el Mundial ningún país lleva más de tres atletas.
