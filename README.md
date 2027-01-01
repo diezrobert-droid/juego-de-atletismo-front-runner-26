@@ -1,6 +1,6 @@
 # Grand Slam Field
 
-Juego de concursos de atletismo: ocho pruebas, decatlón y heptatlón, en tres niveles y con modo carrera.
+Juego de atletismo: 100 m, vallas (110, 100 y 400), ocho concursos, decatlón y heptatlón, en tres niveles y con modo carrera.
 
 - `www/`: el juego. Se abre `www/index.html` en cualquier navegador.
 - `ios/`: proyecto de iPhone, hecho con Capacitor 8.
