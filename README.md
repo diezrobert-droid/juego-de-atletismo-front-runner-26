@@ -58,10 +58,10 @@ El 400 m vallas y el 400 m del decatlón se dibujan en el óvalo (`oval`); `mete
 
 ## Temporada por prueba
 
-Cada prueba tiene su temporada (`S.se`), en este orden: Mitin de Madrid, España en pista cubierta, Mundial en pista cubierta, siete mítines de la Liga Diamante, Europeo, Nacional, Juegos, final de la Liga Diamante y Ultimate.
+Cada prueba tiene su temporada (`S.se`), por orden de fechas (`stages` y `FE`/`FD`): Mitin de Madrid, España en pista cubierta, Mundial en pista cubierta, mítines de la Liga Diamante de mayo a julio, Nacional, Juegos, Europeo, mítines de agosto, final de la Liga Diamante y Ultimate. En total son siete mítines por prueba.
 
 - `stages` da las etapas de cada prueba y deja fuera las que no existen: sin pista cubierta en 400 m vallas, martillo, disco y jabalina; sin Liga Diamante en martillo y combinadas.
-- Cada campeonato pide su mínima de participación (abajo). Las etapas se pueden saltar o repetir. Repetir cambia el resultado de esa temporada.
+- Cada campeonato pide su mínima de participación (abajo). El calendario solo avanza (`gone`): al competir en una etapa se cierran las anteriores, y los mítines no disputados se resuelven solos. Si te adelantas dejando etapas abiertas, hay que pulsar dos veces. Una etapa saltada se puede recuperar mientras no compitas en otra posterior. «Repetir» solo vale para la última disputada.
 - En pista cubierta, los 100 m pasan a 60 m, las vallas cortas a 60 m vallas, el decatlón a heptatlón y el heptatlón a pentatlón.
 - El Mundial de Tokio queda fuera de la temporada y se puede competir aparte.
 - Las medallas se cuentan por prueba y campeonato (`S.m`) y se conservan al empezar otra temporada.

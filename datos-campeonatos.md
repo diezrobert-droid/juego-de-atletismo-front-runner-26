@@ -87,7 +87,7 @@ Del decatlón falta Sven Roosen (cuarto, 8607): no hay marcas suyas por prueba e
 
 ## Temporada por prueba
 
-Orden elegido por el autor del juego: Mitin de Madrid, España y Mundial en pista cubierta, siete mítines de la Liga Diamante, Europeo, Nacional, Juegos, final de la Liga Diamante y Ultimate. No sigue el calendario real entero: los Juegos son los de París 2024.
+Orden por fechas de 2026: Madrid (6 de febrero), España en pista cubierta (27 de febrero), Mundial en pista cubierta (20 de marzo), mítines de la Liga Diamante del 16 de mayo al 18 de julio, Nacional (24 de julio), Europeo (10 a 16 de agosto), mítines del 21 al 27 de agosto, final de la Liga (4 de septiembre) y Ultimate (11 de septiembre). Los Juegos son los de París 2024 y van por su fecha (1 a 11 de agosto), justo antes del Europeo.
 
 Consultado el 1 de enero de 2027. La «e» indica una estimación. Cada casilla lleva oro, plata, bronce y último puesto de la final.
 
